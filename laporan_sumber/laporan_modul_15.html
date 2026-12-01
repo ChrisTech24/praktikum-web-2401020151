@@ -60,12 +60,12 @@
 
 <table>
   <tr><th style="width:24%">Keterangan</th><th>Isi</th></tr>
-  <tr><td>Nama</td><td>Christian Aprilio Sihite</td></tr>
-  <tr><td>NIM</td><td>2401020151</td></tr>
-  <tr><td>Mata kuliah</td><td>Praktikum Pemrograman Web (INF11197)</td></tr>
-  <tr><td>Pertemuan</td><td>15</td></tr>
-  <tr><td>Dosen pengampu</td><td>Berta Erwin Slam, S.T., M.Kom.</td></tr>
-  <tr><td>Tanggal</td><td>1 Desember 2026</td></tr>
+  <tr><td style="width:24%">Nama</td><td>Christian Aprilio Sihite</td></tr>
+  <tr><td style="width:24%">NIM</td><td>2401020151</td></tr>
+  <tr><td style="width:24%">Mata kuliah</td><td>Praktikum Pemrograman Web (INF11197)</td></tr>
+  <tr><td style="width:24%">Pertemuan</td><td>15</td></tr>
+  <tr><td style="width:24%">Dosen pengampu</td><td>Berta Erwin Slam, S.T., M.Kom.</td></tr>
+  <tr><td style="width:24%">Tanggal</td><td>1 Desember 2026</td></tr>
 </table>
 
 <h2 class="sec">II. Tujuan dan Kebutuhan</h2>
@@ -86,11 +86,11 @@
 
 <table>
   <tr><th style="width:28%">Perangkat / Data</th><th>Keterangan</th></tr>
-  <tr><td>Aplikasi</td><td>Modul 14: filter judul dan kategori, dua peran</td></tr>
-  <tr><td>Akun uji</td><td>admin@example.test dan pembaca@example.test</td></tr>
-  <tr><td>Data uji</td><td>BK001 Dasar PHP, BK002 Belajar Laravel, kategori Pemrograman</td></tr>
-  <tr><td>Lingkungan</td><td>Lokal dengan php artisan serve pada 127.0.0.1:8000</td></tr>
-  <tr><td>Status deployment</td><td>Belum dideploy ke hosting; didemokan secara lokal</td></tr>
+  <tr><td style="width:28%">Aplikasi</td><td>Modul 14: filter judul dan kategori, dua peran</td></tr>
+  <tr><td style="width:28%">Akun uji</td><td>admin@example.test dan pembaca@example.test</td></tr>
+  <tr><td style="width:28%">Data uji</td><td>BK001 Dasar PHP, BK002 Belajar Laravel, kategori Pemrograman</td></tr>
+  <tr><td style="width:28%">Lingkungan</td><td>Lokal dengan php artisan serve pada 127.0.0.1:8000</td></tr>
+  <tr><td style="width:28%">Status deployment</td><td>Belum dideploy ke hosting; didemokan secara lokal</td></tr>
 </table>
 
 <h2 class="sec">IV. Rancangan/Perubahan MVC</h2>
@@ -99,10 +99,10 @@
 
 <table>
   <tr><th style="width:16%">Komponen</th><th style="width:48%">Kondisi saat UAT</th><th>Tindakan</th></tr>
-  <tr><td>Model</td><td>User, Buku, Kategori sesuai skema</td><td>Diverifikasi lewat tes dan pengujian browser</td></tr>
-  <tr><td>Controller</td><td>Filter dan CRUD sudah terintegrasi</td><td>Diverifikasi oleh FilterBukuTest dan BukuCrudTest</td></tr>
-  <tr><td>View</td><td>Form filter dan tampilan peran sudah benar</td><td>Diverifikasi lewat tangkapan layar</td></tr>
-  <tr><td>Route</td><td>auth + can:kelola-buku aktif</td><td>Diverifikasi oleh AksesBukuTest</td></tr>
+  <tr><td style="width:16%">Model</td><td style="width:48%">User, Buku, Kategori sesuai skema</td><td>Diverifikasi lewat tes dan pengujian browser</td></tr>
+  <tr><td style="width:16%">Controller</td><td style="width:48%">Filter dan CRUD sudah terintegrasi</td><td>Diverifikasi oleh FilterBukuTest dan BukuCrudTest</td></tr>
+  <tr><td style="width:16%">View</td><td style="width:48%">Form filter dan tampilan peran sudah benar</td><td>Diverifikasi lewat tangkapan layar</td></tr>
+  <tr><td style="width:16%">Route</td><td style="width:48%">auth + can:kelola-buku aktif</td><td>Diverifikasi oleh AksesBukuTest</td></tr>
 </table>
 
 <h2 class="sec">V. Langkah dan Kode Penting</h2>
@@ -158,11 +158,11 @@ test('pembaca dilarang menyimpan buku sehingga data tidak berubah', function () 
 <span class="g">PS D:\Praktikum Pemrogram Web\praktikum_web_2401020151&gt;</span> git commit -m "praktikum 15: tambah tes fitur akses dan verifikasi UAT"</div></li>
   <li>Checklist persiapan lingkungan: <table>
   <tr><th style="width:20%">Tahap</th><th>Tindakan dan pemeriksaan</th></tr>
-  <tr><td>Sebelum unggah</td><td>Commit kode, backup database, catat versi PHP/Composer dan dependensi.</td></tr>
-  <tr><td>Konfigurasi</td><td>APP_ENV=production, APP_DEBUG=false, APP_URL sesuai lokasi; .env disimpan privat.</td></tr>
-  <tr><td>Server</td><td>Document root ke <i>public</i>; storage dan bootstrap/cache dapat ditulis web server.</td></tr>
-  <tr><td>Rilis</td><td>composer install --no-dev --optimize-autoloader; migrasi hanya setelah backup; php artisan optimize.</td></tr>
-  <tr><td>Verifikasi</td><td>Buka /login dan /buku; uji admin/pembaca, filter, dan logout.</td></tr>
+  <tr><td style="width:20%">Sebelum unggah</td><td>Commit kode, backup database, catat versi PHP/Composer dan dependensi.</td></tr>
+  <tr><td style="width:20%">Konfigurasi</td><td>APP_ENV=production, APP_DEBUG=false, APP_URL sesuai lokasi; .env disimpan privat.</td></tr>
+  <tr><td style="width:20%">Server</td><td>Document root ke <i>public</i>; storage dan bootstrap/cache dapat ditulis web server.</td></tr>
+  <tr><td style="width:20%">Rilis</td><td>composer install --no-dev --optimize-autoloader; migrasi hanya setelah backup; php artisan optimize.</td></tr>
+  <tr><td style="width:20%">Verifikasi</td><td>Buka /login dan /buku; uji admin/pembaca, filter, dan logout.</td></tr>
 </table></li>
   <li>Urutan demonstrasi: <ol class="obj"><li>Login sebagai pembaca, buka /buku?cari=Laravel, tunjukkan BK002 tanpa kolom Aksi.</li>
   <li>Coba membuka /buku/create langsung dan tunjukkan 403 Forbidden.</li>
@@ -173,14 +173,14 @@ test('pembaca dilarang menyimpan buku sehingga data tidak berubah', function () 
 
 <table>
   <tr><th style="width:7%">No</th><th style="width:21%">Skenario Pengujian</th><th style="width:32%">Langkah / Input Data</th><th>Hasil yang Diperoleh</th></tr>
-  <tr><td>U01</td><td>Pembaca mencari Laravel</td><td>Login pembaca, GET /buku?cari=Laravel</td><td>Hanya BK002 tampil tanpa kolom Aksi.</td></tr>
-  <tr><td>U02</td><td>Admin menambah buku</td><td>POST /buku dengan BK003 valid</td><td>Baris BK003 baru muncul dan pesan status tampil.</td></tr>
-  <tr><td>U03</td><td>Admin mengubah dan menghapus</td><td>PUT dan DELETE /buku/{BK003}</td><td>Perubahan tampil lalu baris hilang.</td></tr>
-  <tr><td>U04</td><td>Pembaca mengakses route tulis</td><td>GET /buku/create dan POST /buku</td><td>403 Forbidden; jumlah buku tetap.</td></tr>
-  <tr><td>U05</td><td>Kode duplikat</td><td>POST /buku dengan BK001</td><td>Validasi menolak; pesan â€œKode buku sudah digunakan.â€</td></tr>
-  <tr><td>U06</td><td>Logout lalu buka daftar</td><td>Klik Keluar, buka /buku</td><td>Dialihkan ke /login.</td></tr>
-  <tr><td>U07</td><td>Tes otomatis</td><td>php artisan test --compact</td><td>19 tes lulus dengan 57 assertion.</td></tr>
-  <tr><td>U08</td><td>CSRF manual</td><td>POST /buku tanpa token dari HTTP client</td><td>Ditolak 419 Page Expired; data tidak berubah.</td></tr>
+  <tr><td style="width:7%">U01</td><td style="width:21%">Pembaca mencari Laravel</td><td style="width:32%">Login pembaca, GET /buku?cari=Laravel</td><td>Hanya BK002 tampil tanpa kolom Aksi.</td></tr>
+  <tr><td style="width:7%">U02</td><td style="width:21%">Admin menambah buku</td><td style="width:32%">POST /buku dengan BK003 valid</td><td>Baris BK003 baru muncul dan pesan status tampil.</td></tr>
+  <tr><td style="width:7%">U03</td><td style="width:21%">Admin mengubah dan menghapus</td><td style="width:32%">PUT dan DELETE /buku/{BK003}</td><td>Perubahan tampil lalu baris hilang.</td></tr>
+  <tr><td style="width:7%">U04</td><td style="width:21%">Pembaca mengakses route tulis</td><td style="width:32%">GET /buku/create dan POST /buku</td><td>403 Forbidden; jumlah buku tetap.</td></tr>
+  <tr><td style="width:7%">U05</td><td style="width:21%">Kode duplikat</td><td style="width:32%">POST /buku dengan BK001</td><td>Validasi menolak; pesan "Kode buku sudah digunakan."</td></tr>
+  <tr><td style="width:7%">U06</td><td style="width:21%">Logout lalu buka daftar</td><td style="width:32%">Klik Keluar, buka /buku</td><td>Dialihkan ke /login.</td></tr>
+  <tr><td style="width:7%">U07</td><td style="width:21%">Tes otomatis</td><td style="width:32%">php artisan test --compact</td><td>19 tes lulus dengan 57 assertion.</td></tr>
+  <tr><td style="width:7%">U08</td><td style="width:21%">CSRF manual</td><td style="width:32%">POST /buku tanpa token dari HTTP client</td><td>Ditolak 419 Page Expired; data tidak berubah.</td></tr>
 </table>
 
 <h2 class="sec">VII. Tangkapan Layar dari Pekerjaan Sendiri</h2>
@@ -200,10 +200,10 @@ test('pembaca dilarang menyimpan buku sehingga data tidak berubah', function () 
 
 <table>
   <tr><th style="width:26%">Kendala</th><th style="width:34%">Penyebab</th><th>Solusi</th></tr>
-  <tr><td>Tes CRUD lama gagal setelah Gate diterapkan</td><td>Factory membuat akun berrole pembaca</td><td>UserFactory diberi state <i>admin()</i> dan beforeEach memakainya.</td></tr>
-  <tr><td>Uji CSRF dari browser tampak diterima</td><td>Laravel 12 menerima same-origin lewat header Sec-Fetch-Site</td><td>Uji CSRF dilakukan lewat HTTP client tanpa header tersebut; respons 419 tercatat.</td></tr>
-  <tr><td>Hosting belum tersedia</td><td>Tidak ada lingkungan produksi yang diizinkan</td><td>Aplikasi didemokan lokal dengan php artisan serve dan status â€œbelum dideployâ€ dinyatakan jujur.</td></tr>
-  <tr><td>Risiko migrasi pada basis data bersama</td><td>Tidak ada backup dan izin</td><td>Migrasi produksi hanya setelah backup dan persetujuan pengelola.</td></tr>
+  <tr><td style="width:26%">Tes CRUD lama gagal setelah Gate diterapkan</td><td style="width:34%">Factory membuat akun berrole pembaca</td><td>UserFactory diberi state <i>admin()</i> dan beforeEach memakainya.</td></tr>
+  <tr><td style="width:26%">Uji CSRF dari browser tampak diterima</td><td style="width:34%">Laravel 12 menerima same-origin lewat header Sec-Fetch-Site</td><td>Uji CSRF dilakukan lewat HTTP client tanpa header tersebut; respons 419 tercatat.</td></tr>
+  <tr><td style="width:26%">Hosting belum tersedia</td><td style="width:34%">Tidak ada lingkungan produksi yang diizinkan</td><td>Aplikasi didemokan lokal dengan php artisan serve dan status "belum dideploy" dinyatakan jujur.</td></tr>
+  <tr><td style="width:26%">Risiko migrasi pada basis data bersama</td><td style="width:34%">Tidak ada backup dan izin</td><td>Migrasi produksi hanya setelah backup dan persetujuan pengelola.</td></tr>
 </table>
 
 <h2 class="sec">IX. Kesimpulan</h2>

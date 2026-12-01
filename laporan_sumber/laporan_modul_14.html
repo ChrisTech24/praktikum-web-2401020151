@@ -60,12 +60,12 @@
 
 <table>
   <tr><th style="width:24%">Keterangan</th><th>Isi</th></tr>
-  <tr><td>Nama</td><td>Christian Aprilio Sihite</td></tr>
-  <tr><td>NIM</td><td>2401020151</td></tr>
-  <tr><td>Mata kuliah</td><td>Praktikum Pemrograman Web (INF11197)</td></tr>
-  <tr><td>Pertemuan</td><td>14</td></tr>
-  <tr><td>Dosen pengampu</td><td>Berta Erwin Slam, S.T., M.Kom.</td></tr>
-  <tr><td>Tanggal</td><td>1 Desember 2026</td></tr>
+  <tr><td style="width:24%">Nama</td><td>Christian Aprilio Sihite</td></tr>
+  <tr><td style="width:24%">NIM</td><td>2401020151</td></tr>
+  <tr><td style="width:24%">Mata kuliah</td><td>Praktikum Pemrograman Web (INF11197)</td></tr>
+  <tr><td style="width:24%">Pertemuan</td><td>14</td></tr>
+  <tr><td style="width:24%">Dosen pengampu</td><td>Berta Erwin Slam, S.T., M.Kom.</td></tr>
+  <tr><td style="width:24%">Tanggal</td><td>1 Desember 2026</td></tr>
 </table>
 
 <h2 class="sec">II. Tujuan dan Kebutuhan</h2>
@@ -86,11 +86,11 @@
 
 <table>
   <tr><th style="width:28%">Perangkat / Data</th><th>Keterangan</th></tr>
-  <tr><td>Aplikasi Modul 12</td><td>Login, Gate, dua peran, CRUD buku dan kategori</td></tr>
-  <tr><td>Branch</td><td>praktik/filter-buku</td></tr>
-  <tr><td>Data buku</td><td>BK001 Dasar PHP dan BK002 Belajar Laravel</td></tr>
-  <tr><td>Kategori</td><td>Pemrograman (id 1) dan Basis Data (id 2)</td></tr>
-  <tr><td>Pengujian</td><td>Browser dan PHPUnit/Pest lokal</td></tr>
+  <tr><td style="width:28%">Aplikasi Modul 12</td><td>Login, Gate, dua peran, CRUD buku dan kategori</td></tr>
+  <tr><td style="width:28%">Branch</td><td>praktik/filter-buku</td></tr>
+  <tr><td style="width:28%">Data buku</td><td>BK001 Dasar PHP dan BK002 Belajar Laravel</td></tr>
+  <tr><td style="width:28%">Kategori</td><td>Pemrograman (id 1) dan Basis Data (id 2)</td></tr>
+  <tr><td style="width:28%">Pengujian</td><td>Browser dan PHPUnit/Pest lokal</td></tr>
 </table>
 
 <h2 class="sec">IV. Rancangan/Perubahan MVC</h2>
@@ -99,10 +99,10 @@
 
 <table>
   <tr><th style="width:24%">Komponen</th><th style="width:36%">Sebelum (Modul 12)</th><th>Sesudah (Modul 14)</th></tr>
-  <tr><td>Model User, Buku, Kategori</td><td>Tetap dipakai</td><td>Tetap; Eloquent membaca relasi kategori</td></tr>
-  <tr><td>BukuController@index</td><td>Mengambil semua buku</td><td>Memvalidasi GET dan memfilter judul/kategori</td></tr>
-  <tr><td>Blade buku.index</td><td>Daftar dan aksi sesuai peran</td><td>Ditambah form GET, pesan @empty, kolom aksi tetap sesuai peran</td></tr>
-  <tr><td>Route auth + can</td><td>Melindungi route tulis</td><td>Tetap; tidak dihapus demi filter</td></tr>
+  <tr><td style="width:24%">Model User, Buku, Kategori</td><td style="width:36%">Tetap dipakai</td><td>Tetap; Eloquent membaca relasi kategori</td></tr>
+  <tr><td style="width:24%">BukuController@index</td><td style="width:36%">Mengambil semua buku</td><td>Memvalidasi GET dan memfilter judul/kategori</td></tr>
+  <tr><td style="width:24%">Blade buku.index</td><td style="width:36%">Daftar dan aksi sesuai peran</td><td>Ditambah form GET, pesan @empty, kolom aksi tetap sesuai peran</td></tr>
+  <tr><td style="width:24%">Route auth + can</td><td style="width:36%">Melindungi route tulis</td><td>Tetap; tidak dihapus demi filter</td></tr>
 </table>
 
 <p>Filter dibangun dengan query Eloquent dan parameter bound, sehingga nilai input tidak dirangkai menjadi SQL mentah.</p>
@@ -163,13 +163,13 @@
 
 <table>
   <tr><th style="width:5%">No</th><th style="width:20%">Skenario Pengujian</th><th style="width:33%">Langkah / Input Data</th><th>Hasil yang Diperoleh</th></tr>
-  <tr><td class="c">1</td><td>Admin mencari judul</td><td>GET /buku?cari=Laravel sebagai admin</td><td>BK002 tampil dengan kolom Aksi Ubah/Hapus.</td></tr>
-  <tr><td class="c">2</td><td>Pembaca mencari judul</td><td>GET /buku?cari=Laravel sebagai pembaca</td><td>BK002 tampil tanpa kolom Aksi.</td></tr>
-  <tr><td class="c">3</td><td>Filter kategori</td><td>GET /buku?kategori_id=1</td><td>BK001 dan BK002 tampil.</td></tr>
-  <tr><td class="c">4</td><td>Pencarian kosong</td><td>GET /buku?cari=TidakAda</td><td>Pesan â€œBuku tidak ditemukan.â€ tampil.</td></tr>
-  <tr><td class="c">5</td><td>Route terlarang</td><td>Pembaca GET /buku/create</td><td>403 Forbidden; tidak masuk controller.</td></tr>
-  <tr><td class="c">6</td><td>CRUD admin</td><td>POST/PUT/DELETE buku</td><td>Baris baru, perubahan, dan penghapusan berhasil.</td></tr>
-  <tr><td class="c">7</td><td>Input tidak valid</td><td>kategori_id=999 dan judul &lt;b&gt;Uji&lt;/b&gt;</td><td>Validasi menolak; tag HTML tampil sebagai teks.</td></tr>
+  <tr><td style="width:5%" class="c">1</td><td style="width:20%">Admin mencari judul</td><td style="width:33%">GET /buku?cari=Laravel sebagai admin</td><td>BK002 tampil dengan kolom Aksi Ubah/Hapus.</td></tr>
+  <tr><td style="width:5%" class="c">2</td><td style="width:20%">Pembaca mencari judul</td><td style="width:33%">GET /buku?cari=Laravel sebagai pembaca</td><td>BK002 tampil tanpa kolom Aksi.</td></tr>
+  <tr><td style="width:5%" class="c">3</td><td style="width:20%">Filter kategori</td><td style="width:33%">GET /buku?kategori_id=1</td><td>BK001 dan BK002 tampil.</td></tr>
+  <tr><td style="width:5%" class="c">4</td><td style="width:20%">Pencarian kosong</td><td style="width:33%">GET /buku?cari=TidakAda</td><td>Pesan "Buku tidak ditemukan." tampil.</td></tr>
+  <tr><td style="width:5%" class="c">5</td><td style="width:20%">Route terlarang</td><td style="width:33%">Pembaca GET /buku/create</td><td>403 Forbidden; tidak masuk controller.</td></tr>
+  <tr><td style="width:5%" class="c">6</td><td style="width:20%">CRUD admin</td><td style="width:33%">POST/PUT/DELETE buku</td><td>Baris baru, perubahan, dan penghapusan berhasil.</td></tr>
+  <tr><td style="width:5%" class="c">7</td><td style="width:20%">Input tidak valid</td><td style="width:33%">kategori_id=999 dan judul &lt;b&gt;Uji&lt;/b&gt;</td><td>Validasi menolak; tag HTML tampil sebagai teks.</td></tr>
 </table>
 
 <h2 class="sec">VII. Tangkapan Layar dari Pekerjaan Sendiri</h2>
@@ -180,17 +180,17 @@
   <figure><img src="../praktikum-web-pertemuan9/laporan/aset/pertemuan12-15/ss12-15_01_pembaca_cari.png" alt="Pembaca cari Laravel"><figcaption>Gambar 1. Pembaca dengan cari=Laravel: hanya BK002 dan tanpa kolom Aksi.</figcaption></figure>
   <figure><img src="../praktikum-web-pertemuan9/laporan/aset/pertemuan12-15/ss12-15_03_admin_cari.png" alt="Admin cari Laravel"><figcaption>Gambar 2. Admin dengan cari=Laravel: BK002 tampil dengan kolom Aksi.</figcaption></figure>
   <figure><img src="../praktikum-web-pertemuan9/laporan/aset/pertemuan12-15/ss12-15_04_admin_kategori.png" alt="Filter kategori"><figcaption>Gambar 3. Filter kategori Pemrograman menampilkan BK001 dan BK002.</figcaption></figure>
-  <figure><img src="../praktikum-web-pertemuan9/laporan/aset/pertemuan12-15/ss12-15_05_hasil_kosong.png" alt="Hasil kosong"><figcaption>Gambar 4. Pencarian TidakAda menampilkan pesan â€œBuku tidak ditemukan.â€</figcaption></figure>
+  <figure><img src="../praktikum-web-pertemuan9/laporan/aset/pertemuan12-15/ss12-15_05_hasil_kosong.png" alt="Hasil kosong"><figcaption>Gambar 4. Pencarian TidakAda menampilkan pesan "Buku tidak ditemukan."</figcaption></figure>
 </div>
 
 <h2 class="sec">VIII. Kendala dan Solusi</h2>
 
 <table>
   <tr><th style="width:28%">Kendala</th><th style="width:32%">Penyebab</th><th>Solusi</th></tr>
-  <tr><td>Filter tidak tersaring</td><td>Nama input form berbeda dengan parameter controller</td><td>Menamai input <i>cari</i> dan <i>kategori_id</i> sesuai validasi.</td></tr>
-  <tr><td>Validasi kategori gagal</td><td>Kategori belum tersedia di database</td><td>Seeder dijalankan dan validasi <i>exists:kategoris,id</i> dipakai.</td></tr>
-  <tr><td>Tes lama 403</td><td>Akun factory berrole pembaca</td><td>Factory diberi state <i>admin()</i> sebelum menjalankan tes CRUD.</td></tr>
-  <tr><td>Hasil filter kosong tampil tanpa keterangan</td><td>Loop biasa tidak menangani nol data</td><td>Blade memakai <i>@forelse</i> dan <i>@empty</i>.</td></tr>
+  <tr><td style="width:28%">Filter tidak tersaring</td><td style="width:32%">Nama input form berbeda dengan parameter controller</td><td>Menamai input <i>cari</i> dan <i>kategori_id</i> sesuai validasi.</td></tr>
+  <tr><td style="width:28%">Validasi kategori gagal</td><td style="width:32%">Kategori belum tersedia di database</td><td>Seeder dijalankan dan validasi <i>exists:kategoris,id</i> dipakai.</td></tr>
+  <tr><td style="width:28%">Tes lama 403</td><td style="width:32%">Akun factory berrole pembaca</td><td>Factory diberi state <i>admin()</i> sebelum menjalankan tes CRUD.</td></tr>
+  <tr><td style="width:28%">Hasil filter kosong tampil tanpa keterangan</td><td style="width:32%">Loop biasa tidak menangani nol data</td><td>Blade memakai <i>@forelse</i> dan <i>@empty</i>.</td></tr>
 </table>
 
 <h2 class="sec">IX. Kesimpulan</h2>

@@ -60,12 +60,12 @@
 
 <table>
   <tr><th style="width:24%">Keterangan</th><th>Isi</th></tr>
-  <tr><td>Nama</td><td>Christian Aprilio Sihite</td></tr>
-  <tr><td>NIM</td><td>2401020151</td></tr>
-  <tr><td>Mata kuliah</td><td>Praktikum Pemrograman Web (INF11197)</td></tr>
-  <tr><td>Pertemuan</td><td>13</td></tr>
-  <tr><td>Dosen pengampu</td><td>Berta Erwin Slam, S.T., M.Kom.</td></tr>
-  <tr><td>Tanggal</td><td>1 Desember 2026</td></tr>
+  <tr><td style="width:24%">Nama</td><td>Christian Aprilio Sihite</td></tr>
+  <tr><td style="width:24%">NIM</td><td>2401020151</td></tr>
+  <tr><td style="width:24%">Mata kuliah</td><td>Praktikum Pemrograman Web (INF11197)</td></tr>
+  <tr><td style="width:24%">Pertemuan</td><td>13</td></tr>
+  <tr><td style="width:24%">Dosen pengampu</td><td>Berta Erwin Slam, S.T., M.Kom.</td></tr>
+  <tr><td style="width:24%">Tanggal</td><td>1 Desember 2026</td></tr>
 </table>
 
 <h2 class="sec">II. Tujuan dan Kebutuhan</h2>
@@ -76,8 +76,8 @@
 
 <table>
   <tr><th style="width:16%">Pengguna</th><th style="width:34%">Masalah</th><th>Kebutuhan terukur</th></tr>
-  <tr><td>Admin</td><td>Daftar buku sulit ditelusuri</td><td>Cari judul dan filter kategori, tetap bisa tambah/ubah/hapus</td></tr>
-  <tr><td>Pembaca</td><td>Tidak cepat menemukan buku</td><td>Cari dan filter tanpa akses fungsi tulis</td></tr>
+  <tr><td style="width:16%">Admin</td><td style="width:34%">Daftar buku sulit ditelusuri</td><td>Cari judul dan filter kategori, tetap bisa tambah/ubah/hapus</td></tr>
+  <tr><td style="width:16%">Pembaca</td><td style="width:34%">Tidak cepat menemukan buku</td><td>Cari dan filter tanpa akses fungsi tulis</td></tr>
 </table>
 
 <p class="flush">Secara khusus praktikum ini bertujuan:</p>
@@ -94,11 +94,11 @@
 
 <table>
   <tr><th style="width:30%">Perangkat / Bahan</th><th>Keterangan</th></tr>
-  <tr><td>Aplikasi Modul 12</td><td>Login, dua peran, CRUD buku, kategori</td></tr>
-  <tr><td>Dokumen RPS</td><td>Acuan CPMK dan indikator pertemuan 13</td></tr>
-  <tr><td>Diagram / kertas</td><td>Untuk wireframe dan alur MVC</td></tr>
-  <tr><td>Git</td><td>Menyiapkan branch praktik untuk Modul 14</td></tr>
-  <tr><td>Browser</td><td>Membuka rancangan dan referensi tampilan</td></tr>
+  <tr><td style="width:30%">Aplikasi Modul 12</td><td>Login, dua peran, CRUD buku, kategori</td></tr>
+  <tr><td style="width:30%">Dokumen RPS</td><td>Acuan CPMK dan indikator pertemuan 13</td></tr>
+  <tr><td style="width:30%">Diagram / kertas</td><td>Untuk wireframe dan alur MVC</td></tr>
+  <tr><td style="width:30%">Git</td><td>Menyiapkan branch praktik untuk Modul 14</td></tr>
+  <tr><td style="width:30%">Browser</td><td>Membuka rancangan dan referensi tampilan</td></tr>
 </table>
 
 <p>Data awal yang dipakai dalam rancangan: BK001 Dasar PHP dan BK002 Belajar Laravel pada kategori Pemrograman, serta dua akun admin dan pembaca.</p>
@@ -109,32 +109,32 @@
 
 <table>
   <tr><th style="width:20%">Fitur</th><th style="width:12%">Admin</th><th style="width:14%">Pembaca</th><th>Kriteria penerimaan</th></tr>
-  <tr><td>Login/logout</td><td>Ya</td><td>Ya</td><td>Akun ber-hash; keluar mengakhiri sesi</td></tr>
-  <tr><td>Daftar dan cari</td><td>Ya</td><td>Ya</td><td>cari=Laravel menghasilkan BK002</td></tr>
-  <tr><td>Filter kategori</td><td>Ya</td><td>Ya</td><td>Pemrograman menampilkan BK001 dan BK002</td></tr>
-  <tr><td>Tambah/ubah/hapus</td><td>Ya</td><td>Tidak</td><td>Pembaca mendapat 403 walau mengetik URL langsung</td></tr>
+  <tr><td style="width:20%">Login/logout</td><td style="width:12%">Ya</td><td style="width:14%">Ya</td><td>Akun ber-hash; keluar mengakhiri sesi</td></tr>
+  <tr><td style="width:20%">Daftar dan cari</td><td style="width:12%">Ya</td><td style="width:14%">Ya</td><td>cari=Laravel menghasilkan BK002</td></tr>
+  <tr><td style="width:20%">Filter kategori</td><td style="width:12%">Ya</td><td style="width:14%">Ya</td><td>Pemrograman menampilkan BK001 dan BK002</td></tr>
+  <tr><td style="width:20%">Tambah/ubah/hapus</td><td style="width:12%">Ya</td><td style="width:14%">Tidak</td><td>Pembaca mendapat 403 walau mengetik URL langsung</td></tr>
 </table>
 
 <p class="flush">Skema tiga tabel yang digunakan:</p>
 
 <table>
   <tr><th style="width:16%">Entitas</th><th style="width:40%">Atribut pokok</th><th>Relasi / aturan</th></tr>
-  <tr><td>users</td><td>id, name, email, password, role</td><td>Email unik; role admin/pembaca</td></tr>
-  <tr><td>kategoris</td><td>id, nama</td><td>Nama unik; satu kategori punya banyak buku</td></tr>
-  <tr><td>bukus</td><td>id, kode, judul, kategori_id</td><td>Kode unik; kategori_id FK ke kategoris.id</td></tr>
+  <tr><td style="width:16%">users</td><td style="width:40%">id, name, email, password, role</td><td>Email unik; role admin/pembaca</td></tr>
+  <tr><td style="width:16%">kategoris</td><td style="width:40%">id, nama</td><td>Nama unik; satu kategori punya banyak buku</td></tr>
+  <tr><td style="width:16%">bukus</td><td style="width:40%">id, kode, judul, kategori_id</td><td>Kode unik; kategori_id FK ke kategoris.id</td></tr>
 </table>
 
 <p class="flush">Alur MVC yang direncanakan:</p>
 
 <table>
   <tr><th style="width:12%">Langkah</th><th style="width:48%">Komponen</th><th>Hasil</th></tr>
-  <tr><td class="c">1</td><td>GET /buku â†’ BukuController@index</td><td>Query tervalidasi</td></tr>
-  <tr><td class="c">2</td><td>Model Buku dengan relasi Kategori</td><td>Hanya BK002 ditemukan</td></tr>
-  <tr><td class="c">3</td><td>resources/views/buku/index.blade.php</td><td>Tabel satu baris tanpa aksi</td></tr>
-  <tr><td class="c">4</td><td>auth â†’ can:kelola-buku</td><td>403 sebelum controller CRUD</td></tr>
+  <tr><td style="width:12%" class="c">1</td><td style="width:48%">GET /buku â†’ BukuController@index</td><td>Query tervalidasi</td></tr>
+  <tr><td style="width:12%" class="c">2</td><td style="width:48%">Model Buku dengan relasi Kategori</td><td>Hanya BK002 ditemukan</td></tr>
+  <tr><td style="width:12%" class="c">3</td><td style="width:48%">resources/views/buku/index.blade.php</td><td>Tabel satu baris tanpa aksi</td></tr>
+  <tr><td style="width:12%" class="c">4</td><td style="width:48%">auth â†’ can:kelola-buku</td><td>403 sebelum controller CRUD</td></tr>
 </table>
 
-<p>Wireframe direncanakan sebagai berikut: judul â€œDaftar Bukuâ€, keterangan pengguna, form pencarian berisi kata kunci Laravel, pilihan kategori Pemrograman, tombol Terapkan, dan tabel dengan satu baris BK002 untuk pembaca atau dua baris BK001/BK002 untuk filter kategori.</p>
+<p>Wireframe direncanakan sebagai berikut: judul "Daftar Buku", keterangan pengguna, form pencarian berisi kata kunci Laravel, pilihan kategori Pemrograman, tombol Terapkan, dan tabel dengan satu baris BK002 untuk pembaca atau dua baris BK001/BK002 untuk filter kategori.</p>
 
 <h2 class="sec">V. Langkah dan Kode Penting</h2>
 
@@ -153,7 +153,7 @@
 <ul class="bullet"><li>Diberikan akun pembaca serta BK001/BK002; ketika GET /buku?cari=Laravel; maka hanya BK002 tampil dan kolom Aksi tidak ada.</li>
   <li>Diberikan akun admin; ketika GET /buku?cari=Laravel; maka BK002 tampil dengan kolom Aksi.</li>
   <li>Diberikan kategori Pemrograman; ketika GET /buku?kategori_id=1; maka BK001 dan BK002 tampil.</li>
-  <li>Diberikan kata kunci TidakAda; ketika GET /buku; maka muncul pesan â€œBuku tidak ditemukan.â€</li>
+  <li>Diberikan kata kunci TidakAda; ketika GET /buku; maka muncul pesan "Buku tidak ditemukan."</li>
   <li>Diberikan akun pembaca; ketika GET /buku/create atau POST /buku; maka 403 dan data tidak berubah.</li></ul>
 
 <p>Rencana pengelolaan versi: pertahankan branch utama yang bekerja, lalu buat branch <i>praktik/filter-buku</i> pada Modul 14.</p>
@@ -164,11 +164,11 @@
 
 <table>
   <tr><th style="width:5%">No</th><th style="width:24%">Skenario Pemeriksaan</th><th style="width:32%">Langkah / Input Data</th><th>Hasil yang Diperoleh</th></tr>
-  <tr><td class="c">1</td><td>Dua aktor tercatat</td><td>Baca lembar kebutuhan</td><td>Admin dan pembaca beserta masalahnya tertulis.</td></tr>
-  <tr><td class="c">2</td><td>Matriks izin jelas</td><td>Periksa tabel hak akses</td><td>CRUD admin, baca/cari kedua peran, larangan pembaca tertera.</td></tr>
-  <tr><td class="c">3</td><td>Skema konsisten</td><td>Periksa tiga tabel</td><td>Kunci, foreign key, dan aturan unik sesuai.</td></tr>
-  <tr><td class="c">4</td><td>Wireframe dan alur</td><td>Telusuri alur MVC</td><td>Keluaran BK002 dan alur auth â†’ can sesuai.</td></tr>
-  <tr><td class="c">5</td><td>Backlog dan kriteria</td><td>Hitung butir dan kriteria</td><td>Lima backlog dan lima kriteria siap diuji Modul 14.</td></tr>
+  <tr><td style="width:5%" class="c">1</td><td style="width:24%">Dua aktor tercatat</td><td style="width:32%">Baca lembar kebutuhan</td><td>Admin dan pembaca beserta masalahnya tertulis.</td></tr>
+  <tr><td style="width:5%" class="c">2</td><td style="width:24%">Matriks izin jelas</td><td style="width:32%">Periksa tabel hak akses</td><td>CRUD admin, baca/cari kedua peran, larangan pembaca tertera.</td></tr>
+  <tr><td style="width:5%" class="c">3</td><td style="width:24%">Skema konsisten</td><td style="width:32%">Periksa tiga tabel</td><td>Kunci, foreign key, dan aturan unik sesuai.</td></tr>
+  <tr><td style="width:5%" class="c">4</td><td style="width:24%">Wireframe dan alur</td><td style="width:32%">Telusuri alur MVC</td><td>Keluaran BK002 dan alur auth â†’ can sesuai.</td></tr>
+  <tr><td style="width:5%" class="c">5</td><td style="width:24%">Backlog dan kriteria</td><td style="width:32%">Hitung butir dan kriteria</td><td>Lima backlog dan lima kriteria siap diuji Modul 14.</td></tr>
 </table>
 
 <h2 class="sec">VII. Tangkapan Layar dari Pekerjaan Sendiri</h2>
@@ -179,9 +179,9 @@
 
 <table>
   <tr><th style="width:28%">Kendala</th><th style="width:32%">Penyebab</th><th>Solusi</th></tr>
-  <tr><td>Wireframe mudah disalahartikan sebagai hasil program</td><td>Gambar rancangan menyerupai tampilan nyata</td><td>Laporan menyatakan secara tegas bahwa gambar adalah rancangan, bukan bukti kode.</td></tr>
-  <tr><td>Rancangan sulit diuji</td><td>Kriteria terlalu umum</td><td>Kriteria ditulis dengan format diberikan-ketika-maka agar terukur.</td></tr>
-  <tr><td>Perubahan kode berisiko mengganggu branch utama</td><td>Fitur filter belum diimplementasi</td><td>Branch <i>praktik/filter-buku</i> disiapkan sebelum mengubah controller dan view.</td></tr>
+  <tr><td style="width:28%">Wireframe mudah disalahartikan sebagai hasil program</td><td style="width:32%">Gambar rancangan menyerupai tampilan nyata</td><td>Laporan menyatakan secara tegas bahwa gambar adalah rancangan, bukan bukti kode.</td></tr>
+  <tr><td style="width:28%">Rancangan sulit diuji</td><td style="width:32%">Kriteria terlalu umum</td><td>Kriteria ditulis dengan format diberikan-ketika-maka agar terukur.</td></tr>
+  <tr><td style="width:28%">Perubahan kode berisiko mengganggu branch utama</td><td style="width:32%">Fitur filter belum diimplementasi</td><td>Branch <i>praktik/filter-buku</i> disiapkan sebelum mengubah controller dan view.</td></tr>
 </table>
 
 <h2 class="sec">IX. Kesimpulan</h2>

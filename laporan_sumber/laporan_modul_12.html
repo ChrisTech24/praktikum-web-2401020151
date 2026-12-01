@@ -60,12 +60,12 @@
 
 <table>
   <tr><th style="width:24%">Keterangan</th><th>Isi</th></tr>
-  <tr><td>Nama</td><td>Christian Aprilio Sihite</td></tr>
-  <tr><td>NIM</td><td>2401020151</td></tr>
-  <tr><td>Mata kuliah</td><td>Praktikum Pemrograman Web (INF11197)</td></tr>
-  <tr><td>Pertemuan</td><td>12</td></tr>
-  <tr><td>Dosen pengampu</td><td>Berta Erwin Slam, S.T., M.Kom.</td></tr>
-  <tr><td>Tanggal</td><td>1 Desember 2026</td></tr>
+  <tr><td style="width:24%">Nama</td><td>Christian Aprilio Sihite</td></tr>
+  <tr><td style="width:24%">NIM</td><td>2401020151</td></tr>
+  <tr><td style="width:24%">Mata kuliah</td><td>Praktikum Pemrograman Web (INF11197)</td></tr>
+  <tr><td style="width:24%">Pertemuan</td><td>12</td></tr>
+  <tr><td style="width:24%">Dosen pengampu</td><td>Berta Erwin Slam, S.T., M.Kom.</td></tr>
+  <tr><td style="width:24%">Tanggal</td><td>1 Desember 2026</td></tr>
 </table>
 
 <h2 class="sec">II. Tujuan dan Kebutuhan</h2>
@@ -94,20 +94,20 @@
 
 <table>
   <tr><th style="width:26%">Perangkat</th><th>Keterangan</th></tr>
-  <tr><td>Bahasa pemrograman</td><td>PHP 8.3.33</td></tr>
-  <tr><td>Framework</td><td>Laravel 12.x</td></tr>
-  <tr><td>Database</td><td>SQLite (lokal) / MySQL-MariaDB</td></tr>
-  <tr><td>Editor</td><td>Visual Studio Code</td></tr>
-  <tr><td>Browser</td><td>Chrome untuk pengujian dan tangkapan layar</td></tr>
-  <tr><td>Version control</td><td>Git</td></tr>
+  <tr><td style="width:26%">Bahasa pemrograman</td><td>PHP 8.3.33</td></tr>
+  <tr><td style="width:26%">Framework</td><td>Laravel 12.x</td></tr>
+  <tr><td style="width:26%">Database</td><td>SQLite (lokal) / MySQL-MariaDB</td></tr>
+  <tr><td style="width:26%">Editor</td><td>Visual Studio Code</td></tr>
+  <tr><td style="width:26%">Browser</td><td>Chrome untuk pengujian dan tangkapan layar</td></tr>
+  <tr><td style="width:26%">Version control</td><td>Git</td></tr>
 </table>
 
 <p>Dua akun uji disiapkan melalui seeder. Kata sandi hanya untuk latihan lokal dan tidak dicantumkan sebagai kredensial aktif.</p>
 
 <table>
   <tr><th style="width:38%">Email</th><th style="width:34%">Nama</th><th>Role</th></tr>
-  <tr><td>admin@example.test</td><td>Admin Uji</td><td>admin</td></tr>
-  <tr><td>pembaca@example.test</td><td>Pembaca Uji</td><td>pembaca</td></tr>
+  <tr><td style="width:38%">admin@example.test</td><td style="width:34%">Admin Uji</td><td>admin</td></tr>
+  <tr><td style="width:38%">pembaca@example.test</td><td style="width:34%">Pembaca Uji</td><td>pembaca</td></tr>
 </table>
 
 <h2 class="sec">IV. Rancangan/Perubahan MVC</h2>
@@ -116,20 +116,20 @@
 
 <table>
   <tr><th style="width:16%">Komponen</th><th style="width:40%">Sebelum</th><th>Sesudah</th></tr>
-  <tr><td>Model</td><td>Tabel users tanpa kolom role</td><td>Migration menambah kolom <i>role</i> dengan default <i>pembaca</i></td></tr>
-  <tr><td>Controller</td><td>CRUD buku dipanggil semua pengguna yang login</td><td>CRUD tetap, tetapi route tulis dibatasi Gate</td></tr>
-  <tr><td>View</td><td>Tombol Tambah/Ubah/Hapus tampil untuk semua</td><td>Tombol dan kolom aksi dibungkus <i>@can</i></td></tr>
-  <tr><td>Route</td><td>Satu grup resource dengan middleware <i>auth</i></td><td>Daftar tetap terbuka; tulis masuk grup <i>can:kelola-buku</i></td></tr>
+  <tr><td style="width:16%">Model</td><td style="width:40%">Tabel users tanpa kolom role</td><td>Migration menambah kolom <i>role</i> dengan default <i>pembaca</i></td></tr>
+  <tr><td style="width:16%">Controller</td><td style="width:40%">CRUD buku dipanggil semua pengguna yang login</td><td>CRUD tetap, tetapi route tulis dibatasi Gate</td></tr>
+  <tr><td style="width:16%">View</td><td style="width:40%">Tombol Tambah/Ubah/Hapus tampil untuk semua</td><td>Tombol dan kolom aksi dibungkus <i>@can</i></td></tr>
+  <tr><td style="width:16%">Route</td><td style="width:40%">Satu grup resource dengan middleware <i>auth</i></td><td>Daftar tetap terbuka; tulis masuk grup <i>can:kelola-buku</i></td></tr>
 </table>
 
 <p> Hak akses yang direncanakan dan diimplementasikan:</p>
 
 <table>
   <tr><th style="width:38%">Permintaan</th><th>Admin</th><th>Pembaca</th></tr>
-  <tr><td>GET /buku</td><td>200, daftar</td><td>200, daftar</td></tr>
-  <tr><td>GET /buku/create</td><td>200, form</td><td>403 Forbidden</td></tr>
-  <tr><td>POST /buku</td><td>Boleh jika valid</td><td>403 Forbidden</td></tr>
-  <tr><td>PUT/DELETE /buku/{buku}</td><td>Boleh jika valid</td><td>403 Forbidden</td></tr>
+  <tr><td style="width:38%">GET /buku</td><td>200, daftar</td><td>200, daftar</td></tr>
+  <tr><td style="width:38%">GET /buku/create</td><td>200, form</td><td>403 Forbidden</td></tr>
+  <tr><td style="width:38%">POST /buku</td><td>Boleh jika valid</td><td>403 Forbidden</td></tr>
+  <tr><td style="width:38%">PUT/DELETE /buku/{buku}</td><td>Boleh jika valid</td><td>403 Forbidden</td></tr>
 </table>
 
 <h2 class="sec">V. Langkah dan Kode Penting</h2>
@@ -189,6 +189,16 @@ public function boot(): void
 
 <p>Setelah perubahan diterapkan, migration dijalankan dan akun uji dibuat dengan perintah berikut.</p>
 
+<p>Riwayat commit praktikum tercatat sebagai berikut.</p>
+
+<div class="terminal"><span class="g">PS D:\Praktikum Pemrogram Web\praktikum_web_2401020151&gt;</span> git log --oneline -5
+<span class="y">774576b</span> perbarui laporan: status branch main setelah merge modul 12-15
+<span class="y">cf89861</span> Merge praktik/filter-buku ke main: modul 12-15 lengkap
+<span class="y">d33ecd5</span> tambah laporan modul 12-15 (docx), bukti screenshot, dan dokumentasi
+<span class="y">7742038</span> praktikum 15: tambah tes fitur akses dan verifikasi UAT
+<span class="y">f8ac94c</span> praktikum 14: integrasi filter katalog dan uji akses
+<span class="y">2645261</span> praktikum 12: otorisasi multi-role admin/pembaca dengan Gate dan middleware can</div>
+
 <div class="terminal"><span class="g">PS D:\Praktikum Pemrogram Web\praktikum_web_2401020151\praktikum-web-pertemuan9&gt;</span> php artisan migrate
 <span class="g">PS D:\Praktikum Pemrogram Web\praktikum_web_2401020151\praktikum-web-pertemuan9&gt;</span> php artisan db:seed --class=UserSeeder
 <span class="g">PS D:\Praktikum Pemrogram Web\praktikum_web_2401020151\praktikum-web-pertemuan9&gt;</span> php artisan test --compact</div>
@@ -197,12 +207,12 @@ public function boot(): void
 
 <table>
   <tr><th style="width:5%">No</th><th style="width:20%">Skenario Pengujian</th><th style="width:33%">Langkah / Input Data</th><th>Hasil yang Diperoleh</th></tr>
-  <tr><td class="c">1</td><td>Admin melihat daftar</td><td>Login admin, buka /buku</td><td>Daftar tampil, tautan Tambah Buku dan kolom Aksi terlihat.</td></tr>
-  <tr><td class="c">2</td><td>Pembaca melihat daftar</td><td>Login pembaca, buka /buku</td><td>Daftar tampil tanpa tautan Tambah dan tanpa kolom Aksi.</td></tr>
-  <tr><td class="c">3</td><td>Pembaca buka form</td><td>Buka /buku/create langsung</td><td>403 Forbidden; form tidak terbuka.</td></tr>
-  <tr><td class="c">4</td><td>Pembaca kirim data</td><td>POST /buku dengan data valid</td><td>403 Forbidden; jumlah buku tidak berubah.</td></tr>
-  <tr><td class="c">5</td><td>Kode duplikat</td><td>Admin tambah buku dengan BK001</td><td>Validasi menolak: â€œKode buku sudah digunakan.â€</td></tr>
-  <tr><td class="c">6</td><td>Post tanpa token</td><td>Kirim POST /buku tanpa token CSRF</td><td>Ditolak 419 Page Expired; data tidak berubah.</td></tr>
+  <tr><td style="width:5%" class="c">1</td><td style="width:20%">Admin melihat daftar</td><td style="width:33%">Login admin, buka /buku</td><td>Daftar tampil, tautan Tambah Buku dan kolom Aksi terlihat.</td></tr>
+  <tr><td style="width:5%" class="c">2</td><td style="width:20%">Pembaca melihat daftar</td><td style="width:33%">Login pembaca, buka /buku</td><td>Daftar tampil tanpa tautan Tambah dan tanpa kolom Aksi.</td></tr>
+  <tr><td style="width:5%" class="c">3</td><td style="width:20%">Pembaca buka form</td><td style="width:33%">Buka /buku/create langsung</td><td>403 Forbidden; form tidak terbuka.</td></tr>
+  <tr><td style="width:5%" class="c">4</td><td style="width:20%">Pembaca kirim data</td><td style="width:33%">POST /buku dengan data valid</td><td>403 Forbidden; jumlah buku tidak berubah.</td></tr>
+  <tr><td style="width:5%" class="c">5</td><td style="width:20%">Kode duplikat</td><td style="width:33%">Admin tambah buku dengan BK001</td><td>Validasi menolak: "Kode buku sudah digunakan."</td></tr>
+  <tr><td style="width:5%" class="c">6</td><td style="width:20%">Post tanpa token</td><td style="width:33%">Kirim POST /buku tanpa token CSRF</td><td>Ditolak 419 Page Expired; data tidak berubah.</td></tr>
 </table>
 
 <h2 class="sec">VII. Tangkapan Layar dari Pekerjaan Sendiri</h2>
@@ -218,10 +228,10 @@ public function boot(): void
 
 <table>
   <tr><th style="width:26%">Kendala</th><th style="width:32%">Penyebab</th><th>Solusi</th></tr>
-  <tr><td>Tes lama gagal dengan 403</td><td>User factory membuat akun berrole pembaca</td><td>State <i>admin()</i> ditambahkan dan beforeEach memakai akun admin.</td></tr>
-  <tr><td>Tombol masih tampil untuk pembaca</td><td>Perlindungan hanya di Blade</td><td>Keamanan utama diletakkan di route dengan middleware <i>can:kelola-buku</i>.</td></tr>
-  <tr><td>Akun lama tanpa nilai role</td><td>Kolom baru belum terisi</td><td>Seeder menetapkan role secara eksplisit untuk akun uji.</td></tr>
-  <tr><td>Role bisa diubah lewat mass assignment</td><td>Role tidak termasuk atribut fillable</td><td>Role sengaja tidak dimasukkan <i>$fillable</i> dan hanya diubah lewat seeder/tinker.</td></tr>
+  <tr><td style="width:26%">Tes lama gagal dengan 403</td><td style="width:32%">User factory membuat akun berrole pembaca</td><td>State <i>admin()</i> ditambahkan dan beforeEach memakai akun admin.</td></tr>
+  <tr><td style="width:26%">Tombol masih tampil untuk pembaca</td><td style="width:32%">Perlindungan hanya di Blade</td><td>Keamanan utama diletakkan di route dengan middleware <i>can:kelola-buku</i>.</td></tr>
+  <tr><td style="width:26%">Akun lama tanpa nilai role</td><td style="width:32%">Kolom baru belum terisi</td><td>Seeder menetapkan role secara eksplisit untuk akun uji.</td></tr>
+  <tr><td style="width:26%">Role bisa diubah lewat mass assignment</td><td style="width:32%">Role tidak termasuk atribut fillable</td><td>Role sengaja tidak dimasukkan <i>$fillable</i> dan hanya diubah lewat seeder/tinker.</td></tr>
 </table>
 
 <h2 class="sec">IX. Kesimpulan</h2>
@@ -237,14 +247,6 @@ public function boot(): void
 <p class="flush"><a href="https://github.com/ChrisTech24/praktikum-web-2401020151">https://github.com/ChrisTech24/praktikum-web-2401020151</a></p>
 
 <p>Seluruh berkas kode praktikum diunggah ke repositori GitHub dengan commit terstruktur. Kode praktikum berada di dalam folder <i>praktikum-web-pertemuan9</i>, pada komit <i>2645261</i> untuk Modul 12.</p>
-
-<div class="terminal"><span class="g">PS D:\Praktikum Pemrogram Web\praktikum_web_2401020151&gt;</span> git log --oneline -5
-<span class="y">774576b</span> perbarui laporan: status branch main setelah merge modul 12-15
-<span class="y">cf89861</span> Merge praktik/filter-buku ke main: modul 12-15 lengkap
-<span class="y">d33ecd5</span> tambah laporan modul 12-15 (docx), bukti screenshot, dan dokumentasi
-<span class="y">7742038</span> praktikum 15: tambah tes fitur akses dan verifikasi UAT
-<span class="y">f8ac94c</span> praktikum 14: integrasi filter katalog dan uji akses
-<span class="y">2645261</span> praktikum 12: otorisasi multi-role admin/pembaca dengan Gate dan middleware can</div>
 
 </body>
 </html>
