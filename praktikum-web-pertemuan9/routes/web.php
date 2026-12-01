@@ -14,7 +14,11 @@ Route::post('/login', [LoginController::class, 'store'])->name('login.store');
 Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
 
 Route::middleware('auth')->group(function (): void {
-    Route::resource('buku', BukuController::class)->except('show');
+    Route::get('/buku', [BukuController::class, 'index'])->name('buku.index');
+
+    Route::middleware('can:kelola-buku')->group(function (): void {
+        Route::resource('buku', BukuController::class)->except(['index', 'show']);
+    });
 });
 
 // 1. READ + PENCARIAN + FILTER
