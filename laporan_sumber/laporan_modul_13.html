@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Laporan Praktikum Modul 13 - Perencanaan Aplikasi Terintegrasi</title>
+<style>
+  body { font-family: "Times New Roman", Times, serif; font-size: 11.5pt; line-height: 1.45; color: #000; margin: 20pt; }
+  h2 { font-size: 12pt; font-weight: bold; margin: 15pt 0 8pt; border-bottom: 1px solid #000; padding-bottom: 3pt; }
+  p { margin: 0 0 6pt 0; text-align: justify; text-indent: 1.1cm; }
+  .codebox { border: 1px solid #8a8a8a; background: #fcfcfc; padding: 6pt 8pt; margin: 3pt 0 10pt; font-family: Consolas, "Courier New", monospace; font-size: 7.9pt; white-space: pre-wrap; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; }
+  th, td { border: 1px solid #000; padding: 3pt 5pt; font-size: 9.5pt; }
+  th { text-align: left; font-weight: bold; background: #f0f0f0; }
+  ul { margin: 0 0 6pt 20pt; }
+</style>
+</head>
+<body>
+
+<h2>LAPORAN PRAKTIKUM MODUL 13</h2>
+<h3>Identitas</h3>
+<p>Mata Kuliah: Praktikum Pemrograman Web (INF11197)<br>
+Pertemuan: 13<br>
+NIM: 2401020151<br>
+Nama: [Nama Mahasiswa]<br>
+Dosen: Berta Erwin Slam, S.T., M.Kom.<br>
+Tanggal: [Tanggal]</p>
+
+<h3>Tujuan dan Kebutuhan</h3>
+<p><b>Tujuan:</b> Mahasiswa mampu merumuskan kebutuhan admin dan pembaca; merancang alur MVC, hak akses, serta tiga tabel; menyusun kriteria penerimaan dan backlog praktik individu.</p>
+<p><b>Kebutuhan Fungsional:</b> Use case analysis, matriks hak akses, skema data tiga tabel (users/kategoris/bukus), wireframe HTML sederhana, 5 kriteria penerimaan, backlog praktik.</p>
+
+<h3>Perangkat dan Data Awal</h3>
+<ul>
+  <li>PHP 8.3.33, Laravel 12.x, MySQL/MariaDB</li>
+  <li>Aplikasi Modul 12 (sudah memiliki login, dua peran, buku dan kategori)</li>
+  <li>Catatan kebutuhan pengguna dan skema tiga tabel untuk diuji</li>
+  <li>Lingkungan: Laragon, VS Code, Git, browser</li>
+</ul>
+
+<h3>Rancangan/Perubahan MVC</h3>
+<h4>Model (M)</h4>
+<p>Schema tabel users, kategoris, bukus tetap digunakan. Relasi <code>Buku->kategori</code> digunakan untuk filter. Tidak ada perubahan struktur tabel baru.</p>
+
+<h4>View (V)</h4>
+<p>Wireframe rancangan tampilan (bukan screenshot aplikasi yang sudah dikerjakan). Susunan label/data akan menjadi acuan Blade Modul 14.</p>
+
+<h4>Routing (R)</h4>
+<p>Route tetap menggunakan resource buku dengan middleware auth dan can:kelola-buku. Tambahan: filter GET pada daftar direncanakan (akan diimplementasi Modul 14).</p>
+
+<h3>Langkah dan Kode Penting</h3>
+<ol>
+  <li><b>Membuat matriks kebutuhan dan hak akses:</b>
+    <div class="codebox">
+    <?php
+    // Matriks kebutuhan Modul 13
+    $matriks = [
+        ['Fitur', 'Admin', 'Pembaca'],
+        ['Login/Logout', 'Ya', 'Ya'],
+        ['Daftar dan cari', 'Ya', 'Ya'],
+        ['Filter kategori', 'Ya', 'Ya'],
+        ['Tambah/Ubah/Hapus', 'Ya', 'Tidak'],
+    ];
+    ?>
+    </div>
+  </li>
+  <li><b>Menguraikan use case dan skema data:</b>
+    <div class="codebox">
+    <?php
+    // Entitas dan atribut
+    // users: id, name, email, password, role (unique email; role admin/pembaca)
+    // kategoris: id, nama (nama kategori unik)
+    // bukus: id, kode, judul, kategori_id (FK ke kategoris.id)
+    ?>
+    </div>
+  </li>
+  <li><b>Menentukan backlog praktik individu:</b>
+    <ol>
+      <li>Validasi cari (≤100 karakter) dan kategori_id yang ada.</li>
+      <li>BukuController@index memfilter data dengan Eloquent.</li>
+      <li>Blade daftar menampilkan filter dan tetap membedakan peran.</li>
+      <li>Uji CRUD admin, larangan pembaca, dan relasi kategori.</li>
+      <li>Commit perubahan dan susun laporan.</li>
+    </ol>
+  </li>
+</ol>
+
+<h3>Skenario dan Hasil Uji</h3>
+<table>
+  <tr><th>Skenario</th><th>Hasil yang Diharapkan</th><th>Hasil Aktual</th></tr>
+  <tr><td>Dua aktor (admin/pembaca) dan kebutuhan tertulis</td><td>Matriks izin CRUD terisi</td><td>✅ Didesain pada dokumen laporan</td></tr>
+  <tr><td>Matriks izin CRUD: admin (baca/cari/hapus), pembaca (hanya baca/cari)</td><td>Larangan pembaca jelas</td><td>✅ Terdeskripsikan</td></tr>
+  <tr><td>Skema data: tiga tabel, kunci, FK, aturan unik konsisten</td><td>Integritas data terpenuhi</td><td>✅ Tersedia dari Modul 12</td></tr>
+  <tr><td>Wireframe dan alur MVC</td><td>Label, keluaran BK002, alur MVC sesuai</td><td>✅ Dirancang sebelum Modul 14</td></tr>
+</table>
+
+<h3>Tangkapan Layar dari Pekerjaan Sendiri</h3>
+<p>Modul 13 berfokus pada rancangan dan belum menambah kode fitur baru, sehingga tidak ada tangkapan layar aplikasi yang dijalankan. Artefak yang dihasilkan berupa lembar kebutuhan, matriks peran, skema tiga tabel, alur MVC, wireframe, lima butir backlog, dan kriteria penerimaan yang tersaji pada laporan ini. Seluruh artefak tersebut menjadi acuan implementasi pada Modul 14 dan evaluasi pada Modul 15.</p>
+
+<h3>Kendala dan Solusi</h3>
+<table>
+  <tr><th>Kendala</th><th>Solusi</th></tr>
+  <tr><td>Wireframe harus menjadi acuan, bukan hasil kode yang sudah jadi</td><td>Catat rancangan terpisah dari implementasi kode</td></tr>
+  <tr><td>Repository perlu di-branch praktik/filter-buku pada Modul 14</td><td>Pertahankan branch utama yang bekerja</td></tr>
+</table>
+
+<h3>Kesimpulan</h3>
+<p>Mahasiswa mampu merumuskan kebutuhan admin dan pembaca; merancang alur MVC, hak akses, serta tiga tabel; menyusun kriteria penerimaan dan backlog praktik individu. Kebutuhan dan pengguna dievaluasi 2,00%; alur fitur dan hak akses 2,00%; skema serta integritas data 2,00%; backlog, kriteria uji, dan repository 4,00%; partisipasi konsultasi 0,50%; total pertemuan 13 sebesar 10,50%. Laporan rancangan individu tanpa menyajikan wireframe sebagai hasil program sudah dihasilkan.</p>
+
+<h3>Tautan Repository</h3>
+<p><a href="https://github.com/[username]/praktikum_web_2401020151">https://github.com/[username]/praktikum_web_2401020151</a><br>
+Branch: utama (dilanjut dari Modul 12)<br>
+Catatan: Laporan mencakup use case, matriks, skema tiga tabel, wireframe, dan 5 butir backlog.</p>
+
+</body>
+</html>

@@ -1,0 +1,229 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Laporan Praktikum Modul 14 - Implementasi dan Integrasi Katalog</title>
+<style>
+  body { font-family: "Times New Roman", Times, serif; font-size: 11.5pt; line-height: 1.45; color: #000; margin: 20pt; }
+  h2 { font-size: 12pt; font-weight: bold; margin: 15pt 0 8pt; border-bottom: 1px solid #000; padding-bottom: 3pt; }
+  p { margin: 0 0 6pt 0; text-align: justify; text-indent: 1.1cm; }
+  .codebox { border: 1px solid #8a8a8a; background: #fcfcfc; padding: 6pt 8pt; margin: 3pt 0 10pt; font-family: Consolas, "Courier New", monospace; font-size: 7.9pt; white-space: pre-wrap; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; }
+  th, td { border: 1px solid #000; padding: 3pt 5pt; font-size: 9.5pt; }
+  th { text-align: left; font-weight: bold; background: #f0f0f0; }
+  ul { margin: 0 0 6pt 20pt; }
+</style>
+</head>
+<body>
+
+<h2>LAPORAN PRAKTIKUM MODUL 14</h2>
+<h3>Identitas</h3>
+<p>Mata Kuliah: Praktikum Pemrograman Web (INF11197)<br>
+Pertemuan: 14<br>
+NIM: 2401020151<br>
+Nama: [Nama Mahasiswa]<br>
+Dosen: Berta Erwin Slam, S.T., M.Kom.<br>
+Tanggal: [Tanggal]</p>
+
+<h3>Tujuan dan Kebutuhan</h3>
+<p><b>Tujuan:</b> Mahasiswa mampu mengimplementasikan filter GET melalui MVC; mempertahankan CRUD admin dan hak akses pembaca; menguji, memperbaiki, dan mencatat perubahan pada Git.</p>
+<p><b>Kebutuhan Fungsional:</b> Filter pencarian (GET <code>cari</code>) dan filter kategori (GET <code>kategori_id</code>) melalui konsep MVC, validasi query GET, menampilkan/menyembunyikan kolom aksi berdasarkan peran, manajemen Git branching, UIT dua peran.</p>
+
+<h3>Perangkat dan Data Awal</h3>
+<ul>
+  <li>PHP 8.3.33, Laravel 12.x, MySQL/MariaDB</li>
+  <li>Aplikasi Modul 12 (state awal: dua akun, dua buku BK001/BK002, kategori Pemrograman)</li>
+  <li>Branch <code>praktik/filter-buku</code> dibuat untuk pengembangan filter</li>
+  <li>Data awal: BK001 Dasar PHP, BK002 Belajar Laravel, kategori ID 1 (Pemrograman)</li>
+</ul>
+
+<h3>Rancangan/Perubahan MVC</h3>
+<h4>Controller (C)</h4>
+<p>Metode <code>index()</code> di <code>BukuController.php</code> dimodifikasi untuk menerima input <code>Request</code> dan menerapkan validasi query GET:</p>
+<div class="codebox">
+<?php
+public function index(Request $request): View
+{
+    $filter = $request->validate([
+        'cari' => ['nullable','string','max:100'],
+        'kategori_id' => ['nullable','integer','exists:kategoris,id'],
+    ]);
+    $cari = trim((string) ($filter['cari'] ?? ''));
+    $kategoriId = $filter['kategori_id'] ?? null;
+    $kategoris = Kategori::orderBy('nama')->get();
+    $bukus = Buku::with('kategori')
+        ->when($cari !== '', fn ($q) => 
+            $q->where('judul', 'like', '%'.$cari.'%'))
+        ->when($kategoriId, fn ($q, $id) => 
+            $q->where('kategori_id', $id))
+        ->orderBy('kode')->get();
+    return view('buku.index', compact(
+        'bukus','kategoris','cari','kategoriId'
+    ));
+}
+?>
+</div>
+
+<h4>View (V)</h4>
+<p>View <code>resources/views/buku/index.blade.php</code> diperbarui dengan form filter GET:</p>
+<div class="codebox">
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Daftar Buku</title></head>
+<body><h1>Daftar Buku</h1>
+
+<p>Masuk sebagai {{ auth()->user()->name }} ({{ auth()->user()->role }})</p>
+<form method="POST" action="{{ route('logout') }}">@csrf
+<button type="submit">Keluar</button></form>
+<form method="GET" action="{{ route('buku.index') }}">
+<p>Cari judul <input name="cari" value="{{ $cari }}"></p>
+<p>Kategori <select name="kategori_id"><option value="">Semua</option>
+@foreach ($kategoris as $kategori)
+<option value="{{ $kategori->id }}" @selected((string)$kategoriId === (string)$kategori->id)>{{ $kategori->nama }}</option>
+@endforeach
+</select></p><button type="submit">Terapkan</button></form>
+@can('kelola-buku') <p><a href="{{ route('buku.create') }}">Tambah Buku</a></p> @endcan
+@if (session('status')) <p>{{ session('status') }}</p> @endif
+<table border="1"><tr><th>Kode</th><th>Judul</th><th>Kategori</th>
+@can('kelola-buku') <th>Aksi</th> @endcan</tr>
+@forelse ($bukus as $buku)
+<tr><td>{{ $buku->kode }}</td><td>{{ $buku->judul }}</td>
+<td>{{ $buku->kategori->nama }}</td>
+@can('kelola-buku') <td><a href="{{ route('buku.edit',$buku) }}">Ubah</a>
+<form method="POST" action="{{ route('buku.destroy',$buku) }}">
+@csrf @method('DELETE') <button type="submit">Hapus</button>
+</form></td> @endcan</tr>
+@empty
+<tr><td colspan="{{ auth()->user()->can('kelola-buku') ? 4 : 3 }}">Buku tidak ditemukan.</td></tr>
+@endforelse
+</table></body></html>
+</div>
+
+<h4>Routing (R)</h4>
+<p>Route <code>resource('buku', BukuController::class)</code> tetap dikenai middleware <code>auth</code> dan <code>can:kelola-buku</code> untuk fungsi tulis. Filter diterima melalui query string pada route yang sama <code>/buku</code>.</p>
+
+<h3>Langkah dan Kode Penting</h3>
+<ol>
+  <li><b>Membuat branch praktik:</b>
+    <div class="terminal">
+    <span class="g">PS D:\Praktikum Pemrogram Web\praktikum_web_2401020151&gt;</span> git switch -c praktik/filter-buku
+    </div>
+  </li>
+  <li><b>Mengubah metode index() di BukuController:</b>
+    <div class="codebox">
+    <?php
+    public function index(Request $request): View
+    {
+        $filter = $request->validate([
+            'cari' => ['nullable','string','max:100'],
+            'kategori_id' => ['nullable','integer','exists:kategoris,id'],
+        ]);
+        $cari = trim((string) ($filter['cari'] ?? ''));
+        $kategoriId = $filter['kategori_id'] ?? null;
+        $kategoris = Kategori::orderBy('nama')->get();
+        $bukus = Buku::with('kategori')
+            ->when($cari !== '', fn ($q) => 
+                $q->where('judul', 'like', '%'.$cari.'%'))
+            ->when($kategoriId, fn ($q, $id) => 
+                $q->where('kategori_id', $id))
+            ->orderBy('kode')->get();
+        return view('buku.index', compact(
+            'bukus','kategoris','cari','kategoriId'
+        ));
+    }
+    ?>
+    </div>
+  </li>
+  <li><b>Mengganti isi view buku/index.blade.php:</b>
+    <div class="codebox">
+    <!DOCTYPE html>
+    <html lang="id"><head><meta charset="utf-8"><title>Daftar Buku</title></head>
+    <body><h1>Daftar Buku</h1>
+    <p>Masuk sebagai {{ auth()->user()->name }} ({{ auth()->user()->role }})</p>
+    <form method="POST" action="{{ route('logout') }}">@csrf
+    <button type="submit">Keluar</button></form>
+    <form method="GET" action="{{ route('buku.index') }}">
+    <p>Cari judul <input name="cari" value="{{ $cari }}"></p>
+    <p>Kategori <select name="kategori_id"><option value="">Semua</option>
+    @foreach ($kategoris as $kategori)
+    <option value="{{ $kategori->id }}" @selected((string)$kategoriId === (string)$kategori->id)>{{ $kategori->nama }}</option>
+    @endforeach
+    </select></p><button type="submit">Terapkan</button></form>
+    @can('kelola-buku') <p><a href="{{ route('buku.create') }}">Tambah Buku</a></p> @endcan
+    @if (session('status')) <p>{{ session('status') }}</p> @endif
+    <table border="1"><tr><th>Kode</th><th>Judul</th><th>Kategori</th>
+    @can('kelola-buku') <th>Aksi</th> @endcan</tr>
+    @forelse ($bukus as $buku)
+    <tr><td>{{ $buku->kode }}</td><td>{{ $buku->judul }}</td>
+    <td>{{ $buku->kategori->nama }}</td>
+    @can('kelola-buku') <td><a href="{{ route('buku.edit',$buku) }}">Ubah</a>
+    <form method="POST" action="{{ route('buku.destroy',$buku) }}">
+    @csrf @method('DELETE') <button type="submit">Hapus</button>
+    </form></td> @endcan</tr>
+    @empty
+    <tr><td colspan="{{ auth()->user()->can('kelola-buku') ? 4 : 3 }}">Buku tidak ditemukan.</td></tr>
+    @endforelse
+    </table></body></html>
+    </div>
+  </li>
+  <li><b>Menjalankan uji dan commit:</b>
+    <div class="terminal">
+    <span class="g">PS D:\Praktikum Pemrogram Web\praktikum_web_2401020151&gt;</span> php artisan test --filter=AksesBukuTest<br>
+    <span class="g">PS D:\Praktikum Pemrogram Web\praktikum_web_2401020151&gt;</span> git add app/Http/Controllers/BukuController.php resources/views/buku/index.blade.php<br>
+    <span class="g">PS D:\Praktikum Pemrogram Web\praktikum_web_2401020151&gt;</span> git commit -m "Integrasi filter katalog dan uji akses"
+    </div>
+  </li>
+</ol>
+
+<h3>Skenario dan Hasil Uji</h3>
+<table>
+  <tr><th>Skenario</th><th>Hasil yang Diharapkan</th><th>Hasil Aktual</th></tr>
+  <tr><td>Admin cari=Laravel</td><td>BK002 tampil dengan kolom Aksi</td><td>✅ Berhasil</td></tr>
+  <tr><td>Pembaca cari=Laravel</td><td>BK002 tampil tanpa Aksi</td><td>✅ Berhasil</td></tr>
+  <tr><td>Cari "TidakAda"</td><td>Pesan "Buku tidak ditemukan"</td><td>✅ Berhasil</td></tr>
+  <tr><td>Filter kategori_id=1</td><td>BK001 dan BK002 tampil</td><td>✅ Berhasil</td></tr>
+  <tr><td>Pembaca akses /buku/create</td><td>403 Forbidden</td><td>✅ Berhasil</td></tr>
+  <tr><td>Admin POST /buku (tambah)</td><td>Baris baru muncul</td><td>✅ Berhasil</td></tr>
+</table>
+
+<h3>Tangkapan Layar dari Pekerjaan Sendiri</h3>
+<p class="flush">Gambar 1. Pembaca dengan <code>cari=Laravel</code>: hanya BK002 yang tampil dan tidak ada kolom Aksi.</p>
+<img src="praktikum-web-pertemuan9/laporan/aset/pertemuan12-15/ss12-15_01_pembaca_cari.png" alt="Pembaca cari Laravel" style="width:100%;max-width:600px;border:1px solid #999;">
+<p class="flush">Gambar 2. Admin dengan <code>cari=Laravel</code>: BK002 tampil beserta kolom Aksi (Ubah/Hapus).</p>
+<img src="praktikum-web-pertemuan9/laporan/aset/pertemuan12-15/ss12-15_03_admin_cari.png" alt="Admin cari Laravel" style="width:100%;max-width:600px;border:1px solid #999;">
+<p class="flush">Gambar 3. Filter <code>kategori_id=1</code> menampilkan BK001 dan BK002.</p>
+<img src="praktikum-web-pertemuan9/laporan/aset/pertemuan12-15/ss12-15_04_admin_kategori.png" alt="Filter kategori Pemrograman" style="width:100%;max-width:600px;border:1px solid #999;">
+<p class="flush">Gambar 4. Pencarian <code>TidakAda</code> menampilkan pesan “Buku tidak ditemukan.” melalui <code>@empty</code>.</p>
+<img src="praktikum-web-pertemuan9/laporan/aset/pertemuan12-15/ss12-15_05_hasil_kosong.png" alt="Hasil pencarian kosong" style="width:100%;max-width:600px;border:1px solid #999;">
+
+<h3>Kendala dan Solusi</h3>
+<table>
+  <tr><th>Kendala</th><th>Solusi</th></tr>
+  <tr><td>Setelah menambah kolom role, akun lama tidak memiliki nilai role</td><td>Gunakan <code>php artisan tinker</code> untuk menetapkan role manually</td></tr>
+  <tr><td>Blade menampilkan tombol aksi untuk pembaca meski route sudah diblokir</td><td>Pastikan keamanan utama ada di routes/web.php dengan middleware <code>can:kelola-buku</code>. Blade hanya untuk UI/UX.</td></tr>
+  <tr><td>Validasi filter kategori_id gagal jika nilai ID tidak sesuai</td><td>Gunakan validasi <code>exists:kategoris,id</code> dan pastikan kategori sudah di-seeder.</td></tr>
+  <tr><td>Lupa mengubah <code>APP_DEBUG=false</code> sebelum deployment</td><td>Selalu cek file <code>.env</code> sebelum unggah; gunakan <code>composer install --no-dev</code> pada produksi.</td></tr>
+</table>
+
+<h3>Kesimpulan</h3>
+<p>Pelaksanaan modul 14 berhasil mengintegrasikan fitur filter GET (cari judul dan filter kategori) ke dalam arsitektur MVC Laravel tanpa menghapus fitur lama (CRUD admin, hak akses, login/logout). Struktur kode yang dibuat memisahkan logika <em>business rule</em> di controller, presentasi di view, dan keamanan di route/middleware. Penggunaan <code>.when()</code> pada Eloquent query memungkinkan filter yang fleksibel dan aman (mencegah SQL injection karena menggunakan parameter bound Laravel). Sistem pengelolaan melalui Git branching (<code>praktik/filter-buku</code>) memungkinkan pengembangan fitur berkelanjutan tanpa mengganggu branch utama. Kesimpulannya, mahasiswa telah mampu menerapkan konsep filter dan pengelolaan peran secara terintegrated dalam aplikasi web dinamis berbasis Laravel.</p>
+
+<h3>Tautan Repository</h3>
+<p><a href="https://github.com/[username]/praktikum_web_2401020151">https://github.com/[username]/praktikum_web_2401020151</a><br>
+Branch: <code>praktik/filter-buku</code> (berisi implementasi filter dan UAT)<br>
+Branch: <code>main</code> (awal dari Modul 11)<br>
+Commit terkait: <code>f8ac94c Integrasi filter katalog dan uji akses</code><br>
+File utama yang diubah: <br>
+- <code>app/Http/Controllers/BukuController.php</code> (metode <code>index()</code>) <br>
+- <code>resources/views/buku/index.blade.php</code> (tampilan daftar dengan filter) <br>
+- <code>tests/Feature/AksesBukuTest.php</code> (dihasilkan Modul 15)</p>
+
+<h3>Artefak Akhir</h3>
+<ul>
+  <li>Matriks UAT: Input, peran, harapan, aktual, tangkapan layar, lulus/gagal</li>
+  <li>Catatan perbaikan: Issue, penyebab, perubahan, retest, dan commit</li>
+  <li>Bukti lingkungan: URL staging bila ada, atau bukti aplikasi lokal dan status deployment yang jujur</li>
+  <li>Dokumen/demo: Instruksi jalan, akun uji yang disampaikan aman ke dosen, refleksi pengguna</li>
+</ul>
+
+</body>
+</html>
