@@ -1,115 +1,202 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Laporan Praktikum Modul 13 - Perencanaan Aplikasi Terintegrasi</title>
+<title>Laporan Praktikum 13 - Pemrograman Web</title>
 <style>
-  body { font-family: "Times New Roman", Times, serif; font-size: 11.5pt; line-height: 1.45; color: #000; margin: 20pt; }
-  h2 { font-size: 12pt; font-weight: bold; margin: 15pt 0 8pt; border-bottom: 1px solid #000; padding-bottom: 3pt; }
-  p { margin: 0 0 6pt 0; text-align: justify; text-indent: 1.1cm; }
-  .codebox { border: 1px solid #8a8a8a; background: #fcfcfc; padding: 6pt 8pt; margin: 3pt 0 10pt; font-family: Consolas, "Courier New", monospace; font-size: 7.9pt; white-space: pre-wrap; }
-  table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; }
-  th, td { border: 1px solid #000; padding: 3pt 5pt; font-size: 9.5pt; }
+  @page { size: A4; margin: 20mm 22mm 18mm 22mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 11.5pt; line-height: 1.45; color: #000; margin: 0; }
+  p { margin: 0 0 7pt; text-align: justify; text-indent: 1.1cm; }
+  p.flush { text-indent: 0; }
+  .cover { height: 257mm; display: flex; flex-direction: column; align-items: center; text-align: center; page-break-after: always; }
+  .cover-title { font-weight: bold; font-size: 14pt; line-height: 1.45; margin-top: 6mm; letter-spacing: .2pt; }
+  .cover-logo { width: 5.3cm; margin-top: 30mm; }
+  .cover-info { margin-top: 32mm; font-size: 12pt; line-height: 2; }
+  .cover-info .block { margin-bottom: 9mm; }
+  .cover-footer { margin-top: auto; font-weight: bold; font-size: 12.5pt; line-height: 1.55; }
+  h2.sec { font-size: 11.5pt; font-weight: bold; margin: 17pt 0 6pt; page-break-after: avoid; }
+  h2.sec:first-of-type { margin-top: 0; }
+  .newpage { page-break-before: always; }
+  ol.obj { margin: 0 0 8pt 0; padding-left: 20pt; }
+  ol.obj li, ul.bullet li { margin-bottom: 3.5pt; text-align: justify; }
+  ul.bullet { margin: 0 0 8pt 0; padding-left: 18pt; }
+  .codebox { border: 1px solid #8a8a8a; background: #fcfcfc; padding: 6pt 8pt; margin: 3pt 0 12pt; font-family: Consolas, "Courier New", monospace; font-size: 7.9pt; line-height: 1.28; white-space: pre-wrap; word-break: break-word; page-break-inside: auto; }
+  .caption-code { font-size: 9.5pt; font-style: italic; margin: -8pt 0 12pt; text-indent: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 3pt 0 10pt; page-break-inside: auto; }
+  th, td { border: 1px solid #000; padding: 4.5pt 5pt; vertical-align: top; font-size: 10pt; line-height: 1.3; }
   th { text-align: left; font-weight: bold; background: #f0f0f0; }
-  ul { margin: 0 0 6pt 20pt; }
+  td.c, th.c { text-align: center; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 10pt; margin-top: 2pt; }
+  .shots figure { margin: 0; page-break-inside: avoid; }
+  .shots img { width: 100%; border: 1px solid #999; display: block; }
+  .shots figcaption { font-size: 9pt; text-align: center; line-height: 1.25; margin-top: 2pt; }
+  .terminal { background: #1b1b1b; color: #d7d7d7; font-family: Consolas, monospace; font-size: 8.5pt; line-height: 1.35; padding: 8pt 10pt; border-radius: 2pt; margin: 3pt 0 10pt; white-space: pre-wrap; }
+  .terminal .g { color: #4ec9b0; }
+  .terminal .y { color: #d7ba7d; }
+  a { color: #0563c1; }
 </style>
 </head>
 <body>
 
-<h2>LAPORAN PRAKTIKUM MODUL 13</h2>
-<h3>Identitas</h3>
-<p>Mata Kuliah: Praktikum Pemrograman Web (INF11197)<br>
-Pertemuan: 13<br>
-NIM: 2401020151<br>
-Nama: [Nama Mahasiswa]<br>
-Dosen: Berta Erwin Slam, S.T., M.Kom.<br>
-Tanggal: [Tanggal]</p>
+<div class="cover">
+  <div class="cover-title">TUGAS PRAKTIKUM 13<br>PRAKTIKUM PEMROGRAMAN WEB</div>
+  <img class="cover-logo" src="../praktikum-web-pertemuan9/laporan/aset/logo_putih.png" alt="Logo Universitas Maritim Raja Ali Haji">
+  <div class="cover-info">
+    <div class="block">Dosen Pengampu:<br>Berta Erwin Slam, S.T., M.Kom.</div>
+    <div class="block">Disusun oleh:<br>Christian Aprilio Sihite 2401020151</div>
+  </div>
+  <div class="cover-footer">
+    UNIVERSITAS MARITIM RAJA ALI HAJI<br>
+    FAKULTAS TEKNIK DAN TEKNOLOGI KEMARITIMAN<br>
+    TEKNIK INFORMATIKA<br>
+    2026
+  </div>
+</div>
 
-<h3>Tujuan dan Kebutuhan</h3>
-<p><b>Tujuan:</b> Mahasiswa mampu merumuskan kebutuhan admin dan pembaca; merancang alur MVC, hak akses, serta tiga tabel; menyusun kriteria penerimaan dan backlog praktik individu.</p>
-<p><b>Kebutuhan Fungsional:</b> Use case analysis, matriks hak akses, skema data tiga tabel (users/kategoris/bukus), wireframe HTML sederhana, 5 kriteria penerimaan, backlog praktik.</p>
+<h2 class="sec">I. Identitas</h2>
 
-<h3>Perangkat dan Data Awal</h3>
-<ul>
-  <li>PHP 8.3.33, Laravel 12.x, MySQL/MariaDB</li>
-  <li>Aplikasi Modul 12 (sudah memiliki login, dua peran, buku dan kategori)</li>
-  <li>Catatan kebutuhan pengguna dan skema tiga tabel untuk diuji</li>
-  <li>Lingkungan: Laragon, VS Code, Git, browser</li>
-</ul>
+<p>Laporan ini disusun sebagai bukti pelaksanaan Praktikum Pemrograman Web (INF11197) Pertemuan 13 tentang perencanaan praktik aplikasi terintegrasi. Identitas praktikum tercantum pada tabel berikut.</p>
 
-<h3>Rancangan/Perubahan MVC</h3>
-<h4>Model (M)</h4>
-<p>Schema tabel users, kategoris, bukus tetap digunakan. Relasi <code>Buku->kategori</code> digunakan untuk filter. Tidak ada perubahan struktur tabel baru.</p>
-
-<h4>View (V)</h4>
-<p>Wireframe rancangan tampilan (bukan screenshot aplikasi yang sudah dikerjakan). Susunan label/data akan menjadi acuan Blade Modul 14.</p>
-
-<h4>Routing (R)</h4>
-<p>Route tetap menggunakan resource buku dengan middleware auth dan can:kelola-buku. Tambahan: filter GET pada daftar direncanakan (akan diimplementasi Modul 14).</p>
-
-<h3>Langkah dan Kode Penting</h3>
-<ol>
-  <li><b>Membuat matriks kebutuhan dan hak akses:</b>
-    <div class="codebox">
-    <?php
-    // Matriks kebutuhan Modul 13
-    $matriks = [
-        ['Fitur', 'Admin', 'Pembaca'],
-        ['Login/Logout', 'Ya', 'Ya'],
-        ['Daftar dan cari', 'Ya', 'Ya'],
-        ['Filter kategori', 'Ya', 'Ya'],
-        ['Tambah/Ubah/Hapus', 'Ya', 'Tidak'],
-    ];
-    ?>
-    </div>
-  </li>
-  <li><b>Menguraikan use case dan skema data:</b>
-    <div class="codebox">
-    <?php
-    // Entitas dan atribut
-    // users: id, name, email, password, role (unique email; role admin/pembaca)
-    // kategoris: id, nama (nama kategori unik)
-    // bukus: id, kode, judul, kategori_id (FK ke kategoris.id)
-    ?>
-    </div>
-  </li>
-  <li><b>Menentukan backlog praktik individu:</b>
-    <ol>
-      <li>Validasi cari (≤100 karakter) dan kategori_id yang ada.</li>
-      <li>BukuController@index memfilter data dengan Eloquent.</li>
-      <li>Blade daftar menampilkan filter dan tetap membedakan peran.</li>
-      <li>Uji CRUD admin, larangan pembaca, dan relasi kategori.</li>
-      <li>Commit perubahan dan susun laporan.</li>
-    </ol>
-  </li>
-</ol>
-
-<h3>Skenario dan Hasil Uji</h3>
 <table>
-  <tr><th>Skenario</th><th>Hasil yang Diharapkan</th><th>Hasil Aktual</th></tr>
-  <tr><td>Dua aktor (admin/pembaca) dan kebutuhan tertulis</td><td>Matriks izin CRUD terisi</td><td>✅ Didesain pada dokumen laporan</td></tr>
-  <tr><td>Matriks izin CRUD: admin (baca/cari/hapus), pembaca (hanya baca/cari)</td><td>Larangan pembaca jelas</td><td>✅ Terdeskripsikan</td></tr>
-  <tr><td>Skema data: tiga tabel, kunci, FK, aturan unik konsisten</td><td>Integritas data terpenuhi</td><td>✅ Tersedia dari Modul 12</td></tr>
-  <tr><td>Wireframe dan alur MVC</td><td>Label, keluaran BK002, alur MVC sesuai</td><td>✅ Dirancang sebelum Modul 14</td></tr>
+  <tr><th style="width:24%">Keterangan</th><th>Isi</th></tr>
+  <tr><td>Nama</td><td>Christian Aprilio Sihite</td></tr>
+  <tr><td>NIM</td><td>2401020151</td></tr>
+  <tr><td>Mata kuliah</td><td>Praktikum Pemrograman Web (INF11197)</td></tr>
+  <tr><td>Pertemuan</td><td>13</td></tr>
+  <tr><td>Dosen pengampu</td><td>Berta Erwin Slam, S.T., M.Kom.</td></tr>
+  <tr><td>Tanggal</td><td>1 Desember 2026</td></tr>
 </table>
 
-<h3>Tangkapan Layar dari Pekerjaan Sendiri</h3>
-<p>Modul 13 berfokus pada rancangan dan belum menambah kode fitur baru, sehingga tidak ada tangkapan layar aplikasi yang dijalankan. Artefak yang dihasilkan berupa lembar kebutuhan, matriks peran, skema tiga tabel, alur MVC, wireframe, lima butir backlog, dan kriteria penerimaan yang tersaji pada laporan ini. Seluruh artefak tersebut menjadi acuan implementasi pada Modul 14 dan evaluasi pada Modul 15.</p>
+<h2 class="sec">II. Tujuan dan Kebutuhan</h2>
 
-<h3>Kendala dan Solusi</h3>
+<p>Setelah menyelesaikan Pertemuan 13, mahasiswa mampu merumuskan kebutuhan admin dan pembaca, merancang alur MVC serta hak akses dan skema tiga tabel, dan menyusun kriteria penerimaan serta backlog praktik individu.</p>
+
+<p>Kasus yang digunakan adalah Katalog Buku Laboratorium. Petugas laboratorium sebagai admin mengelola buku, sedangkan mahasiswa sebagai pembaca mencari buku berdasarkan judul atau kategori tanpa mengubah data.</p>
+
 <table>
-  <tr><th>Kendala</th><th>Solusi</th></tr>
-  <tr><td>Wireframe harus menjadi acuan, bukan hasil kode yang sudah jadi</td><td>Catat rancangan terpisah dari implementasi kode</td></tr>
-  <tr><td>Repository perlu di-branch praktik/filter-buku pada Modul 14</td><td>Pertahankan branch utama yang bekerja</td></tr>
+  <tr><th style="width:16%">Pengguna</th><th style="width:34%">Masalah</th><th>Kebutuhan terukur</th></tr>
+  <tr><td>Admin</td><td>Daftar buku sulit ditelusuri</td><td>Cari judul dan filter kategori, tetap bisa tambah/ubah/hapus</td></tr>
+  <tr><td>Pembaca</td><td>Tidak cepat menemukan buku</td><td>Cari dan filter tanpa akses fungsi tulis</td></tr>
 </table>
 
-<h3>Kesimpulan</h3>
-<p>Mahasiswa mampu merumuskan kebutuhan admin dan pembaca; merancang alur MVC, hak akses, serta tiga tabel; menyusun kriteria penerimaan dan backlog praktik individu. Kebutuhan dan pengguna dievaluasi 2,00%; alur fitur dan hak akses 2,00%; skema serta integritas data 2,00%; backlog, kriteria uji, dan repository 4,00%; partisipasi konsultasi 0,50%; total pertemuan 13 sebesar 10,50%. Laporan rancangan individu tanpa menyajikan wireframe sebagai hasil program sudah dihasilkan.</p>
+<p class="flush">Secara khusus praktikum ini bertujuan:</p>
 
-<h3>Tautan Repository</h3>
-<p><a href="https://github.com/[username]/praktikum_web_2401020151">https://github.com/[username]/praktikum_web_2401020151</a><br>
-Branch: <code>main</code> (berisi seluruh modul 12-15 setelah merge)<br>
-Catatan: Laporan mencakup use case, matriks, skema tiga tabel, wireframe, dan 5 butir backlog.</p>
+<ol class="obj"><li>Menyusun matriks kebutuhan dan hak akses dua peran.</li>
+  <li>Memetakan use case dan alur MVC dari permintaan hingga tampilan.</li>
+  <li>Menguraikan skema users, kategoris, dan bukus beserta kunci dan relasinya.</li>
+  <li>Membuat wireframe daftar buku yang akan dikodekan pada Modul 14.</li>
+  <li>Menyusun lima butir backlog dan kriteria penerimaan yang dapat diuji.</li></ol>
+
+<h2 class="sec">III. Perangkat/Data Awal</h2>
+
+<p>Modul ini berfokus pada rancangan dan belum menambah kode fitur baru. Keadaan awal adalah aplikasi Modul 12 yang sudah berjalan dengan login, dua peran, buku, dan kategori.</p>
+
+<table>
+  <tr><th style="width:30%">Perangkat / Bahan</th><th>Keterangan</th></tr>
+  <tr><td>Aplikasi Modul 12</td><td>Login, dua peran, CRUD buku, kategori</td></tr>
+  <tr><td>Dokumen RPS</td><td>Acuan CPMK dan indikator pertemuan 13</td></tr>
+  <tr><td>Diagram / kertas</td><td>Untuk wireframe dan alur MVC</td></tr>
+  <tr><td>Git</td><td>Menyiapkan branch praktik untuk Modul 14</td></tr>
+  <tr><td>Browser</td><td>Membuka rancangan dan referensi tampilan</td></tr>
+</table>
+
+<p>Data awal yang dipakai dalam rancangan: BK001 Dasar PHP dan BK002 Belajar Laravel pada kategori Pemrograman, serta dua akun admin dan pembaca.</p>
+
+<h2 class="sec">IV. Rancangan/Perubahan MVC</h2>
+
+<p>Matriks hak akses berikut menjadi acuan implementasi sekaligus pengujian pada Modul 14 dan 15.</p>
+
+<table>
+  <tr><th style="width:20%">Fitur</th><th style="width:12%">Admin</th><th style="width:14%">Pembaca</th><th>Kriteria penerimaan</th></tr>
+  <tr><td>Login/logout</td><td>Ya</td><td>Ya</td><td>Akun ber-hash; keluar mengakhiri sesi</td></tr>
+  <tr><td>Daftar dan cari</td><td>Ya</td><td>Ya</td><td>cari=Laravel menghasilkan BK002</td></tr>
+  <tr><td>Filter kategori</td><td>Ya</td><td>Ya</td><td>Pemrograman menampilkan BK001 dan BK002</td></tr>
+  <tr><td>Tambah/ubah/hapus</td><td>Ya</td><td>Tidak</td><td>Pembaca mendapat 403 walau mengetik URL langsung</td></tr>
+</table>
+
+<p class="flush">Skema tiga tabel yang digunakan:</p>
+
+<table>
+  <tr><th style="width:16%">Entitas</th><th style="width:40%">Atribut pokok</th><th>Relasi / aturan</th></tr>
+  <tr><td>users</td><td>id, name, email, password, role</td><td>Email unik; role admin/pembaca</td></tr>
+  <tr><td>kategoris</td><td>id, nama</td><td>Nama unik; satu kategori punya banyak buku</td></tr>
+  <tr><td>bukus</td><td>id, kode, judul, kategori_id</td><td>Kode unik; kategori_id FK ke kategoris.id</td></tr>
+</table>
+
+<p class="flush">Alur MVC yang direncanakan:</p>
+
+<table>
+  <tr><th style="width:12%">Langkah</th><th style="width:48%">Komponen</th><th>Hasil</th></tr>
+  <tr><td class="c">1</td><td>GET /buku â†’ BukuController@index</td><td>Query tervalidasi</td></tr>
+  <tr><td class="c">2</td><td>Model Buku dengan relasi Kategori</td><td>Hanya BK002 ditemukan</td></tr>
+  <tr><td class="c">3</td><td>resources/views/buku/index.blade.php</td><td>Tabel satu baris tanpa aksi</td></tr>
+  <tr><td class="c">4</td><td>auth â†’ can:kelola-buku</td><td>403 sebelum controller CRUD</td></tr>
+</table>
+
+<p>Wireframe direncanakan sebagai berikut: judul â€œDaftar Bukuâ€, keterangan pengguna, form pencarian berisi kata kunci Laravel, pilihan kategori Pemrograman, tombol Terapkan, dan tabel dengan satu baris BK002 untuk pembaca atau dua baris BK001/BK002 untuk filter kategori.</p>
+
+<h2 class="sec">V. Langkah dan Kode Penting</h2>
+
+<p>Modul ini tidak menambah kode aplikasi. Artefak yang dihasilkan berupa rancangan dan backlog berikut.</p>
+
+<p class="flush">Lima butir backlog praktik Modul 14:</p>
+
+<ol class="obj"><li>Validasi <i>cari</i> maksimal 100 karakter dan <i>kategori_id</i> yang ada di tabel kategoris.</li>
+  <li>Ubah <i>BukuController@index</i> untuk memfilter data dengan Eloquent.</li>
+  <li>Tampilkan form filter pada Blade dan pertahankan perbedaan tampilan admin/pembaca.</li>
+  <li>Uji CRUD admin, larangan pembaca, dan relasi kategori.</li>
+  <li>Commit perubahan dan susun laporan beserta bukti browser.</li></ol>
+
+<p class="flush">Kriteria penerimaan yang disusun:</p>
+
+<ul class="bullet"><li>Diberikan akun pembaca serta BK001/BK002; ketika GET /buku?cari=Laravel; maka hanya BK002 tampil dan kolom Aksi tidak ada.</li>
+  <li>Diberikan akun admin; ketika GET /buku?cari=Laravel; maka BK002 tampil dengan kolom Aksi.</li>
+  <li>Diberikan kategori Pemrograman; ketika GET /buku?kategori_id=1; maka BK001 dan BK002 tampil.</li>
+  <li>Diberikan kata kunci TidakAda; ketika GET /buku; maka muncul pesan â€œBuku tidak ditemukan.â€</li>
+  <li>Diberikan akun pembaca; ketika GET /buku/create atau POST /buku; maka 403 dan data tidak berubah.</li></ul>
+
+<p>Rencana pengelolaan versi: pertahankan branch utama yang bekerja, lalu buat branch <i>praktik/filter-buku</i> pada Modul 14.</p>
+
+<h2 class="sec">VI. Skenario serta Hasil Aktual</h2>
+
+<p>Karena modul ini menghasilkan rancangan, hasil aktual berupa kelengkapan artefak yang dapat diuji pada pertemuan berikutnya.</p>
+
+<table>
+  <tr><th style="width:5%">No</th><th style="width:24%">Skenario Pemeriksaan</th><th style="width:32%">Langkah / Input Data</th><th>Hasil yang Diperoleh</th></tr>
+  <tr><td class="c">1</td><td>Dua aktor tercatat</td><td>Baca lembar kebutuhan</td><td>Admin dan pembaca beserta masalahnya tertulis.</td></tr>
+  <tr><td class="c">2</td><td>Matriks izin jelas</td><td>Periksa tabel hak akses</td><td>CRUD admin, baca/cari kedua peran, larangan pembaca tertera.</td></tr>
+  <tr><td class="c">3</td><td>Skema konsisten</td><td>Periksa tiga tabel</td><td>Kunci, foreign key, dan aturan unik sesuai.</td></tr>
+  <tr><td class="c">4</td><td>Wireframe dan alur</td><td>Telusuri alur MVC</td><td>Keluaran BK002 dan alur auth â†’ can sesuai.</td></tr>
+  <tr><td class="c">5</td><td>Backlog dan kriteria</td><td>Hitung butir dan kriteria</td><td>Lima backlog dan lima kriteria siap diuji Modul 14.</td></tr>
+</table>
+
+<h2 class="sec">VII. Tangkapan Layar dari Pekerjaan Sendiri</h2>
+
+<p>Modul 13 berfokus pada rancangan dan belum menghasilkan aplikasi yang dijalankan, sehingga tidak ada tangkapan layar hasil kode. Artefak rancangan berupa matriks kebutuhan, skema tiga tabel, alur MVC, wireframe, backlog, dan kriteria penerimaan tersaji pada laporan ini dan menjadi acuan implementasi Modul 14.</p>
+
+<h2 class="sec">VIII. Kendala dan Solusi</h2>
+
+<table>
+  <tr><th style="width:28%">Kendala</th><th style="width:32%">Penyebab</th><th>Solusi</th></tr>
+  <tr><td>Wireframe mudah disalahartikan sebagai hasil program</td><td>Gambar rancangan menyerupai tampilan nyata</td><td>Laporan menyatakan secara tegas bahwa gambar adalah rancangan, bukan bukti kode.</td></tr>
+  <tr><td>Rancangan sulit diuji</td><td>Kriteria terlalu umum</td><td>Kriteria ditulis dengan format diberikan-ketika-maka agar terukur.</td></tr>
+  <tr><td>Perubahan kode berisiko mengganggu branch utama</td><td>Fitur filter belum diimplementasi</td><td>Branch <i>praktik/filter-buku</i> disiapkan sebelum mengubah controller dan view.</td></tr>
+</table>
+
+<h2 class="sec">IX. Kesimpulan</h2>
+
+<ul class="bullet"><li>Kebutuhan admin dan pembaca berhasil dirumuskan dalam bentuk matriks fitur dan hak akses.</li>
+  <li>Skema users, kategoris, dan bukus beserta kunci serta foreign key konsisten dengan aplikasi yang berjalan.</li>
+  <li>Alur MVC dan wireframe memberikan target keluaran yang jelas, yaitu BK002 untuk pencarian Laravel.</li>
+  <li>Lima butir backlog dan lima kriteria penerimaan siap dipakai pada Modul 14 dan dievaluasi pada Modul 15.</li>
+  <li>Rancangan disusun tanpa menambah kode, sesuai batasan Modul 13.</li></ul>
+
+<h2 class="sec">X. Tautan Repository/Berkas</h2>
+
+<p class="flush"><a href="https://github.com/ChrisTech24/praktikum-web-2401020151">https://github.com/ChrisTech24/praktikum-web-2401020151</a></p>
+
+<p>Seluruh berkas kode praktikum diunggah ke repositori GitHub dengan commit terstruktur. Kode praktikum berada di dalam folder <i>praktikum-web-pertemuan9</i>, rancangan Modul 13 tersimpan pada laporan ini.</p>
 
 </body>
 </html>
