@@ -73,6 +73,47 @@ php artisan test tests/Feature/BukuCrudTest.php
 Skenario yang diuji: halaman indeks, form tambah, simpan data valid,
 tolak kode duplikat, tolak judul kosong, ubah, dan hapus buku.
 
+## Modul 12-15 (otorisasi, filter, UAT, deployment)
+
+### Fitur tambahan
+
+- **Modul 12:** kolom `role` pada tabel `users` (default `pembaca`), Gate `kelola-buku`, dan middleware `can:kelola-buku` pada semua route tulis. Blade menyembunyikan tautan dan kolom aksi untuk pembaca.
+- **Modul 13:** rancangan kebutuhan, matriks hak akses, skema tiga tabel, alur MVC, wireframe, dan backlog praktik (lihat laporan Modul 13).
+- **Modul 14:** filter GET `cari` dan `kategori_id` pada `BukuController@index` dengan validasi dan Eloquent `.when()`; view daftar menampilkan form filter dan pesan `@empty`.
+- **Modul 15:** tes feature `AksesBukuTest`, matriks UAT, uji CSRF manual, dan checklist deployment.
+
+### Akun uji lokal
+
+| Peran | Email | Kata sandi | Keterangan |
+|---|---|---|---|
+| Admin | `admin@example.test` | `LatihanWeb123!` | Dapat menambah, mengubah, dan menghapus buku |
+| Pembaca | `pembaca@example.test` | `BacaWeb123!` | Hanya melihat dan mencari buku |
+
+Keduanya dibuat oleh `UserSeeder`. Kata sandi di atas **hanya untuk latihan lokal**; jangan dipakai pada lingkungan publik.
+
+### Menjalankan dan menguji
+
+```bash
+php artisan migrate
+php artisan db:seed
+php artisan db:seed --class=UserSeeder
+php artisan test --compact
+php artisan serve
+```
+
+Buka `http://127.0.0.1:8000/login`, lalu gunakan salah satu akun di atas.
+
+### Alur demonstrasi
+
+1. Login sebagai pembaca, buka `/buku?cari=Laravel`, pastikan hanya BK002 tampil dan tidak ada kolom Aksi.
+2. Coba buka `/buku/create` langsung — harus muncul 403 Forbidden.
+3. Keluar, login sebagai admin, lalu tambah/ubah/hapus BK003.
+4. Perlihatkan hasil `php artisan test --compact` dan riwayat commit.
+
+### Catatan deployment
+
+Arahkan document root ke `public`, set `APP_ENV=production` dan `APP_DEBUG=false`, jalankan `composer install --no-dev --optimize-autoloader`, lakukan migrasi hanya setelah backup, lalu `php artisan optimize`. Jangan menyertakan `.env`, `APP_KEY`, atau kata sandi pada repository.
+
 ## Laporan
 
-Laporan praktikum beserta tangkapan layar tersedia pada folder [`laporan`](laporan).
+Laporan praktikum beserta tangkapan layar tersedia pada folder [`laporan`](laporan). Tangkapan layar Modul 12-15 berada di `laporan/aset/pertemuan12-15`.

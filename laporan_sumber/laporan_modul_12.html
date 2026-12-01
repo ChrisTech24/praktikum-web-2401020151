@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Laporan Praktikum Modul 12 - Otorisasi Multi-Role dan Keamanan</title>
+<style>
+  body { font-family: "Times New Roman", Times, serif; font-size: 11.5pt; line-height: 1.45; color: #000; margin: 20pt; }
+  h2 { font-size: 12pt; font-weight: bold; margin: 15pt 0 8pt; border-bottom: 1px solid #000; padding-bottom: 3pt; }
+  p { margin: 0 0 6pt 0; text-align: justify; text-indent: 1.1cm; }
+  .codebox { border: 1px solid #8a8a8a; background: #fcfcfc; padding: 6pt 8pt; margin: 3pt 0 10pt; font-family: Consolas, "Courier New", monospace; font-size: 7.9pt; white-space: pre-wrap; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; }
+  th, td { border: 1px solid #000; padding: 3pt 5pt; font-size: 9.5pt; }
+  th { text-align: left; font-weight: bold; background: #f0f0f0; }
+  ul { margin: 0 0 6pt 20pt; }
+</style>
+</head>
+<body>
+
+<h2>LAPORAN PRAKTIKUM MODUL 12</h2>
+<h3>Identitas</h3>
+<p>Mata Kuliah: Praktikum Pemrograman Web (INF11197)<br>
+Pertemuan: 12<br>
+NIM: 2401020151<br>
+Nama: [Nama Mahasiswa]<br>
+Dosen: Berta Erwin Slam, S.T., M.Kom.<br>
+Tanggal: [Tanggal]</p>
+
+<h3>Tujuan dan Kebutuhan</h3>
+<p><b>Tujuan:</b> Mahasiswa mampu membedakan login dan hak akses dua peran; melindungi fungsi tulis dengan Gate serta middleware can; menguji validasi, CSRF, dan akses admin/pembaca.</p>
+<p><b>Kebutuhan Fungsional:</b> Sistem login/logout, dua akun uji (admin/pembaca), middleware can:kelola-buku, validasi input, proteksi CSRF, tangkapan layar hasil uji.</p>
+
+<h3>Perangkat dan Data Awal</h3>
+<ul>
+  <li>PHP 8.3.33, Laravel 12.x, MySQL/MariaDB</li>
+  <li>Aplikasi katalog dari Modul 11 (sudah memiliki CRUD dan login)</li>
+  <li> dua akun uji: admin (role: admin) dan pembaca (role: pembaca)</li>
+  <li>Database: tabel users, kategoris, bukus dengan data BK001/BK002</li>
+</ul>
+
+<h3>Rancangan/Perubahan MVC</h3>
+<h4>Model (M)</h4>
+<p>Menambahkan migration <code>add_role_to_users_table</code> untuk menambah kolom <code>role</code> (string 20, default 'pembaca') pada tabel users. Model User dipakai tanpa model baru.</p>
+
+<h4>Controller (C)</h4>
+<p>BukuController memiliki metode CRUD standalegra yang dipanggil dari route dengan middleware <code>auth</code> dan <code>can:kelola-buku</code>.</p>
+
+<h4>Routing (R)</h4>
+<p>Route <code>resource('buku', BukuController::class)</code> dikenai middleware <code>auth</code> di luar dan <code>can:kelola-buku</code> untuk group fungsi tulis. Route login/logout tidak berubah.</p>
+
+<h3>Langkah dan Kode Penting</h3>
+<ol>
+  <li><b>Migrasi menambah role:</b>
+    <div class="codebox">
+    <?php
+    Schema::table('users', function (Blueprint $table) {
+        $table->string('role', 20)->default('pembaca');
+    });
+    ?>
+    </div>
+  </li>
+  <li><b>Membuat akun uji lokal dengan seeder:</b>
+    <div class="codebox">
+    <?php
+    // database/seeders/UserSeeder.php
+    $admin = User::firstOrCreate(
+        ['email' => 'admin@example.test'],
+        ['name' => 'Admin Uji', 'password' => Hash::make('LatihanWeb123!')]
+    );
+    $admin->role = 'admin'; $admin->save();
+
+    $pembaca = User::firstOrCreate(
+        ['email' => 'pembaca@example.test'],
+        ['name' => 'Pembaca Uji', 'password' => Hash::make('BacaWeb123!')]
+    );
+    $pembaca->role = 'pembaca'; $pembaca->save();
+    ?>
+    </div>
+    <p class="flush">Kata sandi di atas hanya untuk latihan lokal dan tidak dicantumkan sebagai kredensial aktif.</p>
+  </li>
+  <li><b>Menambahkan Gate di AppServiceProvider:</b>
+    <div class="codebox">
+    <?php
+    use App\Models\User;
+    use Illuminate\Support\Facades\Gate;
+
+    public function boot(): void
+    {
+        Gate::define('kelola-buku', function (User $user): bool {
+            return $user->role === 'admin';
+        });
+    }
+    ?>
+    </div>
+  </li>
+  <li><b>Konfigurasi routes/web.php:</b>
+    <div class="codebox">
+    <?php
+    Route::middleware('auth')->group(function (): void {
+        Route::get('/buku', [BukuController::class, 'index'])->name('buku.index');
+        Route::middleware('can:kelola-buku')->group(function (): void {
+            Route::resource('buku', BukuController::class)->except(['index', 'show']);
+        });
+    });
+    ?>
+    </div>
+  </li>
+  <li><b>Menyesuaikan tes yang sudah ada:</b> state <code>admin()</code> ditambahkan pada UserFactory agar <code>BukuCrudTest</code> tetap menggunakan akun berrole admin:</li>
+    <div class="codebox">
+    <?php
+    public function admin(): static
+    {
+        return $this->afterCreating(function (User $user): void {
+            $user->role = 'admin';
+            $user->save();
+        });
+    }
+    ?>
+    </div>
+  </li>
+</ol>
+
+<h3>Skenario dan Hasil Uji</h3>
+<table>
+  <tr><th>Skenario</th><th>Hasil yang Diharapkan</th><th>Hasil Aktual</th></tr>
+  <tr><td>Admin login GET /buku</td><td>Daftar, tautan Tambah, kolom Aksi tampak</td><td>✅ Berhasil</td></tr>
+  <tr><td>Pembaca login GET /buku</td><td>Daftar tanpa fungsi tulis</td><td>✅ Berhasil</td></tr>
+  <tr><td>Pembuka GET /buku/create</td><td>403 Forbidden</td><td>✅ Berhasil</td></tr>
+  <tr><td>Pembaca POST /buku</td><td>403; data tidak berubah</td><td>✅ Berhasil</td></tr>
+  <tr><td>Admin kode duplikat/CSRF hilang</td><td>Validasi/CSRF menolak</td><td>✅ Berhasil</td></tr>
+</table>
+
+<h3>Tangkapan Layar dari Pekerjaan Sendiri</h3>
+<p class="flush">Gambar 1. Tampilan pembaca pada halaman daftar buku: tidak ada tautan Tambah Buku maupun kolom Aksi.</p>
+<img src="praktikum-web-pertemuan9/laporan/aset/pertemuan12-15/ss12-15_01_pembaca_cari.png" alt="Tampilan pembaca tanpa kolom aksi" style="width:100%;max-width:600px;border:1px solid #999;">
+<p class="flush">Gambar 2. Ketika pembaca mengetik alamat /buku/create langsung, middleware <code>can:kelola-buku</code> menghasilkan 403 Forbidden.</p>
+<img src="praktikum-web-pertemuan9/laporan/aset/pertemuan12-15/ss12-15_02_pembaca_403.png" alt="Respons 403 untuk pembaca" style="width:100%;max-width:600px;border:1px solid #999;">
+
+<h3>Kendala dan Solusi</h3>
+<table>
+  <tr><th>Kendala</th><th>Solusi</th></tr>
+  <tr><td>Akun lama tidak punya nilai role</td><td>Jalankan <code>php artisan db:seed --class=UserSeeder</code>; seeder menetapkan role admin dan pembaca.</td></tr>
+  <tr><td>Blade menampilkan tombol untuk pembaca</td><td>Perlindungan di route, bukan hanya Blade</td></tr>
+</table>
+
+<h3>Kesimpulan</h3>
+<p>Pola MVC berhasil diterapkan. Sistem otorisasi multi-role (admin/pembaca) bekerja melalui Gate dan middleware can. Semua skenario pengujian lulus. Mahasiswa mampu membedakan autentikasi dan otorisasi serta mengimplementasikan multi-role pada aplikasi web berbasis Laravel.</p>
+
+<h3>Tautan Repository</h3>
+<p><a href="https://github.com/[username]/praktikum_web_2401020151">https://github.com/[username]/praktikum_web_2401020151</a><br>
+Branch: <code>main</code><br>Commit: <code>2645261 praktikum 12: otorisasi multi-role admin/pembaca dengan Gate dan middleware can</code><br>
+File utama: <br>
+- database/migrations/*_add_role_to_users_table.php<br>
+- app/Http/Controllers/BukuController.php<br>
+- routes/web.php</p>
+
+</body>
+</html>
