@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -56,7 +56,7 @@
 </div>
 
 <h2 class="sec">I. Identitas</h2>
-<p>Laporan ini disusun sebagai dokumen perencanaan Praktikum Pemrograman Web (INF11197) Pertemuan 13 mengenai perancangan aplikasi katalog buku laboratorium terintegrasi sebelum implementasi pada Modul 14.</p>
+<p>Laporan ini dibuat untuk memenuhi tugas Praktikum Pemrograman Web (INF11197) Pertemuan 13. Isinya rancangan aplikasi katalog buku laboratorium terintegrasi sebelum masuk implementasi di Modul 14.</p>
 <table>
   <tr><th style="width:24%">Keterangan</th><th>Isi</th></tr>
   <tr><td>Nama</td><td>Christian Aprilio Sihite</td></tr>
@@ -68,24 +68,24 @@
 </table>
 
 <h2 class="sec">II. Tujuan dan Kebutuhan</h2>
-<p>Setelah mengikuti Pertemuan 13, mahasiswa mampu merumuskan kebutuhan admin dan pembaca, merancang alur MVC, hak akses, dan skema tiga tabel, serta menyusun kriteria penerimaan dan backlog praktik individu.</p>
-<p>Pada kasus Katalog Buku Laboratorium, petugas laboratorium (admin) mengelola daftar buku, sedangkan mahasiswa (pembaca) mencari buku berdasarkan judul atau kategori tanpa mengubah data.</p>
+<p>Pada Pertemuan 13 mahasiswa diminta merumuskan kebutuhan admin dan pembaca, merancang alur MVC, hak akses, skema tiga tabel, lalu menyusun kriteria penerimaan dan backlog praktik individu.</p>
+<p>Di kasus Katalog Buku Laboratorium, admin (petugas lab) mengelola daftar buku. Pembaca (mahasiswa) hanya mencari buku lewat judul atau kategori dan tidak bisa mengubah data.</p>
 <table>
   <tr><th style="width:16%">Pengguna</th><th style="width:34%">Masalah</th><th>Kebutuhan Terukur</th></tr>
   <tr><td>Admin</td><td>Daftar buku sulit ditelusuri saat data bertambah</td><td>Mencari judul dan memfilter kategori, sambil tetap dapat tambah/ubah/hapus buku</td></tr>
   <tr><td>Pembaca</td><td>Tidak cepat menemukan buku tertentu</td><td>Mencari judul/filter kategori melalui GET tanpa akses fungsi tulis</td></tr>
 </table>
-<p class="flush">Secara khusus praktikum ini bertujuan:</p>
+<p class="flush">Tujuan khususnya:</p>
 <ol class="obj">
-  <li>Menyusun matriks kebutuhan dan hak akses untuk peran admin dan pembaca.</li>
+  <li>Menyusun matriks kebutuhan dan hak akses untuk admin dan pembaca.</li>
   <li>Memetakan skema tiga tabel (<i>users</i>, <i>kategoris</i>, <i>bukus</i>) beserta relasi dan alur MVC.</li>
-  <li>Menyusun wireframe HTML sederhana sebagai acuan tampilan Blade Modul 14 (bukan hasil program).</li>
-  <li>Merumuskan lima butir backlog praktik individu dan lima kriteria penerimaan yang terukur.</li>
-  <li>Mencatat hasil konsultasi dan satu revisi rancangan sebelum kode ditulis pada branch terpisah.</li>
+  <li>Membuat wireframe HTML sederhana sebagai acuan tampilan Blade Modul 14 (bukan hasil program).</li>
+  <li>Menulis lima butir backlog praktik individu dan lima kriteria penerimaan yang bisa diukur.</li>
+  <li>Mencatat hasil konsultasi dan satu revisi rancangan sebelum kode ditulis di branch terpisah.</li>
 </ol>
 
 <h2 class="sec">III. Perangkat/Data Awal</h2>
-<p>Modul 13 berfokus pada artefak rancangan dan belum menambahkan kode fitur baru. Kondisi awal bertumpu pada aplikasi Modul 12 yang telah memiliki login, dua peran, buku, dan kategori.</p>
+<p>Modul 13 masih tahap perancangan, jadi belum ada kode fitur baru. Acuannya aplikasi Modul 12 yang sudah punya login, dua peran, data buku, dan kategori.</p>
 <table>
   <tr><th style="width:30%">Perangkat / Bahan</th><th>Keterangan</th></tr>
   <tr><td>Aplikasi Modul 12</td><td>Autentikasi login/logout, Gate <i>kelola-buku</i>, CRUD buku, relasi kategori</td></tr>
@@ -95,7 +95,7 @@
 </table>
 
 <h2 class="sec">IV. Rancangan/Perubahan MVC</h2>
-<p>Matriks kebutuhan dan hak akses berikut menjadi acuan implementasi Modul 14 serta UAT Modul 15. Batasan rancangan: memakai HTML standar tanpa CSS dan tidak menambah tabel baru maupun fitur peminjaman.</p>
+<p>Matriks di bawah jadi acuan untuk implementasi Modul 14 dan UAT Modul 15. Batasannya: pakai HTML standar tanpa CSS, tidak menambah tabel baru, dan tidak membuat fitur peminjaman.</p>
 <table>
   <tr><th style="width:20%">Fitur</th><th style="width:12%" class="c">Admin</th><th style="width:14%" class="c">Pembaca</th><th>Kriteria Penerimaan</th></tr>
   <tr><td>Login/logout</td><td class="c">Ya</td><td class="c">Ya</td><td>Akun ber-hash; keluar mengakhiri sesi.</td></tr>
@@ -104,7 +104,7 @@
   <tr><td>Tambah/ubah/hapus</td><td class="c">Ya</td><td class="c">Tidak</td><td>Pembaca mendapat 403 walau mengetik URL langsung.</td></tr>
 </table>
 
-<p class="flush">Skema tiga tabel yang dirancang dan dipertahankan:</p>
+<p class="flush">Skema tiga tabel yang dipakai:</p>
 <table>
   <tr><th style="width:16%">Entitas</th><th style="width:38%">Atribut Pokok</th><th>Relasi / Aturan Integritas</th></tr>
   <tr><td>users</td><td>id, name, email, password, role</td><td>Email unik; role bernilai <i>admin</i> atau <i>pembaca</i>.</td></tr>
@@ -112,18 +112,18 @@
   <tr><td>bukus</td><td>id, kode, judul, kategori_id</td><td>Kode unik; <code>kategori_id</code> FK ke <code>kategoris.id</code>.</td></tr>
 </table>
 
-<p class="flush">Alur MVC untuk fitur pencarian dan proteksi tulis:</p>
+<p class="flush">Alur MVC untuk pencarian dan proteksi route tulis:</p>
 <table>
   <tr><th style="width:10%" class="c">Langkah</th><th style="width:46%">Komponen</th><th>Hasil yang Diharapkan</th></tr>
-  <tr><td class="c">1</td><td><code>GET /buku</code> &rarr; <code>BukuController@index</code></td><td>Parameter <i>cari</i> dan <i>kategori_id</i> tervalidasi.</td></tr>
-  <tr><td class="c">2</td><td>Model <i>Buku</i> dengan relasi <i>Kategori</i></td><td>Query Eloquent menyaring sehingga hanya BK002 ditemukan.</td></tr>
-  <tr><td class="c">3</td><td><code>resources/views/buku/index.blade.php</code></td><td>Tabel satu baris tanpa kolom Aksi bagi pembaca.</td></tr>
-  <tr><td class="c">4</td><td><code>auth</code> &rarr; <code>can:kelola-buku</code></td><td>Respons 403 sebelum controller CRUD dijalankan.</td></tr>
+  <tr><td class="c">1</td><td><code>GET /buku</code> &rarr; <code>BukuController@index</code></td><td>Parameter <i>cari</i> dan <i>kategori_id</i> dicek valid atau tidak.</td></tr>
+  <tr><td class="c">2</td><td>Model <i>Buku</i> dengan relasi <i>Kategori</i></td><td>Query Eloquent menyaring data, jadi hanya BK002 yang muncul.</td></tr>
+  <tr><td class="c">3</td><td><code>resources/views/buku/index.blade.php</code></td><td>Tabel satu baris dan tanpa kolom Aksi untuk pembaca.</td></tr>
+  <tr><td class="c">4</td><td><code>auth</code> &rarr; <code>can:kelola-buku</code></td><td>Respons 403 muncul sebelum controller CRUD jalan.</td></tr>
 </table>
 
 <h2 class="sec">V. Langkah dan Kode Penting</h2>
-<p>Karena Modul 13 bersifat perancangan, tidak ada perubahan kode fitur baru pada aplikasi. Langkah yang disusun berupa backlog lima tahap untuk Modul 14 serta lima kriteria penerimaan terukur.</p>
-<p class="flush">Backlog praktik Modul 14:</p>
+<p>Karena masih perancangan, tidak ada kode fitur yang diubah. Isi bagian ini adalah backlog lima langkah untuk Modul 14 dan lima kriteria penerimaan.</p>
+<p class="flush">Backlog untuk Modul 14:</p>
 <table>
   <tr><th style="width:10%" class="c">Urutan</th><th style="width:52%">Langkah Praktik Modul 14</th><th>Bukti Selesai</th></tr>
   <tr><td class="c">1</td><td>Validasi <i>cari</i> (&le;100 karakter) dan <i>kategori_id</i> yang ada.</td><td>Input salah ditolak; input benar diterima.</td></tr>
@@ -142,52 +142,52 @@
   <li>Diberikan akun pembaca; ketika mengakses <code>GET /buku/create</code> atau <code>POST /buku</code>; maka sistem mengembalikan 403 Forbidden dan jumlah buku tetap.</li>
 </ol>
 
-<p class="flush">Catatan konsultasi dan revisi rancangan (dapat ditelusuri):</p>
+<p class="flush">Catatan konsultasi dan revisi rancangan (bisa dicek di repo):</p>
 <table>
   <tr><th style="width:24%">Aspek</th><th>Catatan Rancangan</th></tr>
-  <tr><td>Tanggal Konsultasi</td><td>1 Desember 2026, sebelum implementasi Modul 14 (sebelum kode filter ditulis).</td></tr>
-  <tr><td>Hasil Konsultasi</td><td>Peninjauan rancangan menekankan bahwa validasi input pencarian tidak boleh memblokir pencarian kosong, perubahan Modul 14 harus dilakukan di branch terpisah agar branch <i>main</i> yang sudah berjalan tetap aman, dan wireframe wajib diberi label sebagai artefak rancangan.</td></tr>
-  <tr><td>Revisi Rancangan (Sebelum)</td><td><i>cari</i> dan <i>kategori_id</i> divalidasi sebagai input wajib tanpa aturan <code>nullable</code>; spasi berlebih belum ditangani; tabel hasil nol data belum memiliki baris <code>@empty</code>; implementasi direncanakan langsung di <i>main</i>.</td></tr>
-  <tr><td>Revisi Rancangan (Sesudah)</td><td>Menambahkan aturan validasi <code>nullable</code> serta <code>trim()</code> pada parameter <i>cari</i> dan <code>kategori_id</code>, menambahkan blok <code>@empty</code> dengan pesan "Buku tidak ditemukan." pada tabel, serta menetapkan branch <i>praktik/filter-buku</i> sebelum pengodean.</td></tr>
-  <tr><td>Bukti Penerapan</td><td>Branch <i>praktik/filter-buku</i> (commit <i>f8ac94c</i>) di-merge ke <i>main</i> melalui commit <i>cf89861</i>; revisi terlihat pada <code>BukuController@index</code>, <code>resources/views/buku/index.blade.php</code>, dan <code>FilterBukuTest</code>. Catatan lengkap tersimpan di <code>laporan/pertemuan13/catatan_konsultasi_dan_revisi.md</code>.</td></tr>
+  <tr><td>Tanggal Konsultasi</td><td>1 Desember 2026, waktu konsultasi sebelum implementasi Modul 14 (sebelum kode filter ditulis).</td></tr>
+  <tr><td>Hasil Konsultasi</td><td>Saya diminta memastikan input pencarian kosong tetap boleh dipakai, perubahan Modul 14 dikerjakan di branch terpisah supaya <i>main</i> aman, dan wireframe diberi label supaya tidak dikira hasil program.</td></tr>
+  <tr><td>Revisi Rancangan (Sebelum)</td><td><i>cari</i> dan <i>kategori_id</i> awalnya divalidasi sebagai input wajib tanpa <code>nullable</code>, spasi berlebih belum ditangani, tabel kalau hasilnya nol belum punya baris <code>@empty</code>, dan implementasi direncanakan langsung di <i>main</i>.</td></tr>
+  <tr><td>Revisi Rancangan (Sesudah)</td><td>Validasi diberi <code>nullable</code>, <i>cari</i> dan <i>kategori_id</i> di-<code>trim()</code>, tabel diberi blok <code>@empty</code> dengan pesan "Buku tidak ditemukan.", dan branch <i>praktik/filter-buku</i> disiapkan sebelum coding.</td></tr>
+  <tr><td>Bukti Penerapan</td><td>Branch <i>praktik/filter-buku</i> (commit <i>f8ac94c</i>) di-merge ke <i>main</i> lewat commit <i>cf89861</i>. Perubahannya ada di <code>BukuController@index</code>, <code>resources/views/buku/index.blade.php</code>, dan <code>FilterBukuTest</code>. Catatan lengkapnya di <code>laporan/pertemuan13/catatan_konsultasi_dan_revisi.md</code>.</td></tr>
 </table>
 
 <h2 class="sec">VI. Skenario serta Hasil Aktual</h2>
 <table>
   <tr><th style="width:5%" class="c">No</th><th style="width:22%">Skenario Uji Rancangan</th><th style="width:33%">Langkah Pemeriksaan</th><th>Hasil yang Diperoleh</th></tr>
-  <tr><td class="c">1</td><td>Dua aktor dan masalah</td><td>Periksa tabel pengguna dan masalah</td><td>Admin dan pembaca beserta kebutuhan terukurnya tertulis lengkap.</td></tr>
-  <tr><td class="c">2</td><td>Matriks izin</td><td>Periksa tabel fitur dan hak akses</td><td>CRUD admin, baca/cari kedua peran, dan larangan pembaca (403) jelas.</td></tr>
-  <tr><td class="c">3</td><td>Skema data</td><td>Periksa tabel <i>users</i>, <i>kategoris</i>, <i>bukus</i></td><td>Primary key, foreign key, dan aturan unik konsisten dengan migrasi Modul 10–12.</td></tr>
-  <tr><td class="c">4</td><td>Wireframe dan alur MVC</td><td>Cocokkan label, keluaran BK002, dan alur</td><td>Wireframe dan empat langkah alur MVC sesuai spesifikasi Modul 13.</td></tr>
-  <tr><td class="c">5</td><td>Backlog dan kriteria</td><td>Hitung butir backlog dan kriteria uji</td><td>Lima backlog dan lima kriteria terukur siap diuji pada Modul 14.</td></tr>
+  <tr><td class="c">1</td><td>Dua aktor dan masalah</td><td>Periksa tabel pengguna dan masalah</td><td>Admin dan pembaca sudah tertulis lengkap beserta kebutuhan yang bisa diukur.</td></tr>
+  <tr><td class="c">2</td><td>Matriks izin</td><td>Periksa tabel fitur dan hak akses</td><td>CRUD untuk admin, baca/cari untuk dua peran, dan larangan 403 untuk pembaca sudah jelas.</td></tr>
+  <tr><td class="c">3</td><td>Skema data</td><td>Periksa tabel <i>users</i>, <i>kategoris</i>, <i>bukus</i></td><td>Primary key, foreign key, dan aturan unik sudah sesuai migrasi Modul 10–12.</td></tr>
+  <tr><td class="c">4</td><td>Wireframe dan alur MVC</td><td>Cocokkan label, keluaran BK002, dan alur</td><td>Wireframe dan empat langkah alur MVC sudah sesuai spesifikasi Modul 13.</td></tr>
+  <tr><td class="c">5</td><td>Backlog dan kriteria</td><td>Hitung butir backlog dan kriteria uji</td><td>Lima backlog dan lima kriteria siap diuji di Modul 14.</td></tr>
 </table>
 
 <h2 class="sec">VII. Tangkapan Layar dari Pekerjaan Sendiri</h2>
-<p>Sesuai ketentuan Modul 13, Gambar 1 dan Gambar 2 merupakan <b>artefak rancangan</b> (wireframe dan diagram skema/alur MVC), bukan tangkapan layar program yang sudah dijalankan. Gambar 3 adalah tangkapan layar nyata jendela <code>cmd.exe</code> yang memverifikasi bahwa basis kode Modul 12 masih berjalan (daftar route, status migrasi, dan tes akses) sebelum rancangan Modul 14 diimplementasikan; gambar ini bukan hasil implementasi filter.</p>
+<p>Di Modul 13, Gambar 1 dan Gambar 2 masih berupa <b>rancangan</b> (wireframe dan diagram skema/alur MVC), bukan hasil aplikasi yang sudah jalan. Gambar 3 adalah screenshot asli jendela <code>cmd.exe</code> waktu mengecek route, status migrasi, dan tes akses Modul 12 sebelum filter Modul 14 dikerjakan. Jadi Gambar 3 belum berisi hasil implementasi filter.</p>
 <div class="shots">
   <figure><img src="../aset/pertemuan13/ss13_01_wireframe_pembaca.png" alt="Wireframe rancangan pembaca"><figcaption>Gambar 1. Wireframe rancangan daftar buku pembaca untuk cari=Laravel (artefak rancangan, bukan bukti kode berjalan).</figcaption></figure>
   <figure><img src="../aset/pertemuan13/ss13_02_skema_alur_mvc.png" alt="Skema tiga tabel dan alur MVC"><figcaption>Gambar 2. Rancangan skema tiga tabel (users, kategoris, bukus) dan alur MVC pencarian/otorisasi.</figcaption></figure>
-  <figure><img src="../aset/pertemuan13/ss13_03_terminal_verifikasi.png" alt="Terminal nyata verifikasi rancangan"><figcaption>Gambar 3. Tangkapan layar nyata jendela cmd.exe: route buku, status migrasi basis data, dan tes AksesBukuTest lulus (5 tes, 7 assertion) sebagai verifikasi basis kode Modul 12.</figcaption></figure>
+  <figure><img src="../aset/pertemuan13/ss13_03_terminal_verifikasi.png" alt="Terminal nyata verifikasi rancangan"><figcaption>Gambar 3. Terminal waktu mengecek route buku, status migrasi, dan tes AksesBukuTest (5 tes, 7 assertion lulus) sebagai verifikasi kode Modul 12.</figcaption></figure>
 </div>
 
 <h2 class="sec">VIII. Kendala dan Solusi</h2>
 <table>
   <tr><th style="width:28%">Kendala</th><th style="width:32%">Penyebab</th><th>Solusi</th></tr>
-  <tr><td>Wireframe berisiko dianggap sebagai hasil aplikasi berjalan</td><td>Tampilan rancangan mirip output browser asli</td><td>Menambahkan label penanda wireframe rancangan pada gambar serta keterangan eksplisit pada laporan.</td></tr>
-  <tr><td>Kriteria uji awal masih terlalu umum</td><td>Belum menyebutkan kondisi awal dan keluaran pasti</td><td>Menulis lima kriteria terukur dengan format <i>Diberikan–Ketika–Maka</i>.</td></tr>
-  <tr><td>Risiko merusak aplikasi Modul 12 yang stabil</td><td>Perubahan controller dan view langsung di branch utama</td><td>Menyiapkan rencana branch <i>praktik/filter-buku</i> untuk isolasi implementasi Modul 14.</td></tr>
+  <tr><td>Wireframe bisa dikira hasil aplikasi yang sudah jadi</td><td>Tampilannya mirip halaman browser</td><td>Gambar diberi label wireframe rancangan dan laporannya diberi keterangan.</td></tr>
+  <tr><td>Kriteria uji awalnya masih terlalu umum</td><td>Belum menyebut kondisi awal dan hasil yang diharapkan</td><td>Menulis lima kriteria terukur dengan format <i>Diberikan–Ketika–Maka</i>.</td></tr>
+  <tr><td>Takutnya aplikasi Modul 12 yang sudah jalan ikut rusak</td><td>Controller dan view langsung diubah di branch utama</td><td>Implementasi direncanakan di branch <i>praktik/filter-buku</i>.</td></tr>
 </table>
 
 <h2 class="sec">IX. Kesimpulan</h2>
 <ul class="bullet">
-  <li>Kebutuhan admin dan pembaca berhasil dirumuskan menjadi matriks fitur, hak akses, dan lima kriteria penerimaan terukur.</li>
-  <li>Skema tiga tabel (<i>users</i>, <i>kategoris</i>, <i>bukus</i>) dan alur MVC empat langkah konsisten dengan arsitektur Modul 12.</li>
-  <li>Wireframe rancangan serta lima butir backlog siap digunakan sebagai pedoman langsung implementasi Modul 14 pada branch <i>praktik/filter-buku</i>.</li>
+  <li>Kebutuhan admin dan pembaca sudah dituangkan ke matriks fitur, hak akses, dan lima kriteria penerimaan yang bisa diuji.</li>
+  <li>Skema tiga tabel (<i>users</i>, <i>kategoris</i>, <i>bukus</i>) dan alur MVC empat langkah sudah cocok dengan arsitektur Modul 12.</li>
+  <li>Wireframe dan lima backlog jadi pegangan untuk implementasi Modul 14 di branch <i>praktik/filter-buku</i>.</li>
 </ul>
 
 <h2 class="sec">X. Tautan Repository/Berkas</h2>
 <p class="flush"><a href="https://github.com/ChrisTech24/praktikum-web-2401020151">https://github.com/ChrisTech24/praktikum-web-2401020151</a></p>
-<p>Seluruh berkas praktikum dikelola pada repositori GitHub di atas pada folder <i>praktikum-web-pertemuan9</i> yang dilanjutkan ke branch <i>praktik/filter-buku</i> (sudah di-push ke repositori) pada Modul 14. Catatan konsultasi dan revisi rancangan tersedia di <code>praktikum-web-pertemuan9/laporan/pertemuan13/catatan_konsultasi_dan_revisi.md</code> (commit <i>7013121</i>).</p>
+<p>Semua berkas praktikum ada di repositori GitHub di atas, di folder <i>praktikum-web-pertemuan9</i>. Implementasi Modul 14 dikerjakan di branch <i>praktik/filter-buku</i> yang sudah di-push. Catatan konsultasi dan revisi rancangan ada di <code>praktikum-web-pertemuan9/laporan/pertemuan13/catatan_konsultasi_dan_revisi.md</code> (commit <i>7013121</i>).</p>
 
 </body>
 </html>
