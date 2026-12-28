@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -208,7 +208,7 @@ if (! is_string($dariEnv) || $dariEnv === '') {
   <tr><td class="c">10</td><td>Admin kode duplikat</td><td>Isi form tambah dengan kode BK001</td><td>Validasi controller menolak dengan pesan "Kode buku sudah digunakan."</td></tr>
   <tr><td class="c">11</td><td>Logout kedua akun</td><td>Kirim POST /logout sebagai admin lalu pembaca, kemudian buka /buku</td><td>302 redirect ke /login; akses /buku berikutnya 302 redirect ke /login.</td></tr>
   <tr><td class="c">12</td><td>Route Modul 9</td><td>Buka / dan /mahasiswa sebagai admin lalu pembaca</td><td>/ 302 redirect ke /mahasiswa; /mahasiswa 200 OK untuk kedua akun.</td></tr>
-  <tr><td class="c">13</td><td>Uji CSRF manual</td><td>Kirim POST /buku tanpa token CSRF dari HTTP client</td><td>Ditolak 419 Page Expired; data pada tabel bukus tetap.</td></tr>
+  <tr><td class="c">13</td><td>Uji CSRF manual</td><td>Kirim POST /buku tanpa token CSRF dari origin lain (halaman file://) ke server lokal</td><td>Ditolak 419 Page Expired; data pada tabel bukus tetap.</td></tr>
   <tr><td class="c">14</td><td>Escaping keluaran HTML</td><td>Simpan judul berisi <code>&lt;b&gt;Uji&lt;/b&gt;</code> lalu tampilkan di daftar</td><td>Blade <code>{{ }}</code> meng-escape teks sehingga tampil literal sebagai <code>&lt;b&gt;Uji&lt;/b&gt;</code>, bukan huruf tebal.</td></tr>
 </table>
 
@@ -223,13 +223,21 @@ if (! is_string($dariEnv) || $dariEnv === '') {
 </table>
 
 <h2 class="sec">VII. Tangkapan Layar dari Pekerjaan Sendiri</h2>
-<p>Berikut tangkapan layar hasil pengujian otorisasi multi-role dan keamanan input pada browser lokal:</p>
+<p>Berikut tangkapan layar nyata dari aplikasi Laravel yang dijalankan dengan <code>php artisan serve</code> pada browser lokal serta tangkapan layar nyata jendela <code>cmd.exe</code> untuk eksekusi perintah:</p>
 <div class="shots">
   <figure><img src="../aset/pertemuan12/ss12_01_admin_daftar.png" alt="Daftar buku admin"><figcaption>Gambar 1. Admin pada /buku melihat tautan Tambah Buku dan kolom Aksi.</figcaption></figure>
   <figure><img src="../aset/pertemuan12/ss12_02_pembaca_daftar.png" alt="Daftar buku pembaca"><figcaption>Gambar 2. Pembaca pada /buku melihat daftar tanpa tautan Tambah maupun kolom Aksi.</figcaption></figure>
   <figure><img src="../aset/pertemuan12/ss12_03_pembaca_403.png" alt="Pembaca 403"><figcaption>Gambar 3. Pembaca membuka /buku/create langsung dan ditolak 403 Forbidden.</figcaption></figure>
   <figure><img src="../aset/pertemuan12/ss12_04_validasi_duplikat.png" alt="Validasi duplikat"><figcaption>Gambar 4. Admin memasukkan kode duplikat BK001 dan ditolak validasi.</figcaption></figure>
-  <figure><img src="../aset/pertemuan12/ss12_05_csrf_419.png" alt="CSRF 419"><figcaption>Gambar 5. Permintaan POST tanpa token CSRF ditolak dengan 419 Page Expired.</figcaption></figure>
+  <figure><img src="../aset/pertemuan12/ss12_05_csrf_419.png" alt="CSRF 419"><figcaption>Gambar 5. Permintaan POST tanpa token CSRF dari origin lain ditolak dengan 419 Page Expired.</figcaption></figure>
+  <figure><img src="../aset/pertemuan12/ss12_06_tamu_redirect_login.png" alt="Tamu dialihkan ke login"><figcaption>Gambar 6. Tamu membuka /buku dan dialihkan ke halaman /login.</figcaption></figure>
+  <figure><img src="../aset/pertemuan12/ss12_07_pembaca_edit_403.png" alt="Pembaca edit 403"><figcaption>Gambar 7. Pembaca membuka /buku/1/edit langsung dan ditolak 403 Forbidden.</figcaption></figure>
+  <figure><img src="../aset/pertemuan12/ss12_08_admin_form_tambah.png" alt="Form tambah buku admin"><figcaption>Gambar 8. Form Tambah Buku sebagai admin.</figcaption></figure>
+  <figure><img src="../aset/pertemuan12/ss12_09_admin_form_ubah.png" alt="Form ubah buku admin"><figcaption>Gambar 9. Form Ubah Buku untuk BK001 sebagai admin.</figcaption></figure>
+  <figure><img src="../aset/pertemuan12/ss12_10_validasi_kosong.png" alt="Validasi judul kosong dan kategori tidak valid"><figcaption>Gambar 10. Validasi judul kosong dan kategori_id=999 menampilkan pesan kesalahan; data tidak tersimpan.</figcaption></figure>
+  <figure><img src="../aset/pertemuan12/ss12_11_setelah_logout.png" alt="Setelah logout"><figcaption>Gambar 11. Setelah logout, akses /buku diarahkan kembali ke /login.</figcaption></figure>
+  <figure><img src="../aset/pertemuan12/ss12_12_escaping_html.png" alt="Escaping HTML judul"><figcaption>Gambar 12. Judul berisi tag &lt;b&gt;Uji&lt;/b&gt; di-escape dan tampil sebagai teks literal.</figcaption></figure>
+  <figure><img src="../aset/pertemuan12/ss12_13_terminal_otorisasi.png" alt="Terminal nyata Modul 12"><figcaption>Gambar 13. Tangkapan layar nyata jendela cmd.exe: php artisan migrate, db:seed --class=UserSeeder, route:list --path=buku, dan tes AksesBukuTest lulus (5 tes, 7 assertion).</figcaption></figure>
 </div>
 
 <h2 class="sec">VIII. Kendala dan Solusi</h2>

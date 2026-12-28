@@ -184,8 +184,8 @@ URL .............. localhost:8000</div>
   <tr><td class="c">U04</td><td>Pembaca</td><td>GET <code>/buku/create</code> / POST <code>/buku</code></td><td>403 dan data tetap</td><td>Respons 403 Forbidden; jumlah baris tetap</td><td>Gambar 5</td><td class="c">Lulus</td></tr>
   <tr><td class="c">U05</td><td>Admin</td><td>Isi kode BK001 duplikat</td><td>Validasi menolak</td><td>Ditolak dengan pesan "Kode buku sudah digunakan."</td><td>Gambar 6</td><td class="c">Lulus</td></tr>
   <tr><td class="c">U06</td><td>Admin &amp; pembaca</td><td>Logout lalu buka <code>/buku</code></td><td>Dialihkan ke <code>/login</code></td><td>Sesi berakhir dan browser diarahkan ke <code>/login</code></td><td>Gambar 7</td><td class="c">Lulus</td></tr>
-  <tr><td class="c">U07</td><td>Otomatis (semua peran)</td><td><code>php artisan test --compact</code></td><td>Seluruh tes akses &amp; filter lulus</td><td>19 tes lulus, 57 assertion</td><td>Terminal</td><td class="c">Lulus</td></tr>
-  <tr><td class="c">U08</td><td>Tamu/anonim</td><td>POST <code>/buku</code> tanpa token CSRF</td><td>Permintaan ditolak</td><td>Ditolak dengan status 419 Page Expired; data tetap</td><td>Gambar 8</td><td class="c">Lulus</td></tr>
+  <tr><td class="c">U07</td><td>Otomatis (semua peran)</td><td><code>php artisan test --compact</code></td><td>Seluruh tes akses &amp; filter lulus</td><td>19 tes lulus, 57 assertion</td><td>Gambar 9</td><td class="c">Lulus</td></tr>
+  <tr><td class="c">U08</td><td>Tamu/anonim</td><td>POST <code>/buku</code> tanpa token CSRF dari origin lain (halaman file://)</td><td>Permintaan ditolak</td><td>Ditolak dengan status 419 Page Expired; data tetap</td><td>Gambar 8</td><td class="c">Lulus</td></tr>
 </table>
 
 <p class="flush"><b>Catatan Siklus Perbaikan dan Uji Ulang:</b></p>
@@ -196,7 +196,7 @@ URL .............. localhost:8000</div>
 </table>
 
 <h2 class="sec">VII. Tangkapan Layar dari Pekerjaan Sendiri</h2>
-<p>Berikut tangkapan layar asli hasil UAT dua peran, CRUD BK003, validasi, logout, dan uji CSRF manual:</p>
+<p>Berikut tangkapan layar asli hasil UAT dua peran, CRUD BK003, validasi, logout, dan uji CSRF manual pada aplikasi Laravel yang berjalan dengan <code>php artisan serve</code> serta tangkapan layar nyata jendela <code>cmd.exe</code>:</p>
 <div class="shots">
   <figure><img src="../praktikum-web-pertemuan9/laporan/aset/pertemuan15/ss15_01_uat_pembaca_cari.png" alt="U01 Pembaca cari Laravel"><figcaption>Gambar 1. (U01) Pembaca mencari Laravel: hanya BK002 tampil tanpa kolom Aksi.</figcaption></figure>
   <figure><img src="../praktikum-web-pertemuan9/laporan/aset/pertemuan15/ss15_02_uat_admin_tambah_bk003.png" alt="U02 Admin tambah BK003"><figcaption>Gambar 2. (U02) Admin menambah BK003 berhasil dan tampil pada tabel.</figcaption></figure>
@@ -205,13 +205,14 @@ URL .............. localhost:8000</div>
   <figure><img src="../praktikum-web-pertemuan9/laporan/aset/pertemuan15/ss15_05_uat_pembaca_403.png" alt="U04 Pembaca 403"><figcaption>Gambar 5. (U04) Pembaca membuka /buku/create ditolak 403 Forbidden.</figcaption></figure>
   <figure><img src="../praktikum-web-pertemuan9/laporan/aset/pertemuan15/ss15_06_uat_duplikat_bk001.png" alt="U05 Validasi duplikat BK001"><figcaption>Gambar 6. (U05) Kode duplikat BK001 ditolak oleh validasi server-side.</figcaption></figure>
   <figure><img src="../praktikum-web-pertemuan9/laporan/aset/pertemuan15/ss15_07_uat_logout_login.png" alt="U06 Logout redirect login"><figcaption>Gambar 7. (U06) Setelah logout, akses /buku dialihkan kembali ke /login.</figcaption></figure>
-  <figure><img src="../praktikum-web-pertemuan9/laporan/aset/pertemuan15/ss15_08_uat_csrf_419.png" alt="U08 CSRF 419"><figcaption>Gambar 8. (U08) Permintaan POST tanpa token CSRF ditolak dengan 419 Page Expired.</figcaption></figure>
+  <figure><img src="../praktikum-web-pertemuan9/laporan/aset/pertemuan15/ss15_08_uat_csrf_419.png" alt="U08 CSRF 419"><figcaption>Gambar 8. (U08) Permintaan POST tanpa token CSRF dari origin lain ditolak dengan 419 Page Expired.</figcaption></figure>
+  <figure><img src="../praktikum-web-pertemuan9/laporan/aset/pertemuan15/ss15_09_terminal_uji.png" alt="U07 Terminal nyata pengujian"><figcaption>Gambar 9. (U07) Tangkapan layar nyata jendela cmd.exe: php artisan test --compact lulus 19 tes dan 57 assertion, keluaran php artisan about --only=environment, serta riwayat Git terakhir.</figcaption></figure>
 </div>
 
 <h2 class="sec">VIII. Kendala dan Solusi</h2>
 <table>
   <tr><th style="width:26%">Kendala</th><th style="width:34%">Penyebab</th><th>Solusi</th></tr>
-  <tr><td>Tes fitur Laravel tidak menguji CSRF</td><td>Middleware <i>VerifyCsrfToken</i> dinonaktifkan otomatis di lingkungan HTTP test</td><td>Melakukan uji POST <code>/buku</code> tanpa token secara manual ke server lokal yang berjalan normal (419 Page Expired).</td></tr>
+  <tr><td>Tes fitur Laravel tidak menguji CSRF</td><td>Middleware CSRF (<i>PreventRequestForgery</i>/<i>ValidateCsrfToken</i>) dinonaktifkan otomatis di lingkungan HTTP test</td><td>Melakukan uji POST <code>/buku</code> tanpa token dari origin lain (halaman <code>file://</code>) secara manual ke server lokal yang berjalan normal (419 Page Expired).</td></tr>
   <tr><td>Server staging/hosting publik belum tersedia</td><td>Tidak ada lingkungan produksi/staging yang diizinkan pada praktikum</td><td>Mendemonstrasikan aplikasi secara lokal melalui <code>php artisan serve</code> dan melaporkan status <i>belum dideploy</i> secara jujur.</td></tr>
   <tr><td>Kata sandi akun uji tertulis di README dan seeder</td><td>Kredensial latihan lokal ditulis langsung di kode/dokumentasi repositori</td><td>Seeder membaca <code>SEED_ADMIN_PASSWORD</code>/<code>SEED_PEMBACA_PASSWORD</code> dari <code>.env</code> lokal atau membuat kata sandi acak; README dibersihkan dan laporan hanya memuat parameter konfigurasi non-rahasia (commit <i>7013121</i>).</td></tr>
   <tr><td>Risiko kebocoran rahasia konfigurasi pada laporan</td><td>File <code>.env</code> memuat <code>APP_KEY</code> dan kredensial lokal</td><td>Tidak menyalin isi <code>.env</code> ke laporan atau Git; bukti konfigurasi memakai <code>.env.example</code> dan keluaran <code>php artisan about</code> tanpa nilai rahasia.</td></tr>

@@ -128,7 +128,15 @@
     <p class="caption-code">app/Http/Controllers/BukuController.php</p>
   </li>
   <li>Memperbarui <i>resources/views/buku/index.blade.php</i> untuk form filter GET dan penanganan nol hasil:
-    <div class="codebox">&lt;form method="GET" action="{{ route('buku.index') }}"&gt;
+    <div class="codebox">@if ($errors-&gt;any())
+    &lt;ul&gt;
+        @foreach ($errors-&gt;all() as $pesan)
+            &lt;li&gt;{{ $pesan }}&lt;/li&gt;
+        @endforeach
+    &lt;/ul&gt;
+@endif
+
+&lt;form method="GET" action="{{ route('buku.index') }}"&gt;
     &lt;p&gt;Cari judul &lt;input name="cari" value="{{ $cari }}"&gt;&lt;/p&gt;
     &lt;p&gt;
         Kategori
@@ -176,18 +184,21 @@
 <table>
   <tr><th style="width:24%">Bagian</th><th>Keterangan</th></tr>
   <tr><td>Temuan Issue</td><td>Pada pengujian awal filter kosong, tabel tidak menampilkan pesan apa pun ketika hasil query nol baris, dan parameter <i>cari</i> yang berisi spasi berlebih menyebabkan hasil tidak cocok.</td></tr>
-  <tr><td>Perbaikan</td><td>Menambahkan <code>trim()</code> pada <code>$cari</code> di <i>BukuController@index</i> serta blok <code>@empty</code> dengan <code>colspan</code> dinamis (4 untuk admin, 3 untuk pembaca) di <i>index.blade.php</i>.</td></tr>
-  <tr><td>Uji Ulang</td><td>Pencarian dengan spasi atau kata kunci <i>TidakAda</i> berjalan benar dan terverifikasi lewat <i>FilterBukuTest</i>.</td></tr>
+  <tr><td>Perbaikan</td><td>Menambahkan <code>trim()</code> pada <code>$cari</code> di <i>BukuController@index</i>, blok <code>@empty</code> dengan <code>colspan</code> dinamis (4 untuk admin, 3 untuk pembaca), serta blok <code>@if ($errors-&gt;any())</code> di <i>index.blade.php</i> agar pesan validasi <code>kategori_id</code> yang tidak valid tampil pada halaman daftar.</td></tr>
+  <tr><td>Uji Ulang</td><td>Pencarian dengan spasi atau kata kunci <i>TidakAda</i> berjalan benar dan terverifikasi lewat <i>FilterBukuTest</i> (6 tes, 19 assertion lulus); filter <code>kategori_id=999</code> menampilkan pesan kesalahan tanpa mengubah data.</td></tr>
 </table>
 
 <h2 class="sec">VII. Tangkapan Layar dari Pekerjaan Sendiri</h2>
-<p>Berikut tangkapan layar asli hasil implementasi filter katalog pada aplikasi Laravel yang berjalan:</p>
+<p>Berikut tangkapan layar asli hasil implementasi filter katalog pada aplikasi Laravel yang berjalan dengan <code>php artisan serve</code> dan tangkapan layar nyata jendela <code>cmd.exe</code>:</p>
 <div class="shots">
   <figure><img src="../praktikum-web-pertemuan9/laporan/aset/pertemuan14/ss14_01_admin_cari.png" alt="Admin cari Laravel"><figcaption>Gambar 1. Admin dengan cari=Laravel: hanya BK002 dan kolom Aksi tampak.</figcaption></figure>
   <figure><img src="../praktikum-web-pertemuan9/laporan/aset/pertemuan14/ss14_02_pembaca_cari.png" alt="Pembaca cari Laravel"><figcaption>Gambar 2. Pembaca dengan cari=Laravel: BK002 tampak tanpa kolom Aksi.</figcaption></figure>
   <figure><img src="../praktikum-web-pertemuan9/laporan/aset/pertemuan14/ss14_03_filter_kategori.png" alt="Filter kategori Pemrograman"><figcaption>Gambar 3. Filter kategori Pemrograman menampilkan BK001 dan BK002.</figcaption></figure>
   <figure><img src="../praktikum-web-pertemuan9/laporan/aset/pertemuan14/ss14_04_hasil_kosong.png" alt="Pencarian TidakAda"><figcaption>Gambar 4. Pencarian TidakAda menampilkan pesan "Buku tidak ditemukan."</figcaption></figure>
   <figure><img src="../praktikum-web-pertemuan9/laporan/aset/pertemuan14/ss14_05_escaping_html.png" alt="Escaping HTML pada Blade"><figcaption>Gambar 5. Judul berisi tag &lt;b&gt;Uji&lt;/b&gt; di-escape dan tampil sebagai teks biasa.</figcaption></figure>
+  <figure><img src="../praktikum-web-pertemuan9/laporan/aset/pertemuan14/ss14_06_nilai_kosong.png" alt="Parameter filter kosong"><figcaption>Gambar 6. Parameter kosong cari=&amp;kategori_id= diterima dan seluruh buku (BK001, BK002) tampil tanpa pesan error.</figcaption></figure>
+  <figure><img src="../praktikum-web-pertemuan9/laporan/aset/pertemuan14/ss14_07_kategori_tidak_valid.png" alt="Kategori tidak valid"><figcaption>Gambar 7. kategori_id=999 ditolak validasi dan pesan kesalahan tampil di halaman daftar; data buku tidak berubah.</figcaption></figure>
+  <figure><img src="../praktikum-web-pertemuan9/laporan/aset/pertemuan14/ss14_08_terminal_filter.png" alt="Terminal nyata Modul 14"><figcaption>Gambar 8. Tangkapan layar nyata jendela cmd.exe: route buku tetap lengkap, tes FilterBukuTest lulus (6 tes, 19 assertion), dan riwayat commit pengembangan filter.</figcaption></figure>
 </div>
 
 <h2 class="sec">VIII. Kendala dan Solusi</h2>
