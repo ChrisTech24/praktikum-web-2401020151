@@ -7,6 +7,14 @@
 <body>
     <h1>Daftar Buku</h1>
     <p>Masuk sebagai {{ auth()->user()->name }} ({{ auth()->user()->role }})</p>
+
+    @if ($errors->any())
+        <ul>
+            @foreach ($errors->all() as $pesan)
+                <li>{{ $pesan }}</li>
+            @endforeach
+        </ul>
+    @endif
     <form method="POST" action="{{ route('logout') }}">
         @csrf
         <button type="submit">Keluar</button>
