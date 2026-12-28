@@ -20,7 +20,7 @@ katalog (Modul 14), serta UAT dan kesiapan deployment (Modul 15).
   dan middleware `can:kelola-buku` pada semua route tulis. Blade menyembunyikan tautan
   dan kolom aksi untuk pembaca.
 - **Modul 13:** rancangan kebutuhan, matriks hak akses, skema tiga tabel, alur MVC,
-  wireframe, dan backlog praktik (lihat `laporan/pertemuan13/laporan.html`).
+  wireframe, dan backlog praktik (lihat `laporan/pdf/Praktikum13_2401020151.pdf`).
 - **Modul 14:** filter GET `cari` dan `kategori_id` pada `BukuController@index` dengan
   validasi dan Eloquent `when()`; view daftar menampilkan form filter dan pesan `@empty`.
 - **Modul 15:** tes fitur `AksesBukuTest`, matriks UAT, uji CSRF manual, dan checklist
@@ -137,12 +137,12 @@ repository maupun laporan. Status praktikum saat ini: dijalankan lokal dengan
 
 ## Laporan
 
-Laporan praktikum beserta tangkapan layar tersedia pada folder [`laporan`](laporan):
+Laporan praktikum dalam format PDF tersedia pada folder [`laporan/pdf`](laporan/pdf):
 
-- `laporan/pertemuan12/laporan.html` (PDF: `Tugas_Praktikum_12.pdf`)
-- `laporan/pertemuan13/laporan.html` (PDF: `Tugas_Praktikum_13.pdf`)
-- `laporan/pertemuan14/laporan.html` (PDF: `Tugas_Praktikum_14.pdf`)
-- `laporan/pertemuan15/laporan.html` (PDF: `Tugas_Praktikum_15.pdf`)
+- `laporan/pdf/Praktikum12_2401020151.pdf`
+- `laporan/pdf/Praktikum13_2401020151.pdf`
+- `laporan/pdf/Praktikum14_2401020151.pdf`
+- `laporan/pdf/Praktikum15_2401020151.pdf`
 
 Tangkapan layar Modul 12–15 berada di `laporan/aset/pertemuan12`, `pertemuan13`,
 `pertemuan14`, `pertemuan15`, dan `pertemuan12-15`.

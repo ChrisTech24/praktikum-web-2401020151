@@ -3,7 +3,7 @@
 - **Tanggal:** 1 Desember 2026
 - **Tahap:** Sebelum implementasi Modul 14 (sebelum kode filter ditulis)
 - **Pihak:** Konsultasi rancangan dengan dosen pengampu, Nolan Efranda, M.Kom.
-- **Acuan:** Laporan Praktikum 13 bagian IV–V (`laporan/pertemuan13/laporan.html`)
+- **Acuan:** Laporan Praktikum 13 bagian IV–V (`laporan/pdf/Praktikum13_2401020151.pdf`)
 
 ## Hasil Konsultasi
 
