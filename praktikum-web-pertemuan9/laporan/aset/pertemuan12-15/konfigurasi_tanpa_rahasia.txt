@@ -1,0 +1,37 @@
+BUKTI KONFIGURASI TANPA RAHASIA - PRAKTIKUM PEMROGRAMAN WEB (MODUL 15)
+Diambil dari praktikum-web-pertemuan9 pada 28 Desember 2026.
+Nilai APP_KEY, .env lokal, dan kata sandi tidak disalin ke berkas ini.
+
+1. Cuplikan .env.example (nilai non-rahasia)
+--------------------------------------------------
+APP_NAME=Laravel
+APP_ENV=local
+APP_KEY=
+APP_DEBUG=true
+APP_URL=http://localhost:8000
+DB_CONNECTION=sqlite
+SEED_ADMIN_PASSWORD=
+SEED_PEMBACA_PASSWORD=
+--------------------------------------------------
+Catatan: APP_KEY sengaja kosong pada contoh dan diisi di .env lokal melalui
+`php artisan key:generate`. Pada staging/produksi wajib APP_ENV=production
+dan APP_DEBUG=false. SEED_* diisi di .env lokal (tidak di-commit) atau dibiarkan
+kosong agar UserSeeder membuat kata sandi acak yang ditampilkan sekali di terminal.
+
+2. Keluaran `php artisan about --only=environment` (tanpa nilai rahasia)
+--------------------------------------------------
+Environment
+  Application Name .......... Laravel
+  Laravel Version ........... 13.33.0
+  PHP Version ............... 8.3.33
+  Composer Version .......... 2.10.3
+  Environment ............... local
+  Debug Mode ................ ENABLED
+  URL ....................... localhost:8000
+  Maintenance Mode .......... OFF
+  Timezone .................. UTC
+  Locale .................... en
+--------------------------------------------------
+Catatan: baris Environment/Debug Mode di atas adalah kondisi lingkungan lokal
+(APP_ENV=local, APP_DEBUG=true). Status deployment: belum dideploy ke staging
+publik; aplikasi dijalankan lokal dengan `php artisan serve`.

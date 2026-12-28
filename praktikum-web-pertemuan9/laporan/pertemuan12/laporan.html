@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Laporan Praktikum 12 - Pemrograman Web</title>
+<style>
+  @page { size: A4; margin: 20mm 22mm 18mm 22mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 11.5pt; line-height: 1.45; color: #000; margin: 0; }
+  p { margin: 0 0 7pt; text-align: justify; text-indent: 1.1cm; }
+  p.flush { text-indent: 0; }
+  .cover { height: 257mm; display: flex; flex-direction: column; align-items: center; text-align: center; page-break-after: always; }
+  .cover-title { font-weight: bold; font-size: 14pt; line-height: 1.45; margin-top: 6mm; letter-spacing: .2pt; }
+  .cover-logo { width: 5.3cm; margin-top: 30mm; }
+  .cover-info { margin-top: 32mm; font-size: 12pt; line-height: 2; }
+  .cover-info .block { margin-bottom: 9mm; }
+  .cover-footer { margin-top: auto; font-weight: bold; font-size: 12.5pt; line-height: 1.55; }
+  h2.sec { font-size: 11.5pt; font-weight: bold; margin: 17pt 0 6pt; page-break-after: avoid; }
+  h2.sec:first-of-type { margin-top: 0; }
+  .newpage { page-break-before: always; }
+  ol.obj { margin: 0 0 8pt 0; padding-left: 20pt; }
+  ol.obj li, ul.bullet li { margin-bottom: 3.5pt; text-align: justify; }
+  ul.bullet { margin: 0 0 8pt 0; padding-left: 18pt; }
+  .codebox { border: 1px solid #8a8a8a; background: #fcfcfc; padding: 6pt 8pt; margin: 3pt 0 12pt; font-family: Consolas, "Courier New", monospace; font-size: 7.9pt; line-height: 1.28; white-space: pre-wrap; word-break: break-word; page-break-inside: auto; }
+  .caption-code { font-size: 9.5pt; font-style: italic; margin: -8pt 0 12pt; text-indent: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 3pt 0 10pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th, td { border: 1px solid #000; padding: 4.5pt 5pt; vertical-align: top; font-size: 10pt; line-height: 1.3; }
+  th { text-align: left; font-weight: bold; background: #f0f0f0; }
+  td.c, th.c { text-align: center; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 10pt; margin-top: 2pt; }
+  .shots figure { margin: 0; page-break-inside: avoid; }
+  .shots img { width: 100%; border: 1px solid #999; display: block; }
+  .shots figcaption { font-size: 9pt; text-align: center; line-height: 1.25; margin-top: 2pt; }
+  .terminal { background: #1b1b1b; color: #d7d7d7; font-family: Consolas, monospace; font-size: 8.5pt; line-height: 1.35; padding: 8pt 10pt; border-radius: 2pt; margin: 3pt 0 10pt; white-space: pre-wrap; }
+  .terminal .g { color: #4ec9b0; }
+  .terminal .y { color: #d7ba7d; }
+  a { color: #0563c1; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-title">TUGAS PRAKTIKUM 12<br>PRAKTIKUM PEMROGRAMAN WEB</div>
+  <img class="cover-logo" src="../aset/logo_putih.png" alt="Logo Universitas Maritim Raja Ali Haji">
+  <div class="cover-info">
+    <div class="block">Dosen Pengampu:<br>Nolan Efranda, M.Kom.</div>
+    <div class="block">Disusun oleh:<br>Christian Aprilio Sihite 2401020151</div>
+  </div>
+  <div class="cover-footer">
+    UNIVERSITAS MARITIM RAJA ALI HAJI<br>
+    FAKULTAS TEKNIK DAN TEKNOLOGI KEMARITIMAN<br>
+    TEKNIK INFORMATIKA<br>
+    2026
+  </div>
+</div>
+
+<h2 class="sec">I. Identitas</h2>
+<p>Laporan ini disusun sebagai bukti pelaksanaan Praktikum Pemrograman Web (INF11197) Pertemuan 12 mengenai otorisasi multi-role dan keamanan input pada aplikasi katalog buku Laravel.</p>
+<table>
+  <tr><th style="width:24%">Keterangan</th><th>Isi</th></tr>
+  <tr><td>Nama</td><td>Christian Aprilio Sihite</td></tr>
+  <tr><td>NIM</td><td>2401020151</td></tr>
+  <tr><td>Mata Kuliah</td><td>Praktikum Pemrograman Web (INF11197)</td></tr>
+  <tr><td>Pertemuan / Modul</td><td>12 — Otorisasi Multi-Role dan Keamanan Input</td></tr>
+  <tr><td>Dosen Pengampu</td><td>Nolan Efranda, M.Kom.</td></tr>
+  <tr><td>Tanggal</td><td>1 Desember 2026</td></tr>
+</table>
+
+<h2 class="sec">II. Tujuan dan Kebutuhan</h2>
+<p>Setelah menyelesaikan Pertemuan 12, mahasiswa mampu membedakan autentikasi dan otorisasi dua peran, melindungi seluruh route tulis dengan Gate dan middleware <i>can</i>, serta menguji validasi, token CSRF, dan akses lintas peran antara admin dan pembaca.</p>
+<p class="flush">Secara khusus praktikum ini bertujuan:</p>
+<ol class="obj">
+  <li>Menambahkan kolom <i>role</i> pada tabel <i>users</i> dengan nilai bawaan <i>pembaca</i> tanpa membuat model baru.</li>
+  <li>Mendefinisikan Gate <i>kelola-buku</i> pada <i>AppServiceProvider</i> yang hanya mengizinkan peran <i>admin</i>.</li>
+  <li>Memisahkan route baca (<i>GET /buku</i>) dari route tulis (<i>create, store, edit, update, destroy</i>) memakai middleware <i>auth</i> dan <i>can:kelola-buku</i>.</li>
+  <li>Menyesuaikan tampilan Blade agar tautan <i>Tambah Buku</i> dan kolom <i>Aksi</i> hanya muncul bagi admin.</li>
+  <li>Menyiapkan dua akun uji lokal serta melaksanakan peer testing lintas peran, validasi input, dan uji CSRF manual.</li>
+</ol>
+<p class="flush">Kebutuhan fungsional yang dipenuhi:</p>
+<ul class="bullet">
+  <li><b>Admin:</b> dapat login, melihat daftar buku, menambah, mengubah, dan menghapus data buku.</li>
+  <li><b>Pembaca:</b> dapat login dan melihat daftar buku, tetapi tidak melihat tombol tulis dan mendapat 403 Forbidden saat mengakses URL tulis secara langsung.</li>
+  <li><b>Keamanan Input &amp; Form:</b> seluruh form tulis memakai <i>@csrf</i>, validasi server-side menolak kode duplikat, dan Blade <i>{{ }}</i> meng-escape karakter HTML.</li>
+</ul>
+
+<h2 class="sec">III. Perangkat/Data Awal</h2>
+<p>Praktikum melanjutkan aplikasi katalog dari Modul 11 yang sudah memiliki autentikasi login/logout, relasi model <i>Buku</i> dan <i>Kategori</i>, serta operasi CRUD dasar.</p>
+<table>
+  <tr><th style="width:28%">Perangkat / Bahan</th><th>Keterangan</th></tr>
+  <tr><td>Bahasa Pemrograman</td><td>PHP 8.3.33</td></tr>
+  <tr><td>Framework</td><td>Laravel 12.x</td></tr>
+  <tr><td>Database</td><td>SQLite (lokal)</td></tr>
+  <tr><td>Editor &amp; VCS</td><td>Visual Studio Code, Git</td></tr>
+  <tr><td>Pengujian</td><td>Google Chrome, Pest / PHPUnit</td></tr>
+</table>
+<p>Dua akun uji lokal disiapkan melalui <i>UserSeeder</i>, sedangkan akun lama dari Modul 11 tetap dipertahankan dengan nilai bawaan <i>pembaca</i>. Kata sandi hanya digunakan untuk latihan lokal dan tidak disalin sebagai kredensial aktif.</p>
+<table>
+  <tr><th style="width:10%">id</th><th style="width:32%">name</th><th style="width:38%">email</th><th>role</th></tr>
+  <tr><td class="c">1</td><td>Christian Aprilio Sihite</td><td>christian@umri.ac.id</td><td>pembaca</td></tr>
+  <tr><td class="c">2</td><td>Admin Uji</td><td>admin@example.test</td><td>admin</td></tr>
+  <tr><td class="c">3</td><td>Pembaca Uji</td><td>pembaca@example.test</td><td>pembaca</td></tr>
+</table>
+
+<h2 class="sec">IV. Rancangan/Perubahan MVC</h2>
+<p>Perubahan dilakukan pada lapisan Model/Migration, Service Provider, Route, dan View Blade tanpa menghapus controller CRUD maupun autentikasi Modul 11.</p>
+<table>
+  <tr><th style="width:18%">Komponen</th><th style="width:40%">Sebelum (Modul 11)</th><th>Sesudah (Modul 12)</th></tr>
+  <tr><td>Database / Model</td><td>Tabel <i>users</i> belum memiliki kolom <i>role</i></td><td>Migration menambah kolom <i>role</i> (varchar 20, default <i>pembaca</i>); <i>UserFactory</i> diberi state <i>admin()</i></td></tr>
+  <tr><td>Otorisasi</td><td>Belum ada pembatasan peran</td><td>Gate <i>kelola-buku</i> memeriksa <code>$user-&gt;role === 'admin'</code></td></tr>
+  <tr><td>Route</td><td>Seluruh <code>Route::resource('buku')</code> hanya memakai middleware <i>auth</i></td><td><code>GET /buku</code> di bawah <i>auth</i>; route tulis dipisahkan ke grup <code>can:kelola-buku</code></td></tr>
+  <tr><td>View Blade</td><td>Tautan <i>Tambah Buku</i> dan kolom <i>Aksi</i> tampil untuk semua user login</td><td>Tautan dan kolom <i>Aksi</i> dibungkus direktif <code>@can('kelola-buku')</code></td></tr>
+</table>
+<p class="flush">Matriks hak akses route yang diterapkan:</p>
+<table>
+  <tr><th style="width:36%">Permintaan HTTP</th><th>Admin</th><th>Pembaca</th></tr>
+  <tr><td>GET /buku</td><td>200 OK (daftar + kolom Aksi)</td><td>200 OK (daftar tanpa Aksi)</td></tr>
+  <tr><td>GET /buku/create</td><td>200 OK (form tambah)</td><td>403 Forbidden</td></tr>
+  <tr><td>POST /buku</td><td>Redirect 302 jika valid</td><td>403 Forbidden</td></tr>
+  <tr><td>PUT / DELETE /buku/{buku}</td><td>Redirect 302 jika valid</td><td>403 Forbidden</td></tr>
+</table>
+
+<h2 class="sec">V. Langkah dan Kode Penting</h2>
+<ol class="obj">
+  <li>Membuat dan menjalankan migration penambahan kolom <i>role</i> pada tabel <i>users</i>:
+    <div class="codebox">public function up(): void
+{
+    Schema::table('users', function (Blueprint $table) {
+        $table-&gt;string('role', 20)-&gt;default('pembaca');
+    });
+}
+
+public function down(): void
+{
+    Schema::table('users', function (Blueprint $table) {
+        $table-&gt;dropColumn('role');
+    });
+}</div>
+    <p class="caption-code">database/migrations/2026_12_01_154728_add_role_to_users_table.php</p>
+  </li>
+  <li>Menyiapkan dua akun uji melalui <i>UserSeeder</i> dan state <i>admin()</i> pada <i>UserFactory</i> (kata sandi latihan lokal disamarkan sesuai ketentuan modul tanpa kredensial aktif):
+    <div class="codebox">$admin = User::firstOrCreate(
+    ['email' =&gt; 'admin@example.test'],
+    ['name' =&gt; 'Admin Uji', 'password' =&gt; Hash::make('&lt;kata-sandi-latihan-lokal&gt;')]
+);
+$admin-&gt;role = 'admin';
+$admin-&gt;save();
+
+$pembaca = User::firstOrCreate(
+    ['email' =&gt; 'pembaca@example.test'],
+    ['name' =&gt; 'Pembaca Uji', 'password' =&gt; Hash::make('&lt;kata-sandi-latihan-lokal&gt;')]
+);
+$pembaca-&gt;role = 'pembaca';
+$pembaca-&gt;save();</div>
+    <p class="caption-code">database/seeders/UserSeeder.php</p>
+  </li>
+  <li>Mendefinisikan Gate <i>kelola-buku</i> di <i>AppServiceProvider</i>:
+    <div class="codebox">public function boot(): void
+{
+    Gate::define('kelola-buku', function (User $user): bool {
+        return $user-&gt;role === 'admin';
+    });
+}</div>
+    <p class="caption-code">app/Providers/AppServiceProvider.php</p>
+  </li>
+  <li>Memisahkan route baca dan tulis pada <i>routes/web.php</i>:
+    <div class="codebox">Route::middleware('auth')-&gt;group(function (): void {
+    Route::get('/buku', [BukuController::class, 'index'])-&gt;name('buku.index');
+
+    Route::middleware('can:kelola-buku')-&gt;group(function (): void {
+        Route::resource('buku', BukuController::class)-&gt;except(['index', 'show']);
+    });
+});</div>
+    <p class="caption-code">routes/web.php</p>
+  </li>
+  <li>Menyesuaikan tampilan daftar buku dengan <i>@can('kelola-buku')</i>:
+    <div class="codebox">&lt;p&gt;Masuk sebagai {{ auth()-&gt;user()-&gt;name }} ({{ auth()-&gt;user()-&gt;role }})&lt;/p&gt;
+@can('kelola-buku')
+    &lt;p&gt;&lt;a href="{{ route('buku.create') }}"&gt;Tambah Buku&lt;/a&gt;&lt;/p&gt;
+@endcan</div>
+    <p class="caption-code">resources/views/buku/index.blade.php</p>
+  </li>
+</ol>
+<div class="terminal"><span class="g">PS D:\Praktikum Pemrogram Web\praktikum_web_2401020151\praktikum-web-pertemuan9&gt;</span> php artisan migrate
+<span class="g">PS D:\Praktikum Pemrogram Web\praktikum_web_2401020151\praktikum-web-pertemuan9&gt;</span> php artisan db:seed --class=UserSeeder
+<span class="g">PS D:\Praktikum Pemrogram Web\praktikum_web_2401020151\praktikum-web-pertemuan9&gt;</span> git commit -m "praktikum 12: otorisasi multi-role admin/pembaca dengan Gate dan middleware can"</div>
+
+<h2 class="sec">VI. Skenario serta Hasil Aktual</h2>
+<table>
+  <tr><th style="width:5%" class="c">No</th><th style="width:22%">Skenario Pengujian</th><th style="width:33%">Langkah / Input Data</th><th>Hasil Aktual yang Diperoleh</th></tr>
+  <tr><td class="c">1</td><td>Admin login &amp; GET /buku</td><td>Masuk sebagai admin@example.test, buka /buku</td><td>200 OK; daftar BK001/BK002, tautan Tambah Buku, dan kolom Aksi Ubah/Hapus tampil.</td></tr>
+  <tr><td class="c">2</td><td>Pembaca login &amp; GET /buku</td><td>Masuk sebagai pembaca@example.test, buka /buku</td><td>200 OK; daftar BK001/BK002 tampil tanpa tautan Tambah Buku dan tanpa kolom Aksi.</td></tr>
+  <tr><td class="c">3</td><td>Pembaca GET /buku/create</td><td>Ketik langsung URL /buku/create sebagai pembaca</td><td>403 Forbidden ("This action is unauthorized."); form tidak terbuka.</td></tr>
+  <tr><td class="c">4</td><td>Pembaca POST /buku</td><td>Kirim permintaan POST /buku sebagai pembaca</td><td>403 Forbidden; data buku pada database tidak bertambah.</td></tr>
+  <tr><td class="c">5</td><td>Pembaca PUT/DELETE /buku/{buku}</td><td>Kirim permintaan ubah/hapus pada route buku sebagai pembaca</td><td>403 Forbidden; data buku pada database tetap tidak berubah.</td></tr>
+  <tr><td class="c">6</td><td>Admin ubah &amp; hapus buku</td><td>Akses GET /buku/{buku}/edit, lalu PUT dan DELETE sebagai admin</td><td>200 OK pada form ubah, lalu 302 redirect ke /buku dengan pesan status berhasil.</td></tr>
+  <tr><td class="c">7</td><td>Admin kode duplikat</td><td>Isi form tambah dengan kode BK001</td><td>Validasi controller menolak dengan pesan "Kode buku sudah digunakan."</td></tr>
+  <tr><td class="c">8</td><td>Uji CSRF manual</td><td>Kirim POST /buku tanpa token CSRF dari HTTP client</td><td>Ditolak 419 Page Expired; data pada tabel bukus tetap.</td></tr>
+  <tr><td class="c">9</td><td>Escaping keluaran HTML</td><td>Simpan judul berisi <code>&lt;b&gt;Uji&lt;/b&gt;</code> lalu tampilkan di daftar</td><td>Blade <code>{{ }}</code> meng-escape teks sehingga tampil literal sebagai <code>&lt;b&gt;Uji&lt;/b&gt;</code>, bukan huruf tebal.</td></tr>
+</table>
+
+<p class="flush"><b>Issue Keamanan dan Perbaikan (Peer Testing):</b></p>
+<table>
+  <tr><th style="width:22%">Komponen</th><th>Catatan Issue Keamanan</th></tr>
+  <tr><td>Langkah Reproduksi</td><td>Setelah kolom <i>role</i> ditambahkan, tes <i>BukuCrudTest</i> masih memakai <code>User::factory()-&gt;create()</code> tanpa role admin, dan pengamanan awal berisiko hanya mengandalkan penyembunyian tombol di Blade.</td></tr>
+  <tr><td>Hasil yang Diharapkan</td><td>Akun pembaca yang mengakses langsung <code>/buku/create</code> atau mengirim <code>POST /buku</code> wajib mendapat 403 di lapisan route sebelum controller dieksekusi, sementara akun admin lulus uji CRUD.</td></tr>
+  <tr><td>Hasil Aktual Awal</td><td>Tes CRUD mengembalikan 403 karena factory membuat akun berrole default <i>pembaca</i>; selain itu atribut <i>role</i> dijaga agar tidak masuk ke <code>$fillable</code> guna mencegah manipulasi peran lewat mass assignment.</td></tr>
+  <tr><td>Perbaikan &amp; Uji Ulang</td><td>Route tulis dibungkus middleware <code>can:kelola-buku</code>, atribut <i>role</i> dipertahankan di luar <code>$fillable</code>, dan <code>UserFactory::admin()</code> ditambahkan. Uji ulang menunjukkan pembaca konsisten mendapat 403 dan seluruh tes CRUD admin lulus.</td></tr>
+</table>
+
+<h2 class="sec">VII. Tangkapan Layar dari Pekerjaan Sendiri</h2>
+<p>Berikut tangkapan layar hasil pengujian otorisasi multi-role dan keamanan input pada browser lokal:</p>
+<div class="shots">
+  <figure><img src="../aset/pertemuan12/ss12_01_admin_daftar.png" alt="Daftar buku admin"><figcaption>Gambar 1. Admin pada /buku melihat tautan Tambah Buku dan kolom Aksi.</figcaption></figure>
+  <figure><img src="../aset/pertemuan12/ss12_02_pembaca_daftar.png" alt="Daftar buku pembaca"><figcaption>Gambar 2. Pembaca pada /buku melihat daftar tanpa tautan Tambah maupun kolom Aksi.</figcaption></figure>
+  <figure><img src="../aset/pertemuan12/ss12_03_pembaca_403.png" alt="Pembaca 403"><figcaption>Gambar 3. Pembaca membuka /buku/create langsung dan ditolak 403 Forbidden.</figcaption></figure>
+  <figure><img src="../aset/pertemuan12/ss12_04_validasi_duplikat.png" alt="Validasi duplikat"><figcaption>Gambar 4. Admin memasukkan kode duplikat BK001 dan ditolak validasi.</figcaption></figure>
+  <figure><img src="../aset/pertemuan12/ss12_05_csrf_419.png" alt="CSRF 419"><figcaption>Gambar 5. Permintaan POST tanpa token CSRF ditolak dengan 419 Page Expired.</figcaption></figure>
+</div>
+
+<h2 class="sec">VIII. Kendala dan Solusi</h2>
+<table>
+  <tr><th style="width:26%">Kendala</th><th style="width:34%">Penyebab</th><th>Solusi</th></tr>
+  <tr><td>Tes CRUD lama gagal dengan status 403</td><td>Kolom <i>role</i> bernilai default <i>pembaca</i> pada user baru dari factory</td><td>Menambahkan state <code>admin()</code> pada <i>UserFactory</i> dan memperbarui <i>beforeEach</i> di <i>BukuCrudTest</i>.</td></tr>
+  <tr><td>Risiko pembaca tetap bisa menembak URL tulis</td><td>Jika pengamanan hanya menyembunyikan tombol di Blade</td><td>Memasang middleware <code>can:kelola-buku</code> pada grup route tulis di <i>routes/web.php</i>.</td></tr>
+  <tr><td>Potensi manipulasi role lewat mass assignment</td><td>Pengisian data request langsung ke model User</td><td>Tidak memasukkan kolom <i>role</i> ke dalam <code>$fillable</code> dan hanya menetapkannya secara eksplisit di seeder/factory.</td></tr>
+</table>
+
+<h2 class="sec">IX. Kesimpulan</h2>
+<ul class="bullet">
+  <li>Autentikasi dan otorisasi berhasil dipisahkan: login memverifikasi identitas, sedangkan Gate <i>kelola-buku</i> dan middleware <i>can</i> menentukan hak akses tulis.</li>
+  <li>Admin tetap dapat mengelola CRUD buku secara penuh, sedangkan pembaca hanya dapat melihat daftar buku dan ditolak 403 saat mengakses route tulis.</li>
+  <li>Proteksi berlapis melalui middleware route, penyembunyian aksi di Blade, validasi server-side, dan token CSRF berjalan sesuai harapan.</li>
+</ul>
+
+<h2 class="sec">X. Tautan Repository/Berkas</h2>
+<p class="flush"><a href="https://github.com/ChrisTech24/praktikum-web-2401020151">https://github.com/ChrisTech24/praktikum-web-2401020151</a></p>
+<p>Seluruh perubahan Modul 12 berada pada folder <i>praktikum-web-pertemuan9</i> dengan commit <i>2645261</i> di repositori GitHub.</p>
+
+</body>
+</html>

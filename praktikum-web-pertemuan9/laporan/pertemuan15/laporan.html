@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Laporan Praktikum 15 - Pemrograman Web</title>
+<style>
+  @page { size: A4; margin: 20mm 22mm 18mm 22mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 11.5pt; line-height: 1.45; color: #000; margin: 0; }
+  p { margin: 0 0 7pt; text-align: justify; text-indent: 1.1cm; }
+  p.flush { text-indent: 0; }
+  .cover { height: 257mm; display: flex; flex-direction: column; align-items: center; text-align: center; page-break-after: always; }
+  .cover-title { font-weight: bold; font-size: 14pt; line-height: 1.45; margin-top: 6mm; letter-spacing: .2pt; }
+  .cover-logo { width: 5.3cm; margin-top: 30mm; }
+  .cover-info { margin-top: 32mm; font-size: 12pt; line-height: 2; }
+  .cover-info .block { margin-bottom: 9mm; }
+  .cover-footer { margin-top: auto; font-weight: bold; font-size: 12.5pt; line-height: 1.55; }
+  h2.sec { font-size: 11.5pt; font-weight: bold; margin: 17pt 0 6pt; page-break-after: avoid; }
+  h2.sec:first-of-type { margin-top: 0; }
+  .newpage { page-break-before: always; }
+  ol.obj { margin: 0 0 8pt 0; padding-left: 20pt; }
+  ol.obj li, ul.bullet li { margin-bottom: 3.5pt; text-align: justify; }
+  ul.bullet { margin: 0 0 8pt 0; padding-left: 18pt; }
+  .codebox { border: 1px solid #8a8a8a; background: #fcfcfc; padding: 6pt 8pt; margin: 3pt 0 12pt; font-family: Consolas, "Courier New", monospace; font-size: 7.9pt; line-height: 1.28; white-space: pre-wrap; word-break: break-word; page-break-inside: auto; }
+  .caption-code { font-size: 9.5pt; font-style: italic; margin: -8pt 0 12pt; text-indent: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 3pt 0 10pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th, td { border: 1px solid #000; padding: 4.5pt 5pt; vertical-align: top; font-size: 10pt; line-height: 1.3; }
+  th { text-align: left; font-weight: bold; background: #f0f0f0; }
+  td.c, th.c { text-align: center; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 10pt; margin-top: 2pt; }
+  .shots figure { margin: 0; page-break-inside: avoid; }
+  .shots img { width: 100%; border: 1px solid #999; display: block; }
+  .shots figcaption { font-size: 9pt; text-align: center; line-height: 1.25; margin-top: 2pt; }
+  .terminal { background: #1b1b1b; color: #d7d7d7; font-family: Consolas, monospace; font-size: 8.5pt; line-height: 1.35; padding: 8pt 10pt; border-radius: 2pt; margin: 3pt 0 10pt; white-space: pre-wrap; }
+  .terminal .g { color: #4ec9b0; }
+  .terminal .y { color: #d7ba7d; }
+  a { color: #0563c1; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-title">TUGAS PRAKTIKUM 15<br>PRAKTIKUM PEMROGRAMAN WEB</div>
+  <img class="cover-logo" src="../aset/logo_putih.png" alt="Logo Universitas Maritim Raja Ali Haji">
+  <div class="cover-info">
+    <div class="block">Dosen Pengampu:<br>Nolan Efranda, M.Kom.</div>
+    <div class="block">Disusun oleh:<br>Christian Aprilio Sihite 2401020151</div>
+  </div>
+  <div class="cover-footer">
+    UNIVERSITAS MARITIM RAJA ALI HAJI<br>
+    FAKULTAS TEKNIK DAN TEKNOLOGI KEMARITIMAN<br>
+    TEKNIK INFORMATIKA<br>
+    2026
+  </div>
+</div>
+
+<h2 class="sec">I. Identitas</h2>
+<p>Laporan ini disusun sebagai bukti pelaksanaan Praktikum Pemrograman Web (INF11197) Pertemuan 15 tentang User Acceptance Testing (UAT), pengujian keamanan dasar, persiapan deployment, dan demonstrasi aplikasi.</p>
+<table>
+  <tr><th style="width:24%">Keterangan</th><th>Isi</th></tr>
+  <tr><td>Nama</td><td>Christian Aprilio Sihite</td></tr>
+  <tr><td>NIM</td><td>2401020151</td></tr>
+  <tr><td>Mata Kuliah</td><td>Praktikum Pemrograman Web (INF11197)</td></tr>
+  <tr><td>Pertemuan / Modul</td><td>15 — UAT Keamanan, Deployment, dan Demonstrasi</td></tr>
+  <tr><td>Dosen Pengampu</td><td>Nolan Efranda, M.Kom.</td></tr>
+  <tr><td>Tanggal</td><td>1 Desember 2026</td></tr>
+</table>
+
+<h2 class="sec">II. Tujuan dan Kebutuhan</h2>
+<p>Setelah mengikuti Pertemuan 15, mahasiswa mampu melaksanakan UAT terhadap kriteria penerimaan Modul 13, melakukan pengujian otomatis serta keamanan manual (CSRF dan validasi), menyiapkan checklist deployment aman pada lingkungan lokal/staging, serta mendemonstrasikan hasil dengan bukti dan refleksi.</p>
+<p class="flush">Artefak akhir yang harus dipenuhi:</p>
+<ul class="bullet">
+  <li><b>Matriks UAT:</b> memuat ID, input, peran, hasil yang diharapkan, hasil aktual, bukti tangkapan layar, dan status lulus/gagal.</li>
+  <li><b>Uji Otomatis &amp; Keamanan Manual:</b> tes fitur <i>AksesBukuTest</i> untuk tamu, pembaca, dan admin, serta uji POST tanpa token CSRF secara manual.</li>
+  <li><b>Catatan Perbaikan:</b> mendokumentasikan minimal satu siklus temuan, penyebab, perbaikan, retest, dan commit.</li>
+  <li><b>Bukti Lingkungan &amp; Status Deployment Jujur:</b> checklist konfigurasi aman tanpa menyalin <code>APP_KEY</code>, <code>.env</code>, atau kata sandi aktif.</li>
+</ul>
+
+<h2 class="sec">III. Perangkat/Data Awal</h2>
+<p>Pengujian memakai versi kode Modul 14 yang sudah di-commit dengan kondisi data awal standar agar sesuai kriteria Modul 13.</p>
+<table>
+  <tr><th style="width:28%">Perangkat / Data</th><th>Keterangan</th></tr>
+  <tr><td>Versi Aplikasi</td><td>Laravel 12.x, PHP 8.3.33, Composer 2.10.3 (hasil Modul 14)</td></tr>
+  <tr><td>Data Awal</td><td>BK001 Dasar PHP, BK002 Belajar Laravel; Kategori: Pemrograman (1), Basis Data (2)</td></tr>
+  <tr><td>Akun Uji Lokal</td><td>Peran admin (<code>admin@example.test</code>) dan pembaca (<code>pembaca@example.test</code>); kata sandi latihan lokal disampaikan aman ke dosen</td></tr>
+  <tr><td>Lingkungan Jalan</td><td>Lokal dengan <code>php artisan serve</code> pada <code>http://127.0.0.1:8000</code></td></tr>
+  <tr><td>Status Deployment</td><td><b>Belum dideploy</b> ke hosting/staging (tidak tersedia lingkungan staging publik; didemokan secara lokal)</td></tr>
+</table>
+
+<h2 class="sec">IV. Rancangan/Perubahan MVC</h2>
+<p>Modul 15 tidak mengubah logika fitur MVC Modul 14. Fokus berada pada verifikasi end-to-end seluruh lapisan (Model, Controller, Blade, dan middleware route) serta penambahan tes fitur otomatis pada <i>tests/Feature/AksesBukuTest.php</i>.</p>
+<table>
+  <tr><th style="width:18%">Lapisan</th><th style="width:46%">Kondisi saat UAT</th><th>Metode Verifikasi</th></tr>
+  <tr><td>Model</td><td><i>User</i> (role), <i>Buku</i>, <i>Kategori</i> beserta FK dan aturan unik</td><td>Tes otomatis &amp; UAT BK001/BK003</td></tr>
+  <tr><td>Controller</td><td><i>BukuController</i> (filter GET index &amp; CRUD dengan validasi)</td><td><i>FilterBukuTest</i>, <i>BukuCrudTest</i>, dan UAT browser</td></tr>
+  <tr><td>View Blade</td><td><i>buku/index.blade.php</i> membedakan aksi admin/pembaca dan meng-escape HTML</td><td>Pengujian browser langsung</td></tr>
+  <tr><td>Route &amp; Middleware</td><td><i>auth</i> pada seluruh <code>/buku</code>, <code>can:kelola-buku</code> pada tulis, CSRF aktif</td><td><i>AksesBukuTest</i> &amp; uji POST tanpa token</td></tr>
+</table>
+
+<h2 class="sec">V. Langkah dan Kode Penting</h2>
+<ol class="obj">
+  <li>Menambahkan tes fitur akses peran pada <i>tests/Feature/AksesBukuTest.php</i> (menggunakan konvensi Pest proyek):
+    <div class="codebox">function akunAkses(string $peran): User
+{
+    $user = User::factory()-&gt;create();
+    $user-&gt;role = $peran;
+    $user-&gt;save();
+
+    return $user;
+}
+
+test('tamu dialihkan ke halaman login', function () {
+    $this-&gt;get('/buku')-&gt;assertRedirect('/login');
+});
+
+test('pembaca dapat melihat daftar buku', function () {
+    $this-&gt;actingAs(akunAkses('pembaca'))-&gt;get('/buku')-&gt;assertOk();
+});
+
+test('pembaca dilarang membuka form tambah buku', function () {
+    $this-&gt;actingAs(akunAkses('pembaca'))-&gt;get('/buku/create')-&gt;assertForbidden();
+});
+
+test('admin dapat membuka form tambah buku', function () {
+    $this-&gt;actingAs(akunAkses('admin'))-&gt;get('/buku/create')-&gt;assertOk();
+});
+
+test('pembaca dilarang menyimpan buku sehingga data tidak berubah', function () {
+    $kategori = Kategori::create(['nama' =&gt; 'Pemrograman']);
+
+    $this-&gt;actingAs(akunAkses('pembaca'))
+        -&gt;post(route('buku.store'), [
+            'kode' =&gt; 'BK003',
+            'judul' =&gt; 'Buku Larangan',
+            'kategori_id' =&gt; $kategori-&gt;id,
+        ])-&gt;assertForbidden();
+
+    expect(Buku::count())-&gt;toBe(0);
+});</div>
+    <p class="caption-code">tests/Feature/AksesBukuTest.php</p>
+  </li>
+  <li>Menjalankan seluruh suite pengujian otomatis setelah perbaikan:
+    <div class="terminal"><span class="g">PS D:\Praktikum Pemrogram Web\praktikum_web_2401020151\praktikum-web-pertemuan9&gt;</span> php artisan test --compact
+<span class="y">{"tool":"pest","result":"passed","tests":19,"passed":19,"assertions":57,"duration_ms":1454}</span></div>
+  </li>
+  <li>Checklist persiapan deployment aman (tanpa menyalin nilai rahasia <code>.env</code> atau <code>APP_KEY</code>):
+    <table>
+      <tr><th style="width:20%">Tahap</th><th>Tindakan dan Pemeriksaan</th></tr>
+      <tr><td>Sebelum Unggah</td><td>Commit seluruh kode, backup basis data lokal, catat versi PHP 8.3.33 dan Composer 2.10.3.</td></tr>
+      <tr><td>Konfigurasi</td><td>Pada staging/produksi wajib set <code>APP_ENV=production</code>, <code>APP_DEBUG=false</code>, dan simpan <code>.env</code> di luar git.</td></tr>
+      <tr><td>Server</td><td>Arahkan document root ke folder <code>public</code>; pastikan <code>storage</code> dan <code>bootstrap/cache</code> writable.</td></tr>
+      <tr><td>Rilis</td><td><code>composer install --no-dev --optimize-autoloader</code>, migrasi hanya setelah backup, lalu <code>php artisan optimize</code>.</td></tr>
+      <tr><td>Status Aktual</td><td><b>Belum dideploy</b> ke server publik; aplikasi dijalankan dan didemokan secara lokal memakai <code>php artisan serve</code>.</td></tr>
+    </table>
+  </li>
+  <li>Urutan demonstrasi dan instruksi jalannya aplikasi: jalankan <code>php artisan migrate --seed</code>, <code>php artisan db:seed --class=UserSeeder</code>, lalu <code>php artisan serve</code>. Demo: login pembaca &rarr; cari <i>Laravel</i> (BK002 tanpa Aksi) &rarr; coba <code>/buku/create</code> (403) &rarr; keluar &rarr; login admin &rarr; tambah/ubah/hapus BK003 &rarr; tunjukkan hasil <code>php artisan test --compact</code> dan riwayat Git.</li>
+</ol>
+
+<h2 class="sec">VI. Skenario serta Hasil Aktual</h2>
+<p class="flush"><b>Matriks UAT dan Pengujian Keamanan:</b></p>
+<table>
+  <tr><th style="width:6%" class="c">ID</th><th style="width:20%">Langkah / Input</th><th style="width:21%">Harapan</th><th style="width:31%">Hasil Aktual</th><th style="width:12%">Bukti</th><th style="width:10%" class="c">Status</th></tr>
+  <tr><td class="c">U01</td><td>Pembaca cari <i>Laravel</i></td><td>Hanya BK002, tanpa Aksi</td><td>Hanya BK002 tampil tanpa tautan Ubah/Hapus</td><td>Gambar 1</td><td class="c">Lulus</td></tr>
+  <tr><td class="c">U02</td><td>Admin tambah BK003</td><td>Baris baru muncul</td><td>BK003 tampil dengan pesan "Buku ditambahkan."</td><td>Gambar 2</td><td class="c">Lulus</td></tr>
+  <tr><td class="c">U03</td><td>Admin ubah/hapus BK003</td><td>Perubahan lalu baris hilang</td><td>Judul diperbarui lalu BK003 hilang setelah dihapus</td><td>Gambar 3–4</td><td class="c">Lulus</td></tr>
+  <tr><td class="c">U04</td><td>Pembaca GET create / POST buku</td><td>403 dan data tetap</td><td>Respons 403 Forbidden; jumlah baris tetap</td><td>Gambar 5</td><td class="c">Lulus</td></tr>
+  <tr><td class="c">U05</td><td>Admin isi kode BK001 duplikat</td><td>Validasi menolak</td><td>Ditolak dengan pesan "Kode buku sudah digunakan."</td><td>Gambar 6</td><td class="c">Lulus</td></tr>
+  <tr><td class="c">U06</td><td>Logout lalu buka <code>/buku</code></td><td>Dialihkan ke <code>/login</code></td><td>Sesi berakhir dan browser diarahkan ke <code>/login</code></td><td>Gambar 7</td><td class="c">Lulus</td></tr>
+  <tr><td class="c">U07</td><td><code>php artisan test --compact</code></td><td>Seluruh tes akses &amp; filter lulus</td><td>19 tes lulus, 57 assertion (1454 ms)</td><td>Terminal</td><td class="c">Lulus</td></tr>
+  <tr><td class="c">U08</td><td>POST <code>/buku</code> tanpa token CSRF</td><td>Permintaan ditolak</td><td>Ditolak dengan status 419 Page Expired; data tetap</td><td>Gambar 8</td><td class="c">Lulus</td></tr>
+</table>
+
+<p class="flush"><b>Catatan Siklus Perbaikan dan Uji Ulang:</b></p>
+<table>
+  <tr><th style="width:18%">Issue</th><th style="width:24%">Penyebab</th><th style="width:28%">Perubahan</th><th>Retest &amp; Commit</th></tr>
+  <tr><td>Tes CRUD Modul 10 gagal 403 setelah penambahan otorisasi</td><td>Factory user default berrole <i>pembaca</i></td><td>Menambahkan state <code>admin()</code> di <i>UserFactory</i> dan memperbarui <i>BukuCrudTest</i> serta menambah <i>AksesBukuTest</i></td><td>Retest seluruh 19 tes lulus (57 assertion); tercatat pada commit <i>2645261</i> &amp; <i>7742038</i>.</td></tr>
+</table>
+
+<h2 class="sec">VII. Tangkapan Layar dari Pekerjaan Sendiri</h2>
+<p>Berikut tangkapan layar asli hasil UAT dua peran, CRUD BK003, validasi, logout, dan uji CSRF manual:</p>
+<div class="shots">
+  <figure><img src="../aset/pertemuan15/ss15_01_uat_pembaca_cari.png" alt="U01 Pembaca cari Laravel"><figcaption>Gambar 1. (U01) Pembaca mencari Laravel: hanya BK002 tampil tanpa kolom Aksi.</figcaption></figure>
+  <figure><img src="../aset/pertemuan15/ss15_02_uat_admin_tambah_bk003.png" alt="U02 Admin tambah BK003"><figcaption>Gambar 2. (U02) Admin menambah BK003 berhasil dan tampil pada tabel.</figcaption></figure>
+  <figure><img src="../aset/pertemuan15/ss15_03_uat_admin_ubah_bk003.png" alt="U03 Admin ubah BK003"><figcaption>Gambar 3. (U03) Admin mengubah judul BK003 dan pesan status tampil.</figcaption></figure>
+  <figure><img src="../aset/pertemuan15/ss15_04_uat_admin_hapus_bk003.png" alt="U03 Admin hapus BK003"><figcaption>Gambar 4. (U03) Admin menghapus BK003 sehingga baris hilang dari daftar.</figcaption></figure>
+  <figure><img src="../aset/pertemuan15/ss15_05_uat_pembaca_403.png" alt="U04 Pembaca 403"><figcaption>Gambar 5. (U04) Pembaca membuka /buku/create ditolak 403 Forbidden.</figcaption></figure>
+  <figure><img src="../aset/pertemuan15/ss15_06_uat_duplikat_bk001.png" alt="U05 Validasi duplikat BK001"><figcaption>Gambar 6. (U05) Kode duplikat BK001 ditolak oleh validasi server-side.</figcaption></figure>
+  <figure><img src="../aset/pertemuan15/ss15_07_uat_logout_login.png" alt="U06 Logout redirect login"><figcaption>Gambar 7. (U06) Setelah logout, akses /buku dialihkan kembali ke /login.</figcaption></figure>
+  <figure><img src="../aset/pertemuan15/ss15_08_uat_csrf_419.png" alt="U08 CSRF 419"><figcaption>Gambar 8. (U08) Permintaan POST tanpa token CSRF ditolak dengan 419 Page Expired.</figcaption></figure>
+</div>
+
+<h2 class="sec">VIII. Kendala dan Solusi</h2>
+<table>
+  <tr><th style="width:26%">Kendala</th><th style="width:34%">Penyebab</th><th>Solusi</th></tr>
+  <tr><td>Tes fitur Laravel tidak menguji CSRF</td><td>Middleware <i>VerifyCsrfToken</i> dinonaktifkan otomatis di lingkungan HTTP test</td><td>Melakukan uji POST <code>/buku</code> tanpa token secara manual ke server lokal yang berjalan normal (419 Page Expired).</td></tr>
+  <tr><td>Server staging/hosting publik belum tersedia</td><td>Tidak ada lingkungan produksi/staging yang diizinkan pada praktikum</td><td>Mendemonstrasikan aplikasi secara lokal melalui <code>php artisan serve</code> dan melaporkan status <i>belum dideploy</i> secara jujur.</td></tr>
+  <tr><td>Risiko kebocoran rahasia konfigurasi pada laporan</td><td>File <code>.env</code> memuat <code>APP_KEY</code> dan kredensial lokal</td><td>Tidak menyalin isi <code>.env</code> ke laporan atau Git dan hanya mencantumkan parameter konfigurasi non-rahasia.</td></tr>
+</table>
+
+<h2 class="sec">IX. Kesimpulan &amp; Refleksi</h2>
+<ul class="bullet">
+  <li>Seluruh skenario UAT (U01–U08) lulus: filter katalog, CRUD admin BK003, penolakan 403 bagi pembaca, validasi duplikat, logout, dan proteksi CSRF 419 berjalan sesuai kriteria Modul 13.</li>
+  <li>Sebanyak 19 tes otomatis Pest dengan 57 assertion (<i>ExampleTest</i>, <i>BukuCrudTest</i>, <i>FilterBukuTest</i>, <i>AksesBukuTest</i>) lulus seluruhnya.</li>
+  <li><b>Refleksi pengguna:</b> pemisahan peran admin dan pembaca membuat mahasiswa dapat mencari katalog buku dengan cepat tanpa risiko mengubah data laboratorium, sementara arsitektur MVC dan checklist deployment siap dibawa ke staging saat lingkungan tersedia.</li>
+</ul>
+
+<h2 class="sec">X. Tautan Repository/Berkas</h2>
+<p class="flush"><a href="https://github.com/ChrisTech24/praktikum-web-2401020151">https://github.com/ChrisTech24/praktikum-web-2401020151</a></p>
+<p>Seluruh kode proyek dan dokumentasi berada di dalam folder <i>praktikum-web-pertemuan9</i> pada branch <i>main</i> (commit <i>7742038</i> dan merge <i>cf89861</i>).</p>
+
+</body>
+</html>

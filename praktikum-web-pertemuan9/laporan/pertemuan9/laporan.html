@@ -1,0 +1,301 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Laporan Praktikum 9 - Pemrograman Web</title>
+<style>
+  @page { size: A4; margin: 20mm 22mm 18mm 22mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 11.5pt; line-height: 1.45; color: #000; margin: 0; }
+  p { margin: 0 0 7pt; text-align: justify; text-indent: 1.1cm; }
+  p.flush { text-indent: 0; }
+
+  .cover { height: 257mm; display: flex; flex-direction: column; align-items: center; text-align: center; page-break-after: always; }
+  .cover-title { font-weight: bold; font-size: 14pt; line-height: 1.45; margin-top: 6mm; letter-spacing: .2pt; }
+  .cover-logo { width: 5.3cm; margin-top: 30mm; }
+  .cover-info { margin-top: 32mm; font-size: 12pt; line-height: 2; }
+  .cover-info .block { margin-bottom: 9mm; }
+  .cover-footer { margin-top: auto; font-weight: bold; font-size: 12.5pt; line-height: 1.55; }
+
+  h2.sec { font-size: 11.5pt; font-weight: bold; margin: 17pt 0 6pt; page-break-after: avoid; }
+  h2.sec:first-of-type { margin-top: 0; }
+  .newpage { page-break-before: always; }
+  ol.obj { margin: 0 0 8pt 0; padding-left: 20pt; }
+  ol.obj li, ul.bullet li { margin-bottom: 3.5pt; text-align: justify; }
+  ul.bullet { margin: 0 0 8pt 0; padding-left: 18pt; }
+
+  .codebox { border: 1px solid #8a8a8a; background: #fcfcfc; padding: 6pt 8pt; margin: 3pt 0 12pt; font-family: Consolas, "Courier New", monospace; font-size: 7.9pt; line-height: 1.28; white-space: pre-wrap; word-break: break-word; page-break-inside: auto; }
+  .caption-code { font-size: 9.5pt; font-style: italic; margin: -8pt 0 12pt; text-indent: 0; }
+
+  table { width: 100%; border-collapse: collapse; margin: 3pt 0 10pt; page-break-inside: auto; }
+  th, td { border: 1px solid #000; padding: 3.6pt 5pt; vertical-align: top; font-size: 9.5pt; line-height: 1.25; }
+  th { text-align: left; font-weight: bold; background: #f0f0f0; }
+  td.c, th.c { text-align: center; }
+
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 10pt; margin-top: 2pt; }
+  .shots figure { margin: 0; page-break-inside: avoid; }
+  .shots img { width: 100%; border: 1px solid #999; display: block; }
+  .shots figcaption { font-size: 9pt; text-align: center; line-height: 1.25; margin-top: 2pt; }
+
+  .terminal { background: #1b1b1b; color: #d7d7d7; font-family: Consolas, monospace; font-size: 8.5pt; line-height: 1.35; padding: 8pt 10pt; border-radius: 2pt; margin: 3pt 0 10pt; white-space: pre-wrap; }
+  .terminal .g { color: #4ec9b0; }
+  .terminal .y { color: #d7ba7d; }
+  a { color: #0563c1; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-title">TUGAS PRAKTIKUM 9<br>PRAKTIKUM PEMROGRAMAN WEB</div>
+  <img class="cover-logo" src="../aset/logo_putih.png" alt="Logo Universitas Maritim Raja Ali Haji">
+  <div class="cover-info">
+    <div class="block">Dosen Pengampu:<br>Nolan Efranda, M.Kom.</div>
+    <div class="block">Disusun oleh:<br>Christian Aprilio Sihite 2401020151</div>
+  </div>
+  <div class="cover-footer">
+    UNIVERSITAS MARITIM RAJA ALI HAJI<br>
+    FAKULTAS TEKNIK DAN TEKNOLOGI KEMARITIMAN<br>
+    TEKNIK INFORMATIKA<br>
+    2026
+  </div>
+</div>
+
+<h2 class="sec">I. Tujuan Praktikum</h2>
+<p>Setelah menyelesaikan Pertemuan 9, mahasiswa mampu menerapkan pola Model-View-Controller (MVC) pada Laravel untuk menampilkan daftar data, memproses pencarian, dan menangani permintaan data yang tidak tersedia. Praktikum ini menjadi dasar sebelum data dihubungkan ke basis data pada pertemuan berikutnya.</p>
+<p class="flush">Secara khusus praktikum ini bertujuan:</p>
+<ol class="obj">
+  <li>Membuat route GET untuk halaman daftar dan halaman detail buku, serta memberi nama route agar mudah dipanggil kembali.</li>
+  <li>Memindahkan data contoh dan logika pengolahan data dari route ke model dan controller agar pembagian tugas mengikuti pola MVC.</li>
+  <li>Menampilkan data dari controller ke Blade menggunakan perulangan, percabangan, dan escaping agar aman terhadap karakter HTML.</li>
+  <li>Menerapkan pencarian judul melalui parameter query string <i>cari</i> tanpa membedakan huruf besar dan huruf kecil.</li>
+  <li>Menangani kode buku yang tidak ditemukan dengan memunculkan halaman 404, bukan halaman kosong.</li>
+  <li>Menguji seluruh alur MVC dari route, controller, model, sampai view.</li>
+</ol>
+
+<h2 class="sec">II. Identifikasi Masalah</h2>
+<p>Sebelum pola MVC diterapkan, logika pengambilan data masih ditulis langsung di dalam route. Cara tersebut membuat kode sulit dirawat karena urusan alamat, urusan data, dan urusan tampilan bercampur dalam satu tempat. Berdasarkan kondisi tersebut diidentifikasi beberapa masalah:</p>
+<ul class="bullet">
+  <li><b>Logika bercampur di route:</b> route hanya seharusnya mengarahkan permintaan, bukan menyimpan data dan aturan penyaringan.</li>
+  <li><b>Belum ada pencarian:</b> pengguna harus membaca seluruh daftar untuk menemukan satu judul buku.</li>
+  <li><b>Penanganan data tidak ditemukan belum jelas:</b> kode buku yang salah berpotensi menampilkan halaman kosong atau pesan kesalahan umum.</li>
+  <li><b>Tampilan belum terpisah:</b> mencampur HTML di dalam route menyulitkan perubahan tampilan tanpa menyentuh logika.</li>
+</ul>
+
+<h2 class="sec">III. Data Awal</h2>
+<p>Data awal praktikum masih berupa kumpulan array pada model, bukan tabel basis data. Empat data berikut digunakan untuk menguji daftar, pencarian, dan detail:</p>
+<div class="codebox">Kode    Judul
+BK001   Dasar PHP
+BK002   Belajar Laravel
+BK003   Logika Web
+BK004   Pemrograman Web</div>
+<p>Karena data disimpan di dalam kode program, aplikasi belum membutuhkan koneksi basis data. Fokus pengujian berada pada alur permintaan, pengolahan data, dan penyajian data ke halaman web.</p>
+
+<h2 class="sec">IV. Rancangan Route</h2>
+<p>Seluruh route didefinisikan pada <i>routes/web.php</i>. Dua route utama menangani daftar dan detail, sedangkan route akar hanya menampilkan halaman awal Laravel. Tautan antarahalaman dibentuk dengan helper <i>url()</i> agar alamat tetap konsisten.</p>
+<table>
+  <tr><th style="width:16%">Method</th><th style="width:22%">URI</th><th style="width:24%">Nama Route</th><th>Fungsi</th></tr>
+  <tr><td>GET</td><td>/</td><td>-</td><td>Menampilkan halaman awal Laravel.</td></tr>
+  <tr><td>GET</td><td>/buku</td><td>-</td><td>Menampilkan daftar buku dan memproses pencarian dari parameter <i>cari</i>.</td></tr>
+  <tr><td>GET</td><td>/buku/{kode}</td><td>-</td><td>Menampilkan detail buku berdasarkan kode; kode yang tidak ada menghasilkan 404.</td></tr>
+</table>
+
+<h2 class="sec">V. Kode Route</h2>
+<p>Route daftar dan detail memanggil metode pada BukuController. Parameter <i>{kode}</i> pada route detail diteruskan ke controller sebagai argumen string.</p>
+<div class="codebox">&lt;?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\BukuController;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::get('/buku', [BukuController::class, 'index']);
+Route::get('/buku/{kode}', [BukuController::class, 'show']);</div>
+
+<h2 class="sec">VI. Kode Model</h2>
+<p>Model Buku menyediakan metode <i>contoh()</i> yang mengembalikan data buku. Penempatan data pada model menjaga controller tetap fokus pada pengolahan permintaan dan memudahkan penggantian sumber data di kemudian hari.</p>
+<div class="codebox">&lt;?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Buku extends Model
+{
+    public static function contoh(): array
+    {
+        return [
+            ['kode' =&gt; 'BK001', 'judul' =&gt; 'Dasar PHP'],
+            ['kode' =&gt; 'BK002', 'judul' =&gt; 'Belajar Laravel'],
+            ['kode' =&gt; 'BK003', 'judul' =&gt; 'Logika Web'],
+            ['kode' =&gt; 'BK004', 'judul' =&gt; 'Pemrograman Web'],
+        ];
+    }
+}</div>
+
+<h2 class="sec">VII. Kode Controller</h2>
+<p>Metode <i>index</i> mengambil kata kunci dari query string, memangkas spasi, lalu menyaring data dengan <i>stripos()</i> agar pencarian tidak membedakan huruf besar dan kecil. Metode <i>show</i> mencari kode yang diminta; jika tidak ditemukan, controller memanggil <i>abort(404)</i> sehingga Laravel menampilkan halaman <i>Not Found</i>.</p>
+<div class="codebox">&lt;?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Buku;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class BukuController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $cari = trim((string) $request-&gt;query('cari', ''));
+
+        $buku = array_values(array_filter(
+            Buku::contoh(),
+            fn ($item) =&gt; $cari === '' || stripos($item['judul'], $cari) !== false
+        ));
+
+        return view('buku.index', compact('buku', 'cari'));
+    }
+
+    public function show(string $kode): View
+    {
+        foreach (Buku::contoh() as $item) {
+            if ($item['kode'] === $kode) {
+                return view('buku.show', ['buku' =&gt; $item]);
+            }
+        }
+
+        abort(404);
+    }
+}</div>
+
+<h2 class="sec">VIII. Kode Blade</h2>
+<p>View daftar menampilkan form pencarian, tabel buku, dan pesan ketika hasil pencarian kosong. View detail menampilkan kode dan judul buku yang dipilih. Seluruh data dicetak dengan <i>{{ }}</i> sehingga karakter HTML dari data tidak dieksekusi oleh browser.</p>
+<div class="codebox">&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Daftar Buku&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Daftar Buku&lt;/h1&gt;
+    &lt;p&gt;Praktikum Pemrograman Web&lt;/p&gt;
+
+    &lt;form method="GET" action="{{ url('/buku') }}"&gt;
+        &lt;p&gt;Cari judul &lt;input name="cari" value="{{ $cari }}"&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;button type="submit"&gt;Cari&lt;/button&gt;&lt;/p&gt;
+    &lt;/form&gt;
+
+    &lt;table border="1" cellpadding="6" cellspacing="0"&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Kode&lt;/th&gt;
+                &lt;th&gt;Judul&lt;/th&gt;
+                &lt;th&gt;Detail&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            @foreach ($buku as $item)
+                &lt;tr&gt;
+                    &lt;td&gt;{{ $item['kode'] }}&lt;/td&gt;
+                    &lt;td&gt;{{ $item['judul'] }}&lt;/td&gt;
+                    &lt;td&gt;&lt;a href="{{ url('/buku/'.$item['kode']) }}"&gt;Lihat&lt;/a&gt;&lt;/td&gt;
+                &lt;/tr&gt;
+            @endforeach
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+
+    @if (count($buku) === 0)
+        &lt;p&gt;Data buku tidak ditemukan.&lt;/p&gt;
+    @endif
+&lt;/body&gt;
+&lt;/html&gt;</div>
+<p class="caption-code">resources/views/buku/index.blade.php</p>
+<div class="codebox">&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Detail Buku&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Detail Buku&lt;/h1&gt;
+    &lt;p&gt;Kode: {{ $buku['kode'] }}&lt;/p&gt;
+    &lt;p&gt;Judul: {{ $buku['judul'] }}&lt;/p&gt;
+    &lt;p&gt;&lt;a href="{{ url('/buku') }}"&gt;Kembali ke daftar&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div>
+<p class="caption-code">resources/views/buku/show.blade.php</p>
+
+<h2 class="sec">IX. Skenario dan Hasil Uji</h2>
+<table>
+  <tr><th class="c" style="width:6%">No</th><th style="width:20%">Skenario Pengujian</th><th style="width:34%">Langkah / Input Data</th><th>Hasil yang Diperoleh</th></tr>
+  <tr><td class="c">1</td><td>Halaman daftar (Read)</td><td>Akses /buku tanpa kata kunci</td><td>Seluruh empat buku tampil dalam tabel beserta tautan detail.</td></tr>
+  <tr><td class="c">2</td><td>Pencarian judul</td><td>Isi kata kunci "web", tekan Cari</td><td>Hanya BK003 Logika Web dan BK004 Pemrograman Web yang tampil; kata kunci tetap terlihat pada kolom pencarian.</td></tr>
+  <tr><td class="c">3</td><td>Pencarian tanpa hasil</td><td>Isi kata kunci "python"</td><td>Tabel kosong dan muncul pesan "Data buku tidak ditemukan."</td></tr>
+  <tr><td class="c">4</td><td>Detail buku</td><td>Klik Lihat pada BK004</td><td>Halaman detail menampilkan kode BK004 dan judul Pemrograman Web.</td></tr>
+  <tr><td class="c">5</td><td>Kode tidak ditemukan</td><td>Akses /buku/BK999</td><td>Halaman 404 Not Found tampil, bukan halaman kosong.</td></tr>
+</table>
+
+<h2 class="sec">X. Tangkapan Layar</h2>
+<p>Berikut adalah tangkapan layar bukti pengujian aplikasi:</p>
+<div class="shots">
+  <figure>
+    <img src="../aset/pertemuan9/ss9_01_daftar.png" alt="Daftar buku">
+    <figcaption>Gambar 1. Halaman daftar buku menampilkan seluruh data awal.</figcaption>
+  </figure>
+  <figure>
+    <img src="../aset/pertemuan9/ss9_02_cari.png" alt="Pencarian buku">
+    <figcaption>Gambar 2. Pencarian kata kunci "web" menyaring daftar menjadi dua buku.</figcaption>
+  </figure>
+  <figure>
+    <img src="../aset/pertemuan9/ss9_03_detail.png" alt="Detail buku">
+    <figcaption>Gambar 3. Halaman detail buku BK004 menampilkan kode dan judul.</figcaption>
+  </figure>
+  <figure>
+    <img src="../aset/pertemuan9/ss9_04_404.png" alt="Halaman 404">
+    <figcaption>Gambar 4. Kode BK999 tidak ditemukan sehingga muncul halaman 404.</figcaption>
+  </figure>
+</div>
+
+<h2 class="sec">XI. Error dan Debugging</h2>
+<p>Penanganan kesalahan pada praktikum ini dibagi menjadi tiga lapisan. Pertama, pencarian menggunakan <i>trim()</i> agar spasi di awal dan akhir kata kunci tidak menghasilkan pencarian yang meleset. Kedua, hasil pencarian diperiksa dengan <i>count()</i> pada Blade sehingga pengguna mendapat pesan yang jelas ketika data tidak ada. Ketiga, kode yang tidak cocok ditangani dengan <i>abort(404)</i> agar permintaan berhenti pada respons HTTP yang benar.</p>
+<ul class="bullet">
+  <li><b>Pencarian tidak menemukan data padahal judul ada:</b> penyebabnya perbedaan huruf besar/kecil. Perbaikan: pencarian memakai <i>stripos()</i> yang tidak peka huruf.</li>
+  <li><b>Halaman kosong saat kode salah:</b> perbaikan: <i>abort(404)</i> dipanggil setelah perulangan tidak menemukan kode.</li>
+  <li><b>Karakter khusus pada judul:</b> data dicetak dengan <i>{{ }}</i> sehingga otomatis di-escape dan tidak dieksekusi sebagai HTML.</li>
+  <li><b>Data ganda pada hasil filter:</b> <i>array_filter()</i> mempertahankan indeks asli, sehingga hasilnya dibungkus <i>array_values()</i> sebelum dikirim ke view.</li>
+</ul>
+
+<h2 class="sec">XII. Commit Log</h2>
+<p>Perubahan disimpan dalam commit terpisah agar riwayat pekerjaan mudah ditelusuri. Commit Praktikum 9 menambahkan folder proyek Laravel MVC baru di dalam repositori.</p>
+<div class="terminal"><span class="g">PS D:\Praktikum Pemrogram Web\praktikum_web_2401020151&gt;</span> git log --oneline -3
+<span class="y">021e32e</span> praktikum 11: tambah autentikasi login logout dan middleware
+<span class="y">6e5bc72</span> praktikum 10: tambah CRUD buku, kategori, migration, dan seeder
+<span class="y">4df5328</span> praktikum 9: tambah folder proyek Laravel MVC</div>
+
+<h2 class="sec">XIII. Kendala dan Solusi</h2>
+<table>
+  <tr><th style="width:26%">Kendala</th><th style="width:30%">Penyebab</th><th>Solusi</th></tr>
+  <tr><td>Kode dan judul tidak tampil setelah pencarian</td><td>Indeks array hasil filter tidak berurutan</td><td>Hasil filter dibungkus <i>array_values()</i> sebelum dikirim ke Blade.</td></tr>
+  <tr><td>Pencarian sensitif huruf besar/kecil</td><td>Perbandingan memakai <i>strpos()</i></td><td>Mengganti perbandingan dengan <i>stripos()</i>.</td></tr>
+  <tr><td>Halaman detail kosong untuk kode salah</td><td>Tidak ada penanganan setelah perulangan selesai</td><td>Menambahkan <i>abort(404)</i> di luar perulangan.</td></tr>
+  <tr><td>Data contoh tersebar di route</td><td>Belum ada pemisahan model</td><td>Memindahkan data ke metode <i>Buku::contoh()</i> pada model.</td></tr>
+</table>
+
+<h2 class="sec">XIV. Kesimpulan</h2>
+<ul class="bullet">
+  <li>Pola MVC berhasil diterapkan: route mengarahkan permintaan, controller mengolah data, model menyediakan data, dan Blade menampilkan hasil.</li>
+  <li>Pencarian judul melalui query string berjalan tanpa membedakan huruf besar dan kecil, serta menyisakan kata kunci pada form.</li>
+  <li>Kode buku yang tidak tersedia ditangani dengan respons 404 yang sesuai.</li>
+  <li>Pemisahan data ke model memudahkan penggantian sumber data pada praktikum berikutnya tanpa mengubah view.</li>
+  <li>Seluruh skenario pengujian berjalan sesuai harapan.</li>
+</ul>
+
+<h2 class="sec">Lampiran: Tautan Repository</h2>
+<p class="flush"><a href="https://github.com/ChrisTech24/praktikum-web-2401020151">https://github.com/ChrisTech24/praktikum-web-2401020151</a></p>
+<p>Seluruh berkas kode praktikum diunggah ke repositori GitHub dengan commit terstruktur. Kode Praktikum 9 berada di dalam folder <i>praktikum-web-pertemuan9</i> pada commit Praktikum 9.</p>
+
+</body>
+</html>
+

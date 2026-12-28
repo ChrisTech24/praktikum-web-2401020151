@@ -1,0 +1,472 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Laporan Praktikum 10 - Pemrograman Web</title>
+<style>
+  @page { size: A4; margin: 20mm 22mm 18mm 22mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 11.5pt; line-height: 1.45; color: #000; margin: 0; }
+  p { margin: 0 0 7pt; text-align: justify; text-indent: 1.1cm; }
+  p.flush { text-indent: 0; }
+  .cover { height: 257mm; display: flex; flex-direction: column; align-items: center; text-align: center; page-break-after: always; }
+  .cover-title { font-weight: bold; font-size: 14pt; line-height: 1.45; margin-top: 6mm; letter-spacing: .2pt; }
+  .cover-logo { width: 5.3cm; margin-top: 30mm; }
+  .cover-info { margin-top: 32mm; font-size: 12pt; line-height: 2; }
+  .cover-info .block { margin-bottom: 9mm; }
+  .cover-footer { margin-top: auto; font-weight: bold; font-size: 12.5pt; line-height: 1.55; }
+  h2.sec { font-size: 11.5pt; font-weight: bold; margin: 17pt 0 6pt; page-break-after: avoid; }
+  h2.sec:first-of-type { margin-top: 0; }
+  .newpage { page-break-before: always; }
+  ol.obj { margin: 0 0 8pt 0; padding-left: 20pt; }
+  ol.obj li, ul.bullet li { margin-bottom: 3.5pt; text-align: justify; }
+  ul.bullet { margin: 0 0 8pt 0; padding-left: 18pt; }
+  .codebox { border: 1px solid #8a8a8a; background: #fcfcfc; padding: 6pt 8pt; margin: 3pt 0 12pt; font-family: Consolas, "Courier New", monospace; font-size: 7.9pt; line-height: 1.28; white-space: pre-wrap; word-break: break-word; page-break-inside: auto; }
+  .caption-code { font-size: 9.5pt; font-style: italic; margin: -8pt 0 12pt; text-indent: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 3pt 0 10pt; page-break-inside: auto; }
+  th, td { border: 1px solid #000; padding: 4.5pt 5pt; vertical-align: top; font-size: 10pt; line-height: 1.3; }
+  th { text-align: left; font-weight: bold; background: #f0f0f0; }
+  td.c, th.c { text-align: center; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 10pt; margin-top: 2pt; }
+  .shots figure { margin: 0; page-break-inside: avoid; }
+  .shots img { width: 100%; border: 1px solid #999; display: block; }
+  .shots figcaption { font-size: 9pt; text-align: center; line-height: 1.25; margin-top: 2pt; }
+  .terminal { background: #1b1b1b; color: #d7d7d7; font-family: Consolas, monospace; font-size: 8.5pt; line-height: 1.35; padding: 8pt 10pt; border-radius: 2pt; margin: 3pt 0 10pt; white-space: pre-wrap; }
+  .terminal .g { color: #4ec9b0; }
+  .terminal .y { color: #d7ba7d; }
+  a { color: #0563c1; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-title">TUGAS PRAKTIKUM 10<br>PRAKTIKUM PEMROGRAMAN WEB</div>
+  <img class="cover-logo" src="../aset/logo_putih.png" alt="Logo Universitas Maritim Raja Ali Haji">
+  <div class="cover-info">
+    <div class="block">Dosen Pengampu:<br>Nolan Efranda, M.Kom.</div>
+    <div class="block">Disusun oleh:<br>Christian Aprilio Sihite 2401020151</div>
+  </div>
+  <div class="cover-footer">
+    UNIVERSITAS MARITIM RAJA ALI HAJI<br>
+    FAKULTAS TEKNIK DAN TEKNOLOGI KEMARITIMAN<br>
+    TEKNIK INFORMATIKA<br>
+    2026
+  </div>
+</div>
+
+<h2 class="sec">I. Tujuan Praktikum</h2>
+<p>Setelah menyelesaikan Pertemuan 10, mahasiswa mampu membangun operasi Create, Read, Update, dan Delete (CRUD) pada Laravel dengan Eloquent ORM serta menghubungkan dua tabel yang berelasi. Praktikum ini melanjutkan modul MVC dengan mengganti data contoh menjadi data yang benar-benar tersimpan di basis data.</p>
+<p class="flush">Secara khusus praktikum ini bertujuan:</p>
+<ol class="obj">
+  <li>Membuat migration tabel <i>kategoris</i> dan <i>bukus</i> beserta foreign key dan aturan unik.</li>
+  <li>Membuat model Buku dan Kategori dengan relasi <i>belongsTo</i> dan <i>hasMany</i>.</li>
+  <li>Mengisi data awal melalui seeder agar halaman langsung memiliki contoh data.</li>
+  <li>Membangun resource controller untuk daftar, tambah, ubah, dan hapus buku.</li>
+  <li>Menerapkan validasi server-side, pesan kesalahan berbahasa Indonesia, dan proteksi token CSRF.</li>
+  <li>Menguji seluruh operasi CRUD termasuk kasus kode duplikat dan input tidak valid.</li>
+</ol>
+
+<h2 class="sec">II. Identifikasi Masalah</h2>
+<p>Pada praktikum sebelumnya data buku masih berupa array di dalam model sehingga perubahan data tidak bertahan setelah halaman dimuat ulang. Selain itu belum tersedia form untuk menambah, mengubah, atau menghapus data. Berdasarkan kondisi tersebut diidentifikasi masalah berikut:</p>
+<ul class="bullet">
+  <li><b>Data tidak persisten:</b> data contoh hilang setiap permintaan selesai karena tidak disimpan di basis data.</li>
+  <li><b>Belum ada operasi tulis:</b> pengguna hanya dapat membaca daftar, belum dapat menambah, mengubah, atau menghapus.</li>
+  <li><b>Belum ada relasi data:</b> setiap buku perlu dikelompokkan ke kategori tanpa menulis ulang nama kategori.</li>
+  <li><b>Risiko data ganda:</b> kode buku harus unik, sehingga diperlukan aturan validasi pada saat tambah maupun ubah.</li>
+  <li><b>Risiko keamanan form:</b> form tulis harus dilindungi token CSRF agar tidak dapat dikirim dari situs lain.</li>
+</ul>
+
+<h2 class="sec">III. Data Awal</h2>
+<p>Setelah migration dijalankan dan seeder dieksekusi, basis data berisi dua kategori dan dua buku awal. Relasi ditunjukkan oleh kolom <i>kategori_id</i> pada tabel buku.</p>
+<table>
+  <tr><th style="width:12%">Tabel</th><th style="width:18%">Kunci</th><th style="width:34%">Data</th><th>Keterangan</th></tr>
+  <tr><td>kategoris</td><td>id = 1</td><td>Pemrograman</td><td>Kategori untuk dua buku awal.</td></tr>
+  <tr><td>kategoris</td><td>id = 2</td><td>Basis Data</td><td>Kategori tambahan pada pengujian.</td></tr>
+  <tr><td>bukus</td><td>BK001</td><td>Dasar PHP — Pemrograman</td><td>Data awal dari BukuSeeder.</td></tr>
+  <tr><td>bukus</td><td>BK002</td><td>Belajar Laravel — Pemrograman</td><td>Data awal dari BukuSeeder.</td></tr>
+</table>
+<p>Seeder menggunakan <i>firstOrCreate()</i> sehingga aman dijalankan berulang tanpa menghasilkan data ganda.</p>
+
+<h2 class="sec">IV. Rancangan Route</h2>
+<p>Route CRUD dibuat dengan <i>Route::resource()</i> dan mengecualikan metode <i>show</i> karena halaman detail belum digunakan pada modul ini. Resource route menyediakan enam alamat standar yang bekerja pada tabel yang sama.</p>
+<table>
+  <tr><th style="width:16%">Method</th><th style="width:24%">URI</th><th style="width:20%">Nama Route</th><th>Fungsi</th></tr>
+  <tr><td>GET</td><td>/buku</td><td>buku.index</td><td>Menampilkan daftar buku beserta kategori.</td></tr>
+  <tr><td>GET</td><td>/buku/create</td><td>buku.create</td><td>Menampilkan form tambah buku.</td></tr>
+  <tr><td>POST</td><td>/buku</td><td>buku.store</td><td>Memvalidasi dan menyimpan buku baru.</td></tr>
+  <tr><td>GET</td><td>/buku/{buku}/edit</td><td>buku.edit</td><td>Membuka data lama pada form ubah.</td></tr>
+  <tr><td>PUT/PATCH</td><td>/buku/{buku}</td><td>buku.update</td><td>Memvalidasi dan menyimpan perubahan data.</td></tr>
+  <tr><td>DELETE</td><td>/buku/{buku}</td><td>buku.destroy</td><td>Menghapus buku berdasarkan id.</td></tr>
+</table>
+
+<h2 class="sec">V. Kode Migration Kategori</h2>
+<p>Tabel kategori dibuat lebih dahulu karena tabel buku bergantung pada kolom <i>id</i> milik kategori. Kolom <i>nama</i> diberi aturan unik agar nama kategori tidak berulang.</p>
+<div class="codebox">&lt;?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('kategoris', function (Blueprint $table) {
+            $table-&gt;id();
+            $table-&gt;string('nama')-&gt;unique();
+            $table-&gt;timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('kategoris');
+    }
+};</div>
+
+<h2 class="sec">VI. Kode Migration Buku</h2>
+<p>Tabel buku menyimpan kode unik, judul, dan <i>kategori_id</i> sebagai foreign key. Metode <i>constrained()</i> memastikan nilai kategori yang disimpan harus ada pada tabel kategori.</p>
+<div class="codebox">&lt;?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('bukus', function (Blueprint $table) {
+            $table-&gt;id();
+            $table-&gt;string('kode', 10)-&gt;unique();
+            $table-&gt;string('judul');
+            $table-&gt;foreignId('kategori_id')-&gt;constrained('kategoris');
+            $table-&gt;timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('bukus');
+    }
+};</div>
+
+<h2 class="sec">VII. Kode Model</h2>
+<p>Model Buku mendefinisikan relasi <i>belongsTo</i> ke Kategori, sedangkan model Kategori mendefinisikan relasi <i>hasMany</i> ke Buku. Atribut yang boleh diisi massal dibatasi melalui <i>$fillable</i> untuk mencegah perubahan kolom yang tidak diinginkan.</p>
+<div class="codebox">&lt;?php
+// app/Models/Buku.php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Buku extends Model
+{
+    protected $fillable = ['kode', 'judul', 'kategori_id'];
+
+    public function kategori(): BelongsTo
+    {
+        return $this-&gt;belongsTo(Kategori::class);
+    }
+}
+
+&lt;?php
+// app/Models/Kategori.php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Kategori extends Model
+{
+    protected $fillable = ['nama'];
+
+    public function bukus(): HasMany
+    {
+        return $this-&gt;hasMany(Buku::class);
+    }
+}</div>
+
+<h2 class="sec">VIII. Kode Controller</h2>
+<p>Controller menangani seluruh operasi CRUD. Halaman indeks memuat relasi kategori sekaligus melalui <i>with('kategori')</i> agar tidak terjadi query berulang. Validasi memakai aturan <i>unique</i> untuk kode; pada update, aturan tersebut diberi <i>ignore($buku-&gt;id)</i> agar kode milik buku yang sedang diubah tidak dianggap duplikat.</p>
+<div class="codebox">&lt;?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Buku;
+use App\Models\Kategori;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
+
+class BukuController extends Controller
+{
+    public function index(): View
+    {
+        return view('buku.index', [
+            'bukus' =&gt; Buku::with('kategori')-&gt;orderBy('id')-&gt;get(),
+        ]);
+    }
+
+    public function create(): View
+    {
+        return view('buku.form', [
+            'buku' =&gt; new Buku,
+            'kategoris' =&gt; Kategori::orderBy('nama')-&gt;get(),
+        ]);
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $data = $request-&gt;validate([
+            'kode' =&gt; ['required', 'max:10', 'unique:bukus,kode'],
+            'judul' =&gt; ['required', 'max:255'],
+            'kategori_id' =&gt; ['required', 'exists:kategoris,id'],
+        ], [
+            'kode.required' =&gt; 'Kode buku wajib diisi.',
+            'kode.max' =&gt; 'Kode buku maksimal 10 karakter.',
+            'kode.unique' =&gt; 'Kode buku sudah digunakan.',
+            'judul.required' =&gt; 'Judul buku wajib diisi.',
+            'judul.max' =&gt; 'Judul buku maksimal 255 karakter.',
+            'kategori_id.required' =&gt; 'Kategori wajib dipilih.',
+            'kategori_id.exists' =&gt; 'Kategori yang dipilih tidak valid.',
+        ]);
+
+        Buku::create($data);
+
+        return redirect()-&gt;route('buku.index')-&gt;with('status', 'Buku ditambahkan.');
+    }
+
+    public function edit(Buku $buku): View
+    {
+        return view('buku.form', [
+            'buku' =&gt; $buku,
+            'kategoris' =&gt; Kategori::orderBy('nama')-&gt;get(),
+        ]);
+    }
+
+    public function update(Request $request, Buku $buku): RedirectResponse
+    {
+        $data = $request-&gt;validate([
+            'kode' =&gt; ['required', 'max:10', Rule::unique('bukus', 'kode')-&gt;ignore($buku-&gt;id)],
+            'judul' =&gt; ['required', 'max:255'],
+            'kategori_id' =&gt; ['required', 'exists:kategoris,id'],
+        ], [
+            'kode.required' =&gt; 'Kode buku wajib diisi.',
+            'kode.max' =&gt; 'Kode buku maksimal 10 karakter.',
+            'kode.unique' =&gt; 'Kode buku sudah digunakan.',
+            'judul.required' =&gt; 'Judul buku wajib diisi.',
+            'judul.max' =&gt; 'Judul buku maksimal 255 karakter.',
+            'kategori_id.required' =&gt; 'Kategori wajib dipilih.',
+            'kategori_id.exists' =&gt; 'Kategori yang dipilih tidak valid.',
+        ]);
+
+        $buku-&gt;update($data);
+
+        return redirect()-&gt;route('buku.index')-&gt;with('status', 'Buku diperbarui.');
+    }
+
+    public function destroy(Buku $buku): RedirectResponse
+    {
+        $buku-&gt;delete();
+
+        return redirect()-&gt;route('buku.index')-&gt;with('status', 'Buku dihapus.');
+    }
+}</div>
+
+<h2 class="sec">IX. Kode Blade</h2>
+<p>View daftar menampilkan pesan status, tabel buku, serta aksi Ubah dan Hapus. Tombol Hapus berada di dalam form POST dengan <i>@csrf</i> dan <i>@method('DELETE')</i> karena HTML tidak mendukung metode DELETE secara langsung. Satu view form dipakai untuk tambah dan ubah; status <i>$buku-&gt;exists</i> menentukan judul dan metode yang digunakan.</p>
+<div class="codebox">&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Daftar Buku&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Daftar Buku&lt;/h1&gt;
+    &lt;p&gt;&lt;a href="{{ route('buku.create') }}"&gt;Tambah Buku&lt;/a&gt;&lt;/p&gt;
+
+    @if (session('status'))
+        &lt;p&gt;{{ session('status') }}&lt;/p&gt;
+    @endif
+
+    &lt;table border="1"&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Kode&lt;/th&gt;
+            &lt;th&gt;Judul&lt;/th&gt;
+            &lt;th&gt;Kategori&lt;/th&gt;
+            &lt;th&gt;Aksi&lt;/th&gt;
+        &lt;/tr&gt;
+        @foreach ($bukus as $buku)
+            &lt;tr&gt;
+                &lt;td&gt;{{ $buku-&gt;kode }}&lt;/td&gt;
+                &lt;td&gt;{{ $buku-&gt;judul }}&lt;/td&gt;
+                &lt;td&gt;{{ $buku-&gt;kategori-&gt;nama }}&lt;/td&gt;
+                &lt;td&gt;
+                    &lt;a href="{{ route('buku.edit', $buku) }}"&gt;Ubah&lt;/a&gt;
+                    &lt;form action="{{ route('buku.destroy', $buku) }}" method="POST"&gt;
+                        @csrf
+                        @method('DELETE')
+                        &lt;button type="submit"&gt;Hapus&lt;/button&gt;
+                    &lt;/form&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+        @endforeach
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div>
+<p class="caption-code">resources/views/buku/index.blade.php</p>
+<div class="codebox">&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Form Buku&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;{{ $buku-&gt;exists ? 'Ubah Buku' : 'Tambah Buku' }}&lt;/h1&gt;
+
+    &lt;form method="POST" action="{{ $buku-&gt;exists ? route('buku.update', $buku) : route('buku.store') }}"&gt;
+        @csrf
+        @if ($buku-&gt;exists)
+            @method('PUT')
+        @endif
+
+        &lt;p&gt;Kode &lt;input name="kode" value="{{ old('kode', $buku-&gt;kode) }}"&gt;&lt;/p&gt;
+        &lt;p&gt;Judul &lt;input name="judul" value="{{ old('judul', $buku-&gt;judul) }}"&gt;&lt;/p&gt;
+        &lt;p&gt;
+            Kategori
+            &lt;select name="kategori_id"&gt;
+                @foreach ($kategoris as $kategori)
+                    &lt;option value="{{ $kategori-&gt;id }}" @selected(old('kategori_id', $buku-&gt;kategori_id) == $kategori-&gt;id)&gt;{{ $kategori-&gt;nama }}&lt;/option&gt;
+                @endforeach
+            &lt;/select&gt;
+        &lt;/p&gt;
+
+        @foreach ($errors-&gt;all() as $pesan)
+            &lt;p&gt;{{ $pesan }}&lt;/p&gt;
+        @endforeach
+
+        &lt;button type="submit"&gt;Simpan&lt;/button&gt;
+    &lt;/form&gt;
+
+    &lt;p&gt;&lt;a href="{{ route('buku.index') }}"&gt;Kembali&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div>
+<p class="caption-code">resources/views/buku/form.blade.php</p>
+
+<h2 class="sec">X. Kode Seeder</h2>
+<p>Seeder mengisi kategori lebih dahulu, kemudian buku yang mengacu pada kategori tersebut. Pola <i>firstOrCreate()</i> dipakai agar data tidak berlipat ketika seeder dijalankan ulang.</p>
+<div class="codebox">&lt;?php
+// database/seeders/KategoriSeeder.php
+
+namespace Database\Seeders;
+
+use App\Models\Kategori;
+use Illuminate\Database\Seeder;
+
+class KategoriSeeder extends Seeder
+{
+    public function run(): void
+    {
+        Kategori::firstOrCreate(['nama' =&gt; 'Pemrograman']);
+        Kategori::firstOrCreate(['nama' =&gt; 'Basis Data']);
+    }
+}
+
+&lt;?php
+// database/seeders/BukuSeeder.php
+
+namespace Database\Seeders;
+
+use App\Models\Buku;
+use App\Models\Kategori;
+use Illuminate\Database\Seeder;
+
+class BukuSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $k = Kategori::where('nama', 'Pemrograman')-&gt;firstOrFail();
+
+        Buku::firstOrCreate(
+            ['kode' =&gt; 'BK001'],
+            ['judul' =&gt; 'Dasar PHP', 'kategori_id' =&gt; $k-&gt;id],
+        );
+
+        Buku::firstOrCreate(
+            ['kode' =&gt; 'BK002'],
+            ['judul' =&gt; 'Belajar Laravel', 'kategori_id' =&gt; $k-&gt;id],
+        );
+    }
+}</div>
+
+<h2 class="sec">XI. Skenario dan Hasil Uji</h2>
+<table>
+  <tr><th class="c" style="width:5%">No</th><th style="width:17%">Skenario Pengujian</th><th style="width:33%">Langkah / Input Data</th><th>Hasil yang Diperoleh</th></tr>
+  <tr><td class="c">1</td><td>Halaman awal (Read)</td><td>Akses /buku</td><td>BK001 Dasar PHP dan BK002 Belajar Laravel tampil dengan kategori Pemrograman.</td></tr>
+  <tr><td class="c">2</td><td>Form tambah</td><td>Klik Tambah Buku</td><td>Form Kode, Judul, dan pilihan kategori tampil; kategori terurut berdasarkan nama.</td></tr>
+  <tr><td class="c">3</td><td>Tambah data valid</td><td>BK003, Logika Web, Basis Data</td><td>Data tersimpan, kembali ke indeks, pesan "Buku ditambahkan." tampil.</td></tr>
+  <tr><td class="c">4</td><td>Kode duplikat</td><td>BK003, Buku Duplikat, Basis Data</td><td>Ditolak dengan pesan "Kode buku sudah digunakan."; data lama tidak berubah.</td></tr>
+  <tr><td class="c">5</td><td>Judul kosong</td><td>BK010, judul kosong, Basis Data</td><td>Ditolak dengan pesan "Judul buku wajib diisi."; data tidak tersimpan.</td></tr>
+  <tr><td class="c">6</td><td>Ubah data valid</td><td>Ubah judul BK003 menjadi Logika Web Lanjutan</td><td>Perubahan tersimpan dan pesan "Buku diperbarui." tampil.</td></tr>
+  <tr><td class="c">7</td><td>Hapus data</td><td>Klik Hapus pada BK003</td><td>Data terhapus dan pesan "Buku dihapus." tampil; jumlah baris berkurang.</td></tr>
+</table>
+
+<h2 class="sec newpage">XII. Tangkapan Layar</h2>
+<p>Berikut adalah tangkapan layar bukti pengujian aplikasi:</p>
+<div class="shots">
+  <figure><img src="../aset/pertemuan10/ss10_01_indeks.png" alt="Indeks buku"><figcaption>Gambar 1. Halaman indeks menampilkan dua buku awal beserta kategorinya.</figcaption></figure>
+  <figure><img src="../aset/pertemuan10/ss10_02_form.png" alt="Form tambah"><figcaption>Gambar 2. Form tambah buku dengan pilihan kategori.</figcaption></figure>
+  <figure><img src="../aset/pertemuan10/ss10_03_tambah.png" alt="Tambah berhasil"><figcaption>Gambar 3. BK003 berhasil ditambahkan dan pesan status tampil.</figcaption></figure>
+  <figure><img src="../aset/pertemuan10/ss10_04_duplikat.png" alt="Kode duplikat"><figcaption>Gambar 4. Kode BK003 duplikat ditolak dengan pesan kesalahan.</figcaption></figure>
+  <figure><img src="../aset/pertemuan10/ss10_05_form_ubah.png" alt="Form ubah"><figcaption>Gambar 5. Form ubah terisi data lama BK003.</figcaption></figure>
+  <figure><img src="../aset/pertemuan10/ss10_06_ubah.png" alt="Ubah berhasil"><figcaption>Gambar 6. Judul BK003 berhasil diubah menjadi Logika Web Lanjutan.</figcaption></figure>
+  <figure><img src="../aset/pertemuan10/ss10_07_hapus.png" alt="Hapus berhasil"><figcaption>Gambar 7. BK003 terhapus dan pesan "Buku dihapus." tampil.</figcaption></figure>
+</div>
+
+<h2 class="sec">XIII. Error dan Debugging</h2>
+<p>Penanganan kesalahan dibangun berlapis. Validasi <i>$request-&gt;validate()</i> menolak masukan sebelum data menyentuh basis data. Aturan <i>unique</i> mencegah pelanggaran constraint pada kolom kode, sedangkan <i>exists</i> memastikan kategori yang dikirim benar-benar tersedia. Pesan validasi ditulis dalam bahasa Indonesia agar mudah dipahami pengguna.</p>
+<ul class="bullet">
+  <li><b>Kode duplikat menyebabkan error basis data:</b> dicegah dengan aturan <i>unique:bukus,kode</i> pada store dan <i>Rule::unique()-&gt;ignore()</i> pada update.</li>
+  <li><b>Data hilang setelah validasi gagal:</b> form memakai <i>old()</i> sehingga isian sebelumnya dipertahankan.</li>
+  <li><b>Permintaan dari situs lain:</b> seluruh form memakai <i>@csrf</i>; permintaan tanpa token ditolak dengan 419 Page Expired.</li>
+  <li><b>Query berulang saat menampilkan kategori:</b> dihindari dengan eager loading <i>Buku::with('kategori')</i>.</li>
+  <li><b>Kategori tidak valid:</b> aturan <i>exists:kategoris,id</i> menolak id kategori yang tidak ada.</li>
+</ul>
+
+<h2 class="sec">XIV. Commit Log</h2>
+<p>Pekerjaan Praktikum 10 disimpan dalam satu commit yang mencakup controller, model, migration, seeder, view, dan pengujian.</p>
+<div class="terminal"><span class="g">PS D:\Praktikum Pemrogram Web\praktikum_web_2401020151&gt;</span> git log --oneline -3
+<span class="y">021e32e</span> praktikum 11: tambah autentikasi login logout dan middleware
+<span class="y">6e5bc72</span> praktikum 10: tambah CRUD buku, kategori, migration, dan seeder
+<span class="y">4df5328</span> praktikum 9: tambah folder proyek Laravel MVC</div>
+
+<h2 class="sec">XV. Kendala dan Solusi</h2>
+<table>
+  <tr><th style="width:24%">Kendala</th><th style="width:32%">Penyebab</th><th>Solusi</th></tr>
+  <tr><td>Data ganda saat seeder dijalankan ulang</td><td>Seeder memakai <i>create()</i></td><td>Mengganti dengan <i>firstOrCreate()</i> berdasarkan kode atau nama.</td></tr>
+  <tr><td>Kode sendiri dianggap duplikat saat update</td><td>Aturan <i>unique</i> memeriksa seluruh baris</td><td>Menambahkan <i>ignore($buku-&gt;id)</i> pada aturan validasi.</td></tr>
+  <tr><td>Foreign key gagal saat membuat tabel</td><td>Tabel kategori belum dibuat</td><td>Mengurutkan migration kategori sebelum migration buku.</td></tr>
+  <tr><td>Pesan kesalahan berbahasa Inggris</td><td>Pesan bawaan Laravel</td><td>Menambahkan larik pesan kustom pada setiap aturan validasi.</td></tr>
+  <tr><td>Tombol Hapus tidak mengirim DELETE</td><td>HTML hanya mendukung GET dan POST</td><td>Menggunakan <i>@method('DELETE')</i> di dalam form POST.</td></tr>
+</table>
+
+<h2 class="sec">XVI. Kesimpulan</h2>
+<ul class="bullet">
+  <li>Migration berhasil membuat tabel kategori dan buku beserta relasi foreign key dan aturan unik.</li>
+  <li>Model Buku dan Kategori terhubung melalui relasi <i>belongsTo</i> dan <i>hasMany</i> sehingga kategori dapat ditampilkan tanpa data ganda.</li>
+  <li>Seluruh operasi CRUD berjalan: tambah, baca, ubah, dan hapus.</li>
+  <li>Validasi server-side menolak kode duplikat, judul kosong, dan kategori tidak valid dengan pesan berbahasa Indonesia.</li>
+  <li>Token CSRF melindungi setiap form tulis, dan eager loading menjaga jumlah query tetap efisien.</li>
+</ul>
+
+<h2 class="sec">Lampiran: Tautan Repository</h2>
+<p class="flush"><a href="https://github.com/ChrisTech24/praktikum-web-2401020151">https://github.com/ChrisTech24/praktikum-web-2401020151</a></p>
+<p>Seluruh berkas kode praktikum diunggah ke repositori GitHub dengan commit terstruktur. Kode Praktikum 10 berada di dalam folder <i>praktikum-web-pertemuan9</i>.</p>
+
+</body>
+</html>
+

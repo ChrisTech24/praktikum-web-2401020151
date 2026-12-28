@@ -1,0 +1,313 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Laporan Praktikum 11 - Pemrograman Web</title>
+<style>
+  @page { size: A4; margin: 20mm 22mm 18mm 22mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 11.5pt; line-height: 1.45; color: #000; margin: 0; }
+  p { margin: 0 0 7pt; text-align: justify; text-indent: 1.1cm; }
+  p.flush { text-indent: 0; }
+  .cover { height: 257mm; display: flex; flex-direction: column; align-items: center; text-align: center; page-break-after: always; }
+  .cover-title { font-weight: bold; font-size: 14pt; line-height: 1.45; margin-top: 6mm; letter-spacing: .2pt; }
+  .cover-logo { width: 5.3cm; margin-top: 30mm; }
+  .cover-info { margin-top: 32mm; font-size: 12pt; line-height: 2; }
+  .cover-info .block { margin-bottom: 9mm; }
+  .cover-footer { margin-top: auto; font-weight: bold; font-size: 12.5pt; line-height: 1.55; }
+  h2.sec { font-size: 11.5pt; font-weight: bold; margin: 17pt 0 6pt; page-break-after: avoid; }
+  h2.sec:first-of-type { margin-top: 0; }
+  .newpage { page-break-before: always; }
+  ol.obj { margin: 0 0 8pt 0; padding-left: 20pt; }
+  ol.obj li, ul.bullet li { margin-bottom: 3.5pt; text-align: justify; }
+  ul.bullet { margin: 0 0 8pt 0; padding-left: 18pt; }
+  .codebox { border: 1px solid #8a8a8a; background: #fcfcfc; padding: 6pt 8pt; margin: 3pt 0 12pt; font-family: Consolas, "Courier New", monospace; font-size: 7.9pt; line-height: 1.28; white-space: pre-wrap; word-break: break-word; page-break-inside: auto; }
+  .caption-code { font-size: 9.5pt; font-style: italic; margin: -8pt 0 12pt; text-indent: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 3pt 0 10pt; page-break-inside: auto; }
+  th, td { border: 1px solid #000; padding: 4.5pt 5pt; vertical-align: top; font-size: 10pt; line-height: 1.3; }
+  th { text-align: left; font-weight: bold; background: #f0f0f0; }
+  td.c, th.c { text-align: center; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 10pt; margin-top: 2pt; }
+  .shots figure { margin: 0; page-break-inside: avoid; }
+  .shots img { width: 100%; border: 1px solid #999; display: block; }
+  .shots figcaption { font-size: 9pt; text-align: center; line-height: 1.25; margin-top: 2pt; }
+  .terminal { background: #1b1b1b; color: #d7d7d7; font-family: Consolas, monospace; font-size: 8.5pt; line-height: 1.35; padding: 8pt 10pt; border-radius: 2pt; margin: 3pt 0 10pt; white-space: pre-wrap; }
+  .terminal .g { color: #4ec9b0; }
+  .terminal .y { color: #d7ba7d; }
+  a { color: #0563c1; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-title">TUGAS PRAKTIKUM 11<br>PRAKTIKUM PEMROGRAMAN WEB</div>
+  <img class="cover-logo" src="../aset/logo_putih.png" alt="Logo Universitas Maritim Raja Ali Haji">
+  <div class="cover-info">
+    <div class="block">Dosen Pengampu:<br>Nolan Efranda, M.Kom.</div>
+    <div class="block">Disusun oleh:<br>Christian Aprilio Sihite 2401020151</div>
+  </div>
+  <div class="cover-footer">
+    UNIVERSITAS MARITIM RAJA ALI HAJI<br>
+    FAKULTAS TEKNIK DAN TEKNOLOGI KEMARITIMAN<br>
+    TEKNIK INFORMATIKA<br>
+    2026
+  </div>
+</div>
+
+<h2 class="sec">I. Tujuan Praktikum</h2>
+<p>Setelah menyelesaikan Pertemuan 11, mahasiswa mampu menambahkan autentikasi pada aplikasi CRUD yang sudah dibangun. Autentikasi membatasi akses halaman pengelolaan data hanya untuk pengguna yang sudah masuk, sehingga operasi tambah, ubah, dan hapus tidak dapat dilakukan sembarang orang.</p>
+<p class="flush">Secara khusus praktikum ini bertujuan:</p>
+<ol class="obj">
+  <li>Membuat halaman login dan memverifikasi kredensial pengguna dengan <i>Auth::attempt()</i>.</li>
+  <li>Memperbarui session setelah login berhasil untuk mencegah <i>session fixation</i>.</li>
+  <li>Membatasi route buku menggunakan middleware <i>auth</i> dan mengarahkan pengguna ke halaman login.</li>
+  <li>Mengakhiri sesi melalui logout yang aman: menghapus session dan memperbarui token CSRF.</li>
+  <li>Menampilkan identitas pengguna dan tombol keluar pada halaman daftar buku.</li>
+  <li>Menguji login salah, login benar, logout, akses tanpa login, dan permintaan POST tanpa token CSRF.</li>
+</ol>
+
+<h2 class="sec">II. Identifikasi Masalah</h2>
+<p>Setelah CRUD berjalan, seluruh halaman buku masih dapat diakses tanpa proses masuk. Siapa pun yang mengetahui alamat aplikasi dapat menambah, mengubah, bahkan menghapus data. Berdasarkan kondisi tersebut diidentifikasi masalah berikut:</p>
+<ul class="bullet">
+  <li><b>Akses tidak terkontrol:</b> route buku terbuka untuk semua pengunjung.</li>
+  <li><b>Belum ada verifikasi identitas:</b> aplikasi tidak memiliki form login dan tidak memeriksa kredensial pengguna.</li>
+  <li><b>Belum ada pengelolaan sesi:</b> status masuk pengguna tidak tersimpan antarpermintaan.</li>
+  <li><b>Risiko session fixation:</b> session lama berpotensi dipakai kembali setelah login jika tidak diregenerasi.</li>
+  <li><b>Risiko CSRF pada logout:</b> permintaan keluar harus dikirim dengan token agar tidak dapat dipicu dari situs lain.</li>
+</ul>
+
+<h2 class="sec">III. Data Awal</h2>
+<p>Autentikasi memakai tabel <i>users</i> bawaan Laravel. Satu pengguna demo disiapkan untuk pengujian. Kolom password tidak ditampilkan karena berisi hash; password asli hanya diketahui pemilik akun.</p>
+<table>
+  <tr><th style="width:10%">id</th><th style="width:30%">name</th><th style="width:32%">email</th><th>password</th></tr>
+  <tr><td class="c">1</td><td>Christian Aprilio Sihite</td><td>christian@umri.ac.id</td><td>(hash, tidak ditampilkan)</td></tr>
+</table>
+<p>Sebelum autentikasi diterapkan, alamat <i>/buku</i> dapat langsung dibuka. Setelah middleware <i>auth</i> dipasang, alamat tersebut hanya dapat diakses setelah pengguna masuk melalui <i>/login</i>.</p>
+
+<h2 class="sec">IV. Rancangan Route</h2>
+<p>Route login berada di luar middleware agar dapat diakses pengguna yang belum masuk. Route logout dan seluruh route buku ditempatkan di dalam middleware <i>auth</i> sehingga permintaan dari pengguna yang belum terautentikasi otomatis dialihkan ke halaman login.</p>
+<table>
+  <tr><th style="width:16%">Method</th><th style="width:17%">URI</th><th style="width:17%">Nama Route</th><th>Fungsi</th></tr>
+  <tr><td>GET</td><td>/login</td><td>login</td><td>Menampilkan form login.</td></tr>
+  <tr><td>POST</td><td>/login</td><td>login.store</td><td>Memvalidasi email/password dan memproses masuk.</td></tr>
+  <tr><td>POST</td><td>/logout</td><td>logout</td><td>Mengakhiri sesi; dilindungi middleware <i>auth</i> dan token CSRF.</td></tr>
+  <tr><td>GET</td><td>/buku</td><td>buku.index</td><td>Daftar buku; hanya untuk pengguna yang sudah masuk.</td></tr>
+  <tr><td>GET/POST</td><td>/buku/create, /buku</td><td>buku.create, buku.store</td><td>Form tambah dan penyimpanan data; dilindungi <i>auth</i>.</td></tr>
+  <tr><td>GET/PUT/DELETE</td><td>/buku/{buku}...</td><td>buku.edit, buku.update, buku.destroy</td><td>Ubah dan hapus data; dilindungi <i>auth</i>.</td></tr>
+</table>
+
+<h2 class="sec">V. Kode Route</h2>
+<p>Route login dan logout ditulis terpisah, sedangkan resource buku dibungkus <i>Route::middleware('auth')</i>. Middleware ini memeriksa status sesi sebelum permintaan mencapai controller.</p>
+<div class="codebox">&lt;?php
+
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\BukuController;
+use Illuminate\Support\Facades\Route;
+
+Route::redirect('/', '/mahasiswa');
+
+Route::get('/login', [LoginController::class, 'create'])-&gt;name('login');
+Route::post('/login', [LoginController::class, 'store'])-&gt;name('login.store');
+Route::post('/logout', [LoginController::class, 'destroy'])
+    -&gt;middleware('auth')
+    -&gt;name('logout');
+
+Route::middleware('auth')-&gt;group(function (): void {
+    Route::resource('buku', BukuController::class)-&gt;except('show');
+});</div>
+
+<h2 class="sec">VI. Kode Controller</h2>
+<p>Metode <i>store</i> memvalidasi email dan password, lalu memanggil <i>Auth::attempt()</i>. Jika gagal, pengguna dikembalikan ke form dengan pesan umum dan hanya email lama yang dipertahankan. Jika berhasil, session diregenerasi dan pengguna diarahkan ke halaman yang semula dituju melalui <i>intended()</i>. Metode <i>destroy</i> mengakhiri sesi dengan logout, <i>invalidate()</i>, dan <i>regenerateToken()</i>.</p>
+<div class="codebox">&lt;?php
+
+namespace App\Http\Controllers\Auth;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
+
+class LoginController extends Controller
+{
+    public function create(): View
+    {
+        return view('auth.login');
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $credentials = $request-&gt;validate([
+            'email' =&gt; ['required', 'email'],
+            'password' =&gt; ['required', 'string'],
+        ]);
+
+        if (! Auth::attempt($credentials, $request-&gt;boolean('remember'))) {
+            return back()-&gt;withErrors([
+                'email' =&gt; 'Email atau password tidak sesuai.',
+            ])-&gt;onlyInput('email');
+        }
+
+        $request-&gt;session()-&gt;regenerate();
+
+        return redirect()-&gt;intended(route('buku.index'));
+    }
+
+    public function destroy(Request $request): RedirectResponse
+    {
+        Auth::logout();
+        $request-&gt;session()-&gt;invalidate();
+        $request-&gt;session()-&gt;regenerateToken();
+
+        return redirect()-&gt;route('login');
+    }
+}</div>
+
+<h2 class="sec">VII. Kode Blade Login</h2>
+<p>Form login memuat email, password, dan pilihan "Ingat saya". Token <i>@csrf</i> wajib disertakan agar permintaan POST diterima. Nilai email diisi kembali dengan <i>old('email')</i> ketika validasi gagal, sedangkan password tidak pernah diisi ulang demi keamanan.</p>
+<div class="codebox">&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Login&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Login&lt;/h1&gt;
+
+    @if ($errors-&gt;any())
+        &lt;ul&gt;
+            @foreach ($errors-&gt;all() as $error)
+                &lt;li&gt;{{ $error }}&lt;/li&gt;
+            @endforeach
+        &lt;/ul&gt;
+    @endif
+
+    &lt;form method="POST" action="{{ route('login.store') }}"&gt;
+        @csrf
+        &lt;label for="email"&gt;Email&lt;/label&gt;
+        &lt;input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus&gt;
+
+        &lt;label for="password"&gt;Password&lt;/label&gt;
+        &lt;input id="password" type="password" name="password" required&gt;
+
+        &lt;label&gt;
+            &lt;input type="checkbox" name="remember" value="1"&gt; Ingat saya
+        &lt;/label&gt;
+
+        &lt;button type="submit"&gt;Masuk&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div>
+
+<h2 class="sec">VIII. Kode Blade Daftar Buku</h2>
+<p>Halaman daftar menampilkan email pengguna yang sedang masuk dan tombol Keluar. Tombol tersebut berada di dalam form POST berisi <i>@csrf</i> agar logout tidak dapat dipicu melalui tautan biasa maupun dari situs lain.</p>
+<div class="codebox">&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Daftar Buku&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Daftar Buku&lt;/h1&gt;
+    &lt;p&gt;Masuk sebagai {{ auth()-&gt;user()-&gt;email }}&lt;/p&gt;
+    &lt;p&gt;&lt;a href="{{ route('buku.create') }}"&gt;Tambah Buku&lt;/a&gt;&lt;/p&gt;
+    &lt;form method="POST" action="{{ route('logout') }}"&gt;
+        @csrf
+        &lt;button type="submit"&gt;Keluar&lt;/button&gt;
+    &lt;/form&gt;
+
+    @if (session('status'))
+        &lt;p&gt;{{ session('status') }}&lt;/p&gt;
+    @endif
+
+    &lt;table border="1"&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Kode&lt;/th&gt;
+            &lt;th&gt;Judul&lt;/th&gt;
+            &lt;th&gt;Kategori&lt;/th&gt;
+            &lt;th&gt;Aksi&lt;/th&gt;
+        &lt;/tr&gt;
+        @foreach ($bukus as $buku)
+            &lt;tr&gt;
+                &lt;td&gt;{{ $buku-&gt;kode }}&lt;/td&gt;
+                &lt;td&gt;{{ $buku-&gt;judul }}&lt;/td&gt;
+                &lt;td&gt;{{ $buku-&gt;kategori-&gt;nama }}&lt;/td&gt;
+                &lt;td&gt;
+                    &lt;a href="{{ route('buku.edit', $buku) }}"&gt;Ubah&lt;/a&gt;
+                    &lt;form action="{{ route('buku.destroy', $buku) }}" method="POST"&gt;
+                        @csrf
+                        @method('DELETE')
+                        &lt;button type="submit"&gt;Hapus&lt;/button&gt;
+                    &lt;/form&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+        @endforeach
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div>
+
+<h2 class="sec">IX. Skenario dan Hasil Uji</h2>
+<table>
+  <tr><th class="c" style="width:5%">No</th><th style="width:17%">Skenario Pengujian</th><th style="width:33%">Langkah / Input Data</th><th>Hasil yang Diperoleh</th></tr>
+  <tr><td class="c">1</td><td>Akses tanpa login</td><td>Buka /buku pada browser baru</td><td>Dialihkan ke /login; halaman daftar buku tidak tampil.</td></tr>
+  <tr><td class="c">2</td><td>Login salah</td><td>Email benar, password salah</td><td>Ditolak dengan pesan "Email atau password tidak sesuai."; email lama tetap terisi.</td></tr>
+  <tr><td class="c">3</td><td>Login benar</td><td>Email dan password sesuai</td><td>Masuk ke halaman /buku; keterangan "Masuk sebagai christian@umri.ac.id" tampil.</td></tr>
+  <tr><td class="c">4</td><td>Logout</td><td>Klik tombol Keluar</td><td>Session berakhir dan halaman login tampil kembali.</td></tr>
+  <tr><td class="c">5</td><td>Akses setelah logout</td><td>Buka /buku kembali</td><td>Diarahkan ke /login karena sesi sudah tidak berlaku.</td></tr>
+  <tr><td class="c">6</td><td>POST tanpa token CSRF</td><td>Kirim form dari halaman lain ke /logout</td><td>Ditolak dengan 419 Page Expired; sesi pengguna tidak berubah.</td></tr>
+</table>
+
+<h2 class="sec">X. Tangkapan Layar</h2>
+<p>Berikut adalah tangkapan layar bukti pengujian aplikasi:</p>
+<div class="shots">
+  <figure><img src="../aset/pertemuan11/ss11_01_tanpa_login.png" alt="Akses tanpa login"><figcaption>Gambar 1. Akses /buku tanpa login dialihkan ke halaman login.</figcaption></figure>
+  <figure><img src="../aset/pertemuan11/ss11_02_login_salah.png" alt="Login salah"><figcaption>Gambar 2. Password salah ditolak dengan pesan kesalahan.</figcaption></figure>
+  <figure><img src="../aset/pertemuan11/ss11_03_login_berhasil.png" alt="Login berhasil"><figcaption>Gambar 3. Login berhasil; email pengguna tampil pada halaman buku.</figcaption></figure>
+  <figure><img src="../aset/pertemuan11/ss11_04_logout.png" alt="Logout"><figcaption>Gambar 4. Setelah logout, pengguna kembali ke halaman login.</figcaption></figure>
+  <figure><img src="../aset/pertemuan11/ss11_05_setelah_logout.png" alt="Akses setelah logout"><figcaption>Gambar 5. Akses /buku setelah logout kembali diarahkan ke login.</figcaption></figure>
+  <figure><img src="../aset/pertemuan11/ss11_06_tanpa_csrf.png" alt="Tanpa CSRF"><figcaption>Gambar 6. POST tanpa token CSRF ditolak dengan 419 Page Expired.</figcaption></figure>
+</div>
+
+<h2 class="sec">XI. Error dan Debugging</h2>
+<p>Autentikasi ditangani secara berlapis. Validasi memastikan email berformat benar dan password tidak kosong. <i>Auth::attempt()</i> memeriksa kecocokan kredensial terhadap hash password pada tabel users. Middleware <i>auth</i> menjaga route buku, sedangkan token CSRF menjaga seluruh permintaan POST, termasuk logout.</p>
+<ul class="bullet">
+  <li><b>Pesan login terlalu spesifik:</b> aplikasi hanya menampilkan "Email atau password tidak sesuai." agar tidak membocorkan apakah email terdaftar.</li>
+  <li><b>Session lama masih berlaku setelah login:</b> dicegah dengan <i>$request-&gt;session()-&gt;regenerate()</i>.</li>
+  <li><b>Pengguna kembali ke halaman yang salah setelah login:</b> diatasi dengan <i>redirect()-&gt;intended()</i>.</li>
+  <li><b>Logout tidak mengakhiri sesi dengan tuntas:</b> ditangani dengan <i>invalidate()</i> dan <i>regenerateToken()</i>.</li>
+  <li><b>Permintaan POST dari situs lain:</b> ditolak Laravel dengan 419 Page Expired karena token CSRF tidak ada.</li>
+</ul>
+
+<h2 class="sec">XII. Commit Log</h2>
+<p>Pekerjaan Praktikum 11 disimpan dalam commit tersendiri yang menambahkan controller login, view login, pengaturan route, dan penyesuaian halaman daftar buku.</p>
+<div class="terminal"><span class="g">PS D:\Praktikum Pemrogram Web\praktikum_web_2401020151&gt;</span> git log --oneline -3
+<span class="y">021e32e</span> praktikum 11: tambah autentikasi login logout dan middleware
+<span class="y">6e5bc72</span> praktikum 10: tambah CRUD buku, kategori, migration, dan seeder
+<span class="y">4df5328</span> praktikum 9: tambah folder proyek Laravel MVC</div>
+
+<h2 class="sec">XIII. Kendala dan Solusi</h2>
+<table>
+  <tr><th style="width:24%">Kendala</th><th style="width:32%">Penyebab</th><th>Solusi</th></tr>
+  <tr><td>Login selalu gagal padahal data benar</td><td>Password disimpan tanpa hash</td><td>Menggunakan factory atau <i>Hash::make()</i> sehingga password tersimpan sebagai hash.</td></tr>
+  <tr><td>Halaman buku tetap terbuka</td><td>Route belum dibungkus middleware</td><td>Memindahkan resource buku ke grup <i>Route::middleware('auth')</i>.</td></tr>
+  <tr><td>Logout mengembalikan 419</td><td>Form logout tidak mengirim token</td><td>Menambahkan <i>@csrf</i> pada form logout.</td></tr>
+  <tr><td>Email hilang setelah login salah</td><td>Semua input dikembalikan</td><td>Memakai <i>onlyInput('email')</i> agar password tidak dipertahankan.</td></tr>
+  <tr><td>Sesi masih aktif setelah keluar</td><td>Hanya memanggil <i>Auth::logout()</i></td><td>Menambahkan <i>invalidate()</i> dan <i>regenerateToken()</i>.</td></tr>
+</table>
+
+<h2 class="sec">XIV. Kesimpulan</h2>
+<ul class="bullet">
+  <li>Halaman login berhasil memverifikasi kredensial pengguna dengan <i>Auth::attempt()</i>.</li>
+  <li>Middleware <i>auth</i> membatasi seluruh route buku sehingga hanya pengguna yang sudah masuk dapat mengelola data.</li>
+  <li>Session diregenerasi setelah login dan dihapus saat logout, termasuk pembaruan token CSRF.</li>
+  <li>Login salah ditolak dengan pesan umum tanpa membocorkan informasi akun.</li>
+  <li>Permintaan POST tanpa token CSRF ditolak dengan 419 Page Expired, dan seluruh skenario pengujian berjalan sesuai harapan.</li>
+</ul>
+
+<h2 class="sec">Lampiran: Tautan Repository</h2>
+<p class="flush"><a href="https://github.com/ChrisTech24/praktikum-web-2401020151">https://github.com/ChrisTech24/praktikum-web-2401020151</a></p>
+<p>Seluruh berkas kode praktikum diunggah ke repositori GitHub dengan commit terstruktur. Kode Praktikum 11 berada di dalam folder <i>praktikum-web-pertemuan9</i>.</p>
+
+</body>
+</html>
+

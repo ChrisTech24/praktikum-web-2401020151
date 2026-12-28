@@ -21,6 +21,14 @@
 /storage/*.key
 /storage/pail
 /vendor
+/praktikum-web-pertemuan9/vendor
+/praktikum-web-pertemuan9/node_modules
+/praktikum-web-pertemuan9/public/build
+/praktikum-web-pertemuan9/public/hot
+/praktikum-web-pertemuan9/public/storage
+/praktikum-web-pertemuan9/bootstrap/cache/*.php
+/praktikum-web-pertemuan9/database/*.sqlite
+/praktikum-web-pertemuan9/database/*.sqlite-journal
 _ide_helper.php
 Homestead.json
 Homestead.yaml
