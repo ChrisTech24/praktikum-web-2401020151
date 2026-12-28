@@ -21,6 +21,7 @@
 /storage/*.key
 /storage/pail
 /vendor
+/UAS_PPW/
 /praktikum-web-pertemuan9/vendor
 /praktikum-web-pertemuan9/node_modules
 /praktikum-web-pertemuan9/public/build
