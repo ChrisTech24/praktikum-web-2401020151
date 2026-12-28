@@ -165,10 +165,11 @@
   <tr><td class="c">1</td><td>Admin cari=Laravel</td><td>Login admin, GET /buku?cari=Laravel</td><td>Hanya BK002 tampil dengan tautan Tambah Buku dan kolom Aksi Ubah/Hapus.</td></tr>
   <tr><td class="c">2</td><td>Pembaca cari=Laravel</td><td>Login pembaca, GET /buku?cari=Laravel</td><td>Hanya BK002 tampil tanpa tautan Tambah Buku maupun kolom Aksi.</td></tr>
   <tr><td class="c">3</td><td>Filter kategori Pemrograman</td><td>Pilih Pemrograman (GET /buku?kategori_id=1)</td><td>BK001 Dasar PHP dan BK002 Belajar Laravel tampil sesuai relasi kategori.</td></tr>
-  <tr><td class="c">4</td><td>Cari TidakAda (nilai kosong)</td><td>GET /buku?cari=TidakAda</td><td>Menampilkan satu baris pesan "Buku tidak ditemukan."</td></tr>
-  <tr><td class="c">5</td><td>Pembaca route tulis</td><td>Pembaca buka GET /buku/create atau POST /buku</td><td>Ditolak 403 Forbidden; data buku tetap tidak berubah.</td></tr>
-  <tr><td class="c">6</td><td>Admin tambah/ubah/hapus</td><td>Admin menambah, mengubah, lalu menghapus data buku uji</td><td>Seluruh operasi CRUD dan relasi kategori tetap berfungsi normal dengan pesan status.</td></tr>
-  <tr><td class="c">7</td><td>Input tidak valid &amp; escaping</td><td>GET /buku?kategori_id=999 dan judul <code>&lt;b&gt;Uji&lt;/b&gt;</code></td><td>Validasi menolak <code>kategori_id=999</code>; judul <code>&lt;b&gt;Uji&lt;/b&gt;</code> tampil sebagai teks literal.</td></tr>
+  <tr><td class="c">4</td><td>Nilai kosong (parameter kosong)</td><td>GET /buku?cari=&amp;kategori_id= dan GET /buku?cari=%20%20</td><td>Validasi <code>nullable</code> menerima input kosong; setelah <code>trim()</code>, seluruh buku (BK001 dan BK002) tampil tanpa pesan error.</td></tr>
+  <tr><td class="c">5</td><td>Cari TidakAda (hasil kosong)</td><td>GET /buku?cari=TidakAda</td><td>Menampilkan satu baris pesan "Buku tidak ditemukan."</td></tr>
+  <tr><td class="c">6</td><td>Pembaca route tulis</td><td>Pembaca buka GET /buku/create atau POST /buku</td><td>Ditolak 403 Forbidden; data buku tetap tidak berubah.</td></tr>
+  <tr><td class="c">7</td><td>Admin tambah/ubah/hapus</td><td>Admin menambah, mengubah, lalu menghapus data buku uji</td><td>Seluruh operasi CRUD dan relasi kategori tetap berfungsi normal dengan pesan status.</td></tr>
+  <tr><td class="c">8</td><td>Input tidak valid &amp; escaping</td><td>GET /buku?kategori_id=999 dan judul <code>&lt;b&gt;Uji&lt;/b&gt;</code></td><td>Validasi menolak <code>kategori_id=999</code>; judul <code>&lt;b&gt;Uji&lt;/b&gt;</code> tampil sebagai teks literal.</td></tr>
 </table>
 
 <p class="flush"><b>Issue yang Ditemukan dan Diperbaiki:</b></p>
@@ -207,7 +208,7 @@
 
 <h2 class="sec">X. Tautan Repository/Berkas</h2>
 <p class="flush"><a href="https://github.com/ChrisTech24/praktikum-web-2401020151">https://github.com/ChrisTech24/praktikum-web-2401020151</a></p>
-<p>Berkas kode Modul 14 berada pada folder <i>praktikum-web-pertemuan9</i> dengan commit <i>f8ac94c</i> pada branch <i>praktik/filter-buku</i> yang telah di-merge ke <i>main</i>.</p>
+<p>Berkas kode Modul 14 berada pada folder <i>praktikum-web-pertemuan9</i> dengan commit <i>f8ac94c</i> pada branch <i>praktik/filter-buku</i> yang telah di-merge ke <i>main</i> (commit merge <i>cf89861</i>) dan sudah di-push ke repositori GitHub di atas bersama perbaikan dokumentasi commit <i>7013121</i>.</p>
 
 </body>
 </html>

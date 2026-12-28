@@ -81,9 +81,9 @@
 <p>Pengujian memakai versi kode Modul 14 yang sudah di-commit dengan kondisi data awal standar agar sesuai kriteria Modul 13.</p>
 <table>
   <tr><th style="width:28%">Perangkat / Data</th><th>Keterangan</th></tr>
-  <tr><td>Versi Aplikasi</td><td>Laravel 12.x, PHP 8.3.33, Composer 2.10.3 (hasil Modul 14)</td></tr>
+  <tr><td>Versi Aplikasi</td><td>Laravel 13.33.0, PHP 8.3.33, Composer 2.10.3 (hasil Modul 14)</td></tr>
   <tr><td>Data Awal</td><td>BK001 Dasar PHP, BK002 Belajar Laravel; Kategori: Pemrograman (1), Basis Data (2)</td></tr>
-  <tr><td>Akun Uji Lokal</td><td>Peran admin (<code>admin@example.test</code>) dan pembaca (<code>pembaca@example.test</code>); kata sandi latihan lokal disampaikan aman ke dosen</td></tr>
+  <tr><td>Akun Uji Lokal</td><td>Peran admin (<code>admin@example.test</code>) dan pembaca (<code>pembaca@example.test</code>); kata sandi dibaca dari <code>.env</code> lokal (<code>SEED_ADMIN_PASSWORD</code>/<code>SEED_PEMBACA_PASSWORD</code>) atau dibuat acak saat seeding dan tidak ditulis di repositori/laporan</td></tr>
   <tr><td>Lingkungan Jalan</td><td>Lokal dengan <code>php artisan serve</code> pada <code>http://127.0.0.1:8000</code></td></tr>
   <tr><td>Status Deployment</td><td><b>Belum dideploy</b> ke hosting/staging (tidak tersedia lingkungan staging publik; didemokan secara lokal)</td></tr>
 </table>
@@ -147,34 +147,52 @@ test('pembaca dilarang menyimpan buku sehingga data tidak berubah', function () 
   <li>Checklist persiapan deployment aman (tanpa menyalin nilai rahasia <code>.env</code> atau <code>APP_KEY</code>):
     <table>
       <tr><th style="width:20%">Tahap</th><th>Tindakan dan Pemeriksaan</th></tr>
-      <tr><td>Sebelum Unggah</td><td>Commit seluruh kode, backup basis data lokal, catat versi PHP 8.3.33 dan Composer 2.10.3.</td></tr>
+      <tr><td>Sebelum Unggah</td><td>Commit seluruh kode, backup basis data lokal, catat versi PHP 8.3.33, Laravel 13.33.0, dan Composer 2.10.3.</td></tr>
       <tr><td>Konfigurasi</td><td>Pada staging/produksi wajib set <code>APP_ENV=production</code>, <code>APP_DEBUG=false</code>, dan simpan <code>.env</code> di luar git.</td></tr>
       <tr><td>Server</td><td>Arahkan document root ke folder <code>public</code>; pastikan <code>storage</code> dan <code>bootstrap/cache</code> writable.</td></tr>
       <tr><td>Rilis</td><td><code>composer install --no-dev --optimize-autoloader</code>, migrasi hanya setelah backup, lalu <code>php artisan optimize</code>.</td></tr>
       <tr><td>Status Aktual</td><td><b>Belum dideploy</b> ke server publik; aplikasi dijalankan dan didemokan secara lokal memakai <code>php artisan serve</code>.</td></tr>
     </table>
+    <p>Bukti konfigurasi tanpa rahasia (nilai <code>APP_KEY</code>, isi <code>.env</code> lokal, dan kata sandi tidak disalin):</p>
+    <div class="codebox"># Cuplikan .env.example (nilai non-rahasia)
+APP_ENV=local            # staging/produksi: production
+APP_KEY=                 # diisi di .env lokal via php artisan key:generate
+APP_DEBUG=true           # staging/produksi: false
+DB_CONNECTION=sqlite
+SEED_ADMIN_PASSWORD=     # kosong = kata sandi acak saat seeding
+SEED_PEMBACA_PASSWORD=
+
+# php artisan about --only=environment (lingkungan lokal)
+Laravel Version .. 13.33.0
+PHP Version ...... 8.3.33
+Composer Version . 2.10.3
+Environment ...... local
+Debug Mode ....... ENABLED (khusus lokal; staging/produksi wajib false)
+URL .............. localhost:8000</div>
+    <p class="caption-code">praktikum-web-pertemuan9/.env.example dan keluaran php artisan about --only=environment; salinan bukti: laporan/aset/pertemuan12-15/konfigurasi_tanpa_rahasia.txt</p>
   </li>
-  <li>Urutan demonstrasi dan instruksi jalannya aplikasi: jalankan <code>php artisan migrate --seed</code>, <code>php artisan db:seed --class=UserSeeder</code>, lalu <code>php artisan serve</code>. Demo: login pembaca &rarr; cari <i>Laravel</i> (BK002 tanpa Aksi) &rarr; coba <code>/buku/create</code> (403) &rarr; keluar &rarr; login admin &rarr; tambah/ubah/hapus BK003 &rarr; tunjukkan hasil <code>php artisan test --compact</code> dan riwayat Git.</li>
+  <li>Urutan demonstrasi dan instruksi jalannya aplikasi: jalankan <code>php artisan migrate --seed</code>, atur <code>SEED_ADMIN_PASSWORD</code>/<code>SEED_PEMBACA_PASSWORD</code> di <code>.env</code> lokal atau catat kata sandi acak yang ditampilkan terminal saat <code>php artisan db:seed --class=UserSeeder</code>, lalu <code>php artisan serve</code>. Demo: login pembaca &rarr; cari <i>Laravel</i> (BK002 tanpa Aksi) &rarr; coba <code>/buku/create</code> (403) &rarr; keluar &rarr; login admin &rarr; tambah/ubah/hapus BK003 &rarr; tunjukkan hasil <code>php artisan test --compact</code> dan riwayat Git.</li>
 </ol>
 
 <h2 class="sec">VI. Skenario serta Hasil Aktual</h2>
 <p class="flush"><b>Matriks UAT dan Pengujian Keamanan:</b></p>
 <table>
-  <tr><th style="width:6%" class="c">ID</th><th style="width:20%">Langkah / Input</th><th style="width:21%">Harapan</th><th style="width:31%">Hasil Aktual</th><th style="width:12%">Bukti</th><th style="width:10%" class="c">Status</th></tr>
-  <tr><td class="c">U01</td><td>Pembaca cari <i>Laravel</i></td><td>Hanya BK002, tanpa Aksi</td><td>Hanya BK002 tampil tanpa tautan Ubah/Hapus</td><td>Gambar 1</td><td class="c">Lulus</td></tr>
-  <tr><td class="c">U02</td><td>Admin tambah BK003</td><td>Baris baru muncul</td><td>BK003 tampil dengan pesan "Buku ditambahkan."</td><td>Gambar 2</td><td class="c">Lulus</td></tr>
-  <tr><td class="c">U03</td><td>Admin ubah/hapus BK003</td><td>Perubahan lalu baris hilang</td><td>Judul diperbarui lalu BK003 hilang setelah dihapus</td><td>Gambar 3–4</td><td class="c">Lulus</td></tr>
-  <tr><td class="c">U04</td><td>Pembaca GET create / POST buku</td><td>403 dan data tetap</td><td>Respons 403 Forbidden; jumlah baris tetap</td><td>Gambar 5</td><td class="c">Lulus</td></tr>
-  <tr><td class="c">U05</td><td>Admin isi kode BK001 duplikat</td><td>Validasi menolak</td><td>Ditolak dengan pesan "Kode buku sudah digunakan."</td><td>Gambar 6</td><td class="c">Lulus</td></tr>
-  <tr><td class="c">U06</td><td>Logout lalu buka <code>/buku</code></td><td>Dialihkan ke <code>/login</code></td><td>Sesi berakhir dan browser diarahkan ke <code>/login</code></td><td>Gambar 7</td><td class="c">Lulus</td></tr>
-  <tr><td class="c">U07</td><td><code>php artisan test --compact</code></td><td>Seluruh tes akses &amp; filter lulus</td><td>19 tes lulus, 57 assertion (1454 ms)</td><td>Terminal</td><td class="c">Lulus</td></tr>
-  <tr><td class="c">U08</td><td>POST <code>/buku</code> tanpa token CSRF</td><td>Permintaan ditolak</td><td>Ditolak dengan status 419 Page Expired; data tetap</td><td>Gambar 8</td><td class="c">Lulus</td></tr>
+  <tr><th style="width:5%" class="c">ID</th><th style="width:14%">Peran</th><th style="width:18%">Langkah / Input</th><th style="width:18%">Harapan</th><th style="width:24%">Hasil Aktual</th><th style="width:9%">Bukti</th><th style="width:8%" class="c">Status</th></tr>
+  <tr><td class="c">U01</td><td>Pembaca</td><td>Cari <i>Laravel</i> (<code>/buku?cari=Laravel</code>)</td><td>Hanya BK002, tanpa Aksi</td><td>Hanya BK002 tampil tanpa tautan Ubah/Hapus</td><td>Gambar 1</td><td class="c">Lulus</td></tr>
+  <tr><td class="c">U02</td><td>Admin</td><td>Tambah BK003</td><td>Baris baru muncul</td><td>BK003 tampil dengan pesan "Buku ditambahkan."</td><td>Gambar 2</td><td class="c">Lulus</td></tr>
+  <tr><td class="c">U03</td><td>Admin</td><td>Ubah/hapus BK003</td><td>Perubahan lalu baris hilang</td><td>Judul diperbarui lalu BK003 hilang setelah dihapus</td><td>Gambar 3–4</td><td class="c">Lulus</td></tr>
+  <tr><td class="c">U04</td><td>Pembaca</td><td>GET <code>/buku/create</code> / POST <code>/buku</code></td><td>403 dan data tetap</td><td>Respons 403 Forbidden; jumlah baris tetap</td><td>Gambar 5</td><td class="c">Lulus</td></tr>
+  <tr><td class="c">U05</td><td>Admin</td><td>Isi kode BK001 duplikat</td><td>Validasi menolak</td><td>Ditolak dengan pesan "Kode buku sudah digunakan."</td><td>Gambar 6</td><td class="c">Lulus</td></tr>
+  <tr><td class="c">U06</td><td>Admin &amp; pembaca</td><td>Logout lalu buka <code>/buku</code></td><td>Dialihkan ke <code>/login</code></td><td>Sesi berakhir dan browser diarahkan ke <code>/login</code></td><td>Gambar 7</td><td class="c">Lulus</td></tr>
+  <tr><td class="c">U07</td><td>Otomatis (semua peran)</td><td><code>php artisan test --compact</code></td><td>Seluruh tes akses &amp; filter lulus</td><td>19 tes lulus, 57 assertion</td><td>Terminal</td><td class="c">Lulus</td></tr>
+  <tr><td class="c">U08</td><td>Tamu/anonim</td><td>POST <code>/buku</code> tanpa token CSRF</td><td>Permintaan ditolak</td><td>Ditolak dengan status 419 Page Expired; data tetap</td><td>Gambar 8</td><td class="c">Lulus</td></tr>
 </table>
 
 <p class="flush"><b>Catatan Siklus Perbaikan dan Uji Ulang:</b></p>
 <table>
   <tr><th style="width:18%">Issue</th><th style="width:24%">Penyebab</th><th style="width:28%">Perubahan</th><th>Retest &amp; Commit</th></tr>
-  <tr><td>Tes CRUD Modul 10 gagal 403 setelah penambahan otorisasi</td><td>Factory user default berrole <i>pembaca</i></td><td>Menambahkan state <code>admin()</code> di <i>UserFactory</i> dan memperbarui <i>BukuCrudTest</i> serta menambah <i>AksesBukuTest</i></td><td>Retest seluruh 19 tes lulus (57 assertion); tercatat pada commit <i>2645261</i> &amp; <i>7742038</i>.</td></tr>
+  <tr><td><b>Siklus Modul 15:</b> kata sandi akun uji lokal tertulis aktif di README dan <code>UserSeeder.php</code></td><td>Kredensial latihan lokal di-hardcode di kode dan dokumentasi repositori</td><td><code>UserSeeder</code> membaca <code>SEED_ADMIN_PASSWORD</code>/<code>SEED_PEMBACA_PASSWORD</code> dari <code>.env</code> lokal atau membuat kata sandi acak yang ditampilkan sekali di terminal; README tanpa kata sandi; <code>.env.example</code> memuat variabel kosong <code>SEED_*</code></td><td>Retest: <code>php artisan db:seed --class=UserSeeder</code> lalu login kedua akun berhasil; <code>php artisan test --compact</code> 19 tes / 57 assertion lulus; commit <i>7013121</i>.</td></tr>
+  <tr><td>Siklus sebelumnya (Modul 12): tes CRUD Modul 10 gagal 403 setelah penambahan otorisasi</td><td>Factory user default berrole <i>pembaca</i></td><td>Menambahkan state <code>admin()</code> di <i>UserFactory</i> dan memperbarui <i>BukuCrudTest</i> serta menambah <i>AksesBukuTest</i></td><td>Retest seluruh 19 tes lulus (57 assertion); tercatat pada commit <i>2645261</i> &amp; <i>7742038</i>.</td></tr>
 </table>
 
 <h2 class="sec">VII. Tangkapan Layar dari Pekerjaan Sendiri</h2>
@@ -195,19 +213,21 @@ test('pembaca dilarang menyimpan buku sehingga data tidak berubah', function () 
   <tr><th style="width:26%">Kendala</th><th style="width:34%">Penyebab</th><th>Solusi</th></tr>
   <tr><td>Tes fitur Laravel tidak menguji CSRF</td><td>Middleware <i>VerifyCsrfToken</i> dinonaktifkan otomatis di lingkungan HTTP test</td><td>Melakukan uji POST <code>/buku</code> tanpa token secara manual ke server lokal yang berjalan normal (419 Page Expired).</td></tr>
   <tr><td>Server staging/hosting publik belum tersedia</td><td>Tidak ada lingkungan produksi/staging yang diizinkan pada praktikum</td><td>Mendemonstrasikan aplikasi secara lokal melalui <code>php artisan serve</code> dan melaporkan status <i>belum dideploy</i> secara jujur.</td></tr>
-  <tr><td>Risiko kebocoran rahasia konfigurasi pada laporan</td><td>File <code>.env</code> memuat <code>APP_KEY</code> dan kredensial lokal</td><td>Tidak menyalin isi <code>.env</code> ke laporan atau Git dan hanya mencantumkan parameter konfigurasi non-rahasia.</td></tr>
+  <tr><td>Kata sandi akun uji tertulis di README dan seeder</td><td>Kredensial latihan lokal ditulis langsung di kode/dokumentasi repositori</td><td>Seeder membaca <code>SEED_ADMIN_PASSWORD</code>/<code>SEED_PEMBACA_PASSWORD</code> dari <code>.env</code> lokal atau membuat kata sandi acak; README dibersihkan dan laporan hanya memuat parameter konfigurasi non-rahasia (commit <i>7013121</i>).</td></tr>
+  <tr><td>Risiko kebocoran rahasia konfigurasi pada laporan</td><td>File <code>.env</code> memuat <code>APP_KEY</code> dan kredensial lokal</td><td>Tidak menyalin isi <code>.env</code> ke laporan atau Git; bukti konfigurasi memakai <code>.env.example</code> dan keluaran <code>php artisan about</code> tanpa nilai rahasia.</td></tr>
 </table>
 
 <h2 class="sec">IX. Kesimpulan &amp; Refleksi</h2>
 <ul class="bullet">
   <li>Seluruh skenario UAT (U01–U08) lulus: filter katalog, CRUD admin BK003, penolakan 403 bagi pembaca, validasi duplikat, logout, dan proteksi CSRF 419 berjalan sesuai kriteria Modul 13.</li>
   <li>Sebanyak 19 tes otomatis Pest dengan 57 assertion (<i>ExampleTest</i>, <i>BukuCrudTest</i>, <i>FilterBukuTest</i>, <i>AksesBukuTest</i>) lulus seluruhnya.</li>
+  <li>Bukti konfigurasi tanpa rahasia disertakan (<code>.env.example</code>, keluaran <code>php artisan about --only=environment</code>, dan berkas <code>laporan/aset/pertemuan12-15/konfigurasi_tanpa_rahasia.txt</code>); siklus perbaikan Modul 15 menghapus kredensial aktif dari README dan seeder lalu uji ulang lulus.</li>
   <li><b>Refleksi pengguna:</b> pemisahan peran admin dan pembaca membuat mahasiswa dapat mencari katalog buku dengan cepat tanpa risiko mengubah data laboratorium, sementara arsitektur MVC dan checklist deployment siap dibawa ke staging saat lingkungan tersedia.</li>
 </ul>
 
 <h2 class="sec">X. Tautan Repository/Berkas</h2>
 <p class="flush"><a href="https://github.com/ChrisTech24/praktikum-web-2401020151">https://github.com/ChrisTech24/praktikum-web-2401020151</a></p>
-<p>Seluruh kode proyek dan dokumentasi berada di dalam folder <i>praktikum-web-pertemuan9</i> pada branch <i>main</i> (commit <i>7742038</i> dan merge <i>cf89861</i>).</p>
+<p>Seluruh kode proyek dan dokumentasi berada di dalam folder <i>praktikum-web-pertemuan9</i> pada branch <i>main</i> (commit <i>7742038</i>, merge <i>cf89861</i>, dan perbaikan seeder/konfigurasi/dokumentasi <i>7013121</i>) yang sudah di-push ke repositori GitHub di atas; branch <i>praktik/filter-buku</i> juga tersedia di repositori. Bukti konfigurasi tanpa rahasia: <code>praktikum-web-pertemuan9/laporan/aset/pertemuan12-15/konfigurasi_tanpa_rahasia.txt</code>.</p>
 
 </body>
 </html>

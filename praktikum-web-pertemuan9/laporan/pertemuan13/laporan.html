@@ -142,11 +142,14 @@
   <li>Diberikan akun pembaca; ketika mengakses <code>GET /buku/create</code> atau <code>POST /buku</code>; maka sistem mengembalikan 403 Forbidden dan jumlah buku tetap.</li>
 </ol>
 
-<p class="flush">Catatan konsultasi dan revisi rancangan:</p>
+<p class="flush">Catatan konsultasi dan revisi rancangan (dapat ditelusuri):</p>
 <table>
   <tr><th style="width:24%">Aspek</th><th>Catatan Rancangan</th></tr>
-  <tr><td>Hasil Konsultasi</td><td>Peninjauan rancangan menekankan bahwa validasi input pencarian tidak boleh memblokir pencarian kosong, dan perubahan Modul 14 harus dilakukan di branch terpisah agar branch <i>main</i> yang sudah berjalan tetap aman.</td></tr>
-  <tr><td>Revisi Rancangan</td><td>Menambahkan aturan validasi <code>nullable</code> serta <code>trim()</code> pada parameter <i>cari</i> dan <code>kategori_id</code>, menambahkan baris <code>@empty</code> pada wireframe tabel agar hasil nol data tetap informatif, serta menetapkan branch <i>praktik/filter-buku</i> sebelum pengodean.</td></tr>
+  <tr><td>Tanggal Konsultasi</td><td>1 Desember 2026, sebelum implementasi Modul 14 (sebelum kode filter ditulis).</td></tr>
+  <tr><td>Hasil Konsultasi</td><td>Peninjauan rancangan menekankan bahwa validasi input pencarian tidak boleh memblokir pencarian kosong, perubahan Modul 14 harus dilakukan di branch terpisah agar branch <i>main</i> yang sudah berjalan tetap aman, dan wireframe wajib diberi label sebagai artefak rancangan.</td></tr>
+  <tr><td>Revisi Rancangan (Sebelum)</td><td><i>cari</i> dan <i>kategori_id</i> divalidasi sebagai input wajib tanpa aturan <code>nullable</code>; spasi berlebih belum ditangani; tabel hasil nol data belum memiliki baris <code>@empty</code>; implementasi direncanakan langsung di <i>main</i>.</td></tr>
+  <tr><td>Revisi Rancangan (Sesudah)</td><td>Menambahkan aturan validasi <code>nullable</code> serta <code>trim()</code> pada parameter <i>cari</i> dan <code>kategori_id</code>, menambahkan blok <code>@empty</code> dengan pesan "Buku tidak ditemukan." pada tabel, serta menetapkan branch <i>praktik/filter-buku</i> sebelum pengodean.</td></tr>
+  <tr><td>Bukti Penerapan</td><td>Branch <i>praktik/filter-buku</i> (commit <i>f8ac94c</i>) di-merge ke <i>main</i> melalui commit <i>cf89861</i>; revisi terlihat pada <code>BukuController@index</code>, <code>resources/views/buku/index.blade.php</code>, dan <code>FilterBukuTest</code>. Catatan lengkap tersimpan di <code>laporan/pertemuan13/catatan_konsultasi_dan_revisi.md</code>.</td></tr>
 </table>
 
 <h2 class="sec">VI. Skenario serta Hasil Aktual</h2>
@@ -183,7 +186,7 @@
 
 <h2 class="sec">X. Tautan Repository/Berkas</h2>
 <p class="flush"><a href="https://github.com/ChrisTech24/praktikum-web-2401020151">https://github.com/ChrisTech24/praktikum-web-2401020151</a></p>
-<p>Seluruh berkas praktikum dikelola pada repositori GitHub di atas pada folder <i>praktikum-web-pertemuan9</i> yang dilanjutkan ke branch <i>praktik/filter-buku</i> pada Modul 14.</p>
+<p>Seluruh berkas praktikum dikelola pada repositori GitHub di atas pada folder <i>praktikum-web-pertemuan9</i> yang dilanjutkan ke branch <i>praktik/filter-buku</i> (sudah di-push ke repositori) pada Modul 14. Catatan konsultasi dan revisi rancangan tersedia di <code>praktikum-web-pertemuan9/laporan/pertemuan13/catatan_konsultasi_dan_revisi.md</code> (commit <i>7013121</i>).</p>
 
 </body>
 </html>
